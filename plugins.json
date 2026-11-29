@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-29T04:26:26Z",
+  "generated_at": "2026-11-29T05:18:48Z",
   "hub_repo": "ikuaiapp/plugin-hub",
   "mirrors": {
     "raw": [
@@ -331,30 +331,30 @@
       "name": "mystyle",
       "alias": "爱快样式",
       "repo": "ikuaiapp/mystyle",
-      "tag": "v0.02",
-      "version": "0.02",
+      "tag": "v0.03",
+      "version": "0.03",
       "arch": [
         "x64"
       ],
       "compat": [
         "3.7.x"
       ],
-      "description": "爱快 3.7.x 界面精简美化插件：隐藏登录页与顶栏 Logo/版本、云绑定/升级/消息图标、帮助反馈及底部版权信息，支持逐项开关与一键还原。",
-      "asset_name": "mystyle-0.02-ikuai-3.7.x.tar.gz",
-      "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/mystyle-0.02-ikuai-3.7.x.tar.gz",
+      "description": "爱快 3.7.x 界面精简与主题美化插件：支持 system/light/dark/auto 四种主题与插件页面暗黑跟随，隐藏登录页与顶栏 Logo/版本/外链、云绑定/升级/消息图标、帮助反馈及底部版权，支持逐项开关与一键还原。",
+      "asset_name": "mystyle-0.03-ikuai-3.7.x.tar.gz",
+      "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/mystyle-0.03-ikuai-3.7.x.tar.gz",
       "mirror_urls": [
-        "https://gh-proxy.org/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/mystyle-0.02-ikuai-3.7.x.tar.gz",
-        "https://ghfast.top/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/mystyle-0.02-ikuai-3.7.x.tar.gz",
-        "https://gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/mystyle-0.02-ikuai-3.7.x.tar.gz",
-        "https://cdn.gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/mystyle-0.02-ikuai-3.7.x.tar.gz",
-        "https://edgeone.gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/mystyle-0.02-ikuai-3.7.x.tar.gz",
-        "https://wget.la/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/mystyle-0.02-ikuai-3.7.x.tar.gz"
+        "https://gh-proxy.org/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/mystyle-0.03-ikuai-3.7.x.tar.gz",
+        "https://ghfast.top/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/mystyle-0.03-ikuai-3.7.x.tar.gz",
+        "https://gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/mystyle-0.03-ikuai-3.7.x.tar.gz",
+        "https://cdn.gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/mystyle-0.03-ikuai-3.7.x.tar.gz",
+        "https://edgeone.gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/mystyle-0.03-ikuai-3.7.x.tar.gz",
+        "https://wget.la/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/mystyle-0.03-ikuai-3.7.x.tar.gz"
       ],
-      "sha256": "63547dfe37d3c80de93eedd046003899926f8953b22bc1ca1e2678788685600d",
-      "size": 12516,
+      "sha256": "3b21f0bc29be20b8be8c738d7dde64c620a4d08fe0343f1d288f1042d54782f9",
+      "size": 15831,
       "icon": "icons/mystyle.png",
       "manufacturer": "ikuaiapp",
-      "releasenotes": "v0.02：新增隐藏登录页右上角「爱快云」「官网」「论坛」链接开关（保留语言切换）。",
+      "releasenotes": "v0.03：新增全局主题切换（system/light/dark/auto）与插件页面跟随深色主题开关（自动排除 Ttyd 终端与本设置页）。",
       "only_offline_install": false
     },
     {
