@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-30T02:44:57Z",
+  "generated_at": "2026-11-30T03:32:43Z",
   "hub_repo": "ikuaiapp/plugin-hub",
   "mirrors": {
     "raw": [
@@ -301,8 +301,8 @@
       "name": "socks5",
       "alias": "SK5分流",
       "repo": "ikuaiapp/socks5",
-      "tag": "v0.06",
-      "version": "0.06",
+      "tag": "v0.07",
+      "version": "0.07",
       "arch": [
         "x86_64"
       ],
@@ -310,18 +310,18 @@
         "3.7.x"
       ],
       "description": "批量支持 Socks5 及多协议代理分流插件，支持按局域网 IP/CIDR 批量分配代理节点、扩展 API 自动化与移动端适配。",
-      "asset_name": "socks5-0.06-ikuai-3.7.x-x64.tar.gz",
-      "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/socks5-0.06-ikuai-3.7.x-x64.tar.gz",
+      "asset_name": "socks5-0.07-ikuai-3.7.x-x64.tar.gz",
+      "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/socks5-0.07-ikuai-3.7.x-x64.tar.gz",
       "mirror_urls": [
-        "https://gh-proxy.org/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/socks5-0.06-ikuai-3.7.x-x64.tar.gz",
-        "https://ghfast.top/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/socks5-0.06-ikuai-3.7.x-x64.tar.gz",
-        "https://gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/socks5-0.06-ikuai-3.7.x-x64.tar.gz",
-        "https://cdn.gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/socks5-0.06-ikuai-3.7.x-x64.tar.gz",
-        "https://edgeone.gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/socks5-0.06-ikuai-3.7.x-x64.tar.gz",
-        "https://wget.la/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/socks5-0.06-ikuai-3.7.x-x64.tar.gz"
+        "https://gh-proxy.org/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/socks5-0.07-ikuai-3.7.x-x64.tar.gz",
+        "https://ghfast.top/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/socks5-0.07-ikuai-3.7.x-x64.tar.gz",
+        "https://gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/socks5-0.07-ikuai-3.7.x-x64.tar.gz",
+        "https://cdn.gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/socks5-0.07-ikuai-3.7.x-x64.tar.gz",
+        "https://edgeone.gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/socks5-0.07-ikuai-3.7.x-x64.tar.gz",
+        "https://wget.la/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/socks5-0.07-ikuai-3.7.x-x64.tar.gz"
       ],
-      "sha256": "c84515175b918a069d5358db1a57367877198f8c405785ec2a18ed8d137a8c50",
-      "size": 25415403,
+      "sha256": "133162e6173712707e97d9d064a7c291b30b7766d25b348bf678ae9fa95aaf0a",
+      "size": 25417724,
       "icon": "icons/socks5.png",
       "manufacturer": "iKuai",
       "releasenotes": "",
