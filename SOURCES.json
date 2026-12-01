@@ -1,7 +1,7 @@
 {
   "target": {
     "catalog_schema_version": 1,
-    "catalog_version": "1.0.17",
+    "catalog_version": "1.0.18",
     "compat_ikuai": "3.7.x",
     "architecture": "x86_64",
     "hosting_branch": "main",
@@ -140,12 +140,12 @@
         "source_visibility": "private",
         "release_repo": "ikuaiapp/plugin-hub",
         "release_tag": "v1.0.0",
-        "tag": "v0.08",
-        "version": "0.08",
-        "asset_name": "socks5-0.08-ikuai-3.7.x-x64.tar.gz",
-        "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/socks5-0.08-ikuai-3.7.x-x64.tar.gz",
-        "sha256": "97ef2bbc344afe52666d240a7768eab46f2ab061bab73b5d780ad9b39c0f1a3d",
-        "size": 25419161,
+        "tag": "v0.09",
+        "version": "0.09",
+        "asset_name": "socks5-0.09-ikuai-3.7.x-x64.tar.gz",
+        "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/socks5-0.09-ikuai-3.7.x-x64.tar.gz",
+        "sha256": "b05bec1aa6765284d515da304e77ad2bbb570c8e200b427ffdff281268ab3585",
+        "size": 25544824,
         "icon_sha256": "eeb387b49d2caa03e0e8578a371a02e1697b851f45d535ba0ce78b0466c8168e"
       },
       "mystyle": {
