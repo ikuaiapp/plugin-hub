@@ -297,8 +297,8 @@
       "alias": "SK5分流",
       "repo": "ikuaiapp/socks5",
       "visibility": "public",
-      "tag": "v0.10",
-      "version": "0.10",
+      "tag": "v0.11",
+      "version": "0.11",
       "arch": [
         "x86_64"
       ],
@@ -309,9 +309,9 @@
       "manufacturer": "iKuai",
       "releasenotes": "",
       "only_offline_install": false,
-      "asset_name": "socks5-0.10-ikuai-3.7.x-x64.tar.gz",
-      "sha256": "b9cc100a4f7d1b661af1425bf4e51a008e9aa5b651b47d303cf1623d9d775c7e",
-      "size": 25545710,
+      "asset_name": "socks5-0.11-ikuai-3.7.x-x64.tar.gz",
+      "sha256": "bece0d3b97ea5d8aaa4eddc706c82affbef51b370218375c152d99330e52a251",
+      "size": 25550989,
       "icon": "icons/socks5.png",
       "source_visibility": "private",
       "release_repo": "ikuaiapp/plugin-hub",
