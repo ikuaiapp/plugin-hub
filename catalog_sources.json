@@ -366,6 +366,31 @@
       "source_visibility": "private",
       "release_repo": "ikuaiapp/plugin-hub",
       "release_tag": "v1.0.0"
+    },
+    {
+      "name": "socks5-server",
+      "alias": "SK5服务端",
+      "repo": "ikuaiapp/socks5-server",
+      "visibility": "public",
+      "tag": "v0.0.1",
+      "version": "0.0.1",
+      "arch": [
+        "x86_64"
+      ],
+      "compat": [
+        "3.7.x"
+      ],
+      "description": "爱快 3.7.x 多协议代理中转服务端与多 WAN/vwan/VPN 代理 IP 生成插件，支持 Hysteria2/VLESS-REALITY/TUIC/SS-2022/Trojan/VMess/SOCKS5、多上游 HA 故障切换、单端口月流量限额、免登录订阅 URL 与离线二维码。",
+      "manufacturer": "ikuaiapp",
+      "releasenotes": "",
+      "only_offline_install": false,
+      "asset_name": "socks5-server-0.0.1-ikuai-3.7.x-x64.tar.gz",
+      "sha256": "de972acfd4470413d1e67e0a26913103eed9b66828e748a644fcc8603ae2790c",
+      "size": 22673027,
+      "icon": "icons/socks5-server.png",
+      "source_visibility": "private",
+      "release_repo": "ikuaiapp/plugin-hub",
+      "release_tag": "v1.0.0"
     }
   ]
 }

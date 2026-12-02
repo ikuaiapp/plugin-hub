@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-01T19:30:20Z",
+  "generated_at": "2026-12-02T06:05:08Z",
   "hub_repo": "ikuaiapp/plugin-hub",
   "mirrors": {
     "raw": [
@@ -385,6 +385,36 @@
       "icon": "icons/airhand.png",
       "manufacturer": "sqlpxc / ikuaiapp",
       "releasenotes": "升级对齐官方 AirHand v0.4.1 稳定版：静态 musl 中转与 Web 控制台更新，同步全平台 v0.4.1 客户端下载与 SHA-256 校验。",
+      "only_offline_install": false
+    },
+    {
+      "name": "socks5-server",
+      "alias": "SK5服务端",
+      "repo": "ikuaiapp/socks5-server",
+      "tag": "v0.0.1",
+      "version": "0.0.1",
+      "arch": [
+        "x86_64"
+      ],
+      "compat": [
+        "3.7.x"
+      ],
+      "description": "爱快 3.7.x 多协议代理中转服务端与多 WAN/vwan/VPN 代理 IP 生成插件，支持 Hysteria2/VLESS-REALITY/TUIC/SS-2022/Trojan/VMess/SOCKS5、多上游 HA 故障切换、单端口月流量限额、免登录订阅 URL 与离线二维码。",
+      "asset_name": "socks5-server-0.0.1-ikuai-3.7.x-x64.tar.gz",
+      "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/socks5-server-0.0.1-ikuai-3.7.x-x64.tar.gz",
+      "mirror_urls": [
+        "https://gh-proxy.org/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/socks5-server-0.0.1-ikuai-3.7.x-x64.tar.gz",
+        "https://ghfast.top/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/socks5-server-0.0.1-ikuai-3.7.x-x64.tar.gz",
+        "https://gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/socks5-server-0.0.1-ikuai-3.7.x-x64.tar.gz",
+        "https://cdn.gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/socks5-server-0.0.1-ikuai-3.7.x-x64.tar.gz",
+        "https://edgeone.gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/socks5-server-0.0.1-ikuai-3.7.x-x64.tar.gz",
+        "https://wget.la/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/socks5-server-0.0.1-ikuai-3.7.x-x64.tar.gz"
+      ],
+      "sha256": "de972acfd4470413d1e67e0a26913103eed9b66828e748a644fcc8603ae2790c",
+      "size": 22673027,
+      "icon": "icons/socks5-server.png",
+      "manufacturer": "ikuaiapp",
+      "releasenotes": "",
       "only_offline_install": false
     }
   ]
