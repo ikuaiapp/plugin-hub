@@ -1,7 +1,7 @@
 {
   "target": {
     "catalog_schema_version": 1,
-    "catalog_version": "1.0.19",
+    "catalog_version": "1.0.20",
     "compat_ikuai": "3.7.x",
     "architecture": "x86_64",
     "hosting_branch": "main",
@@ -140,12 +140,12 @@
         "source_visibility": "private",
         "release_repo": "ikuaiapp/plugin-hub",
         "release_tag": "v1.0.0",
-        "tag": "v0.09",
-        "version": "0.09",
-        "asset_name": "socks5-0.09-ikuai-3.7.x-x64.tar.gz",
-        "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/socks5-0.09-ikuai-3.7.x-x64.tar.gz",
-        "sha256": "b05bec1aa6765284d515da304e77ad2bbb570c8e200b427ffdff281268ab3585",
-        "size": 25544824,
+        "tag": "v0.10",
+        "version": "0.10",
+        "asset_name": "socks5-0.10-ikuai-3.7.x-x64.tar.gz",
+        "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/socks5-0.10-ikuai-3.7.x-x64.tar.gz",
+        "sha256": "b9cc100a4f7d1b661af1425bf4e51a008e9aa5b651b47d303cf1623d9d775c7e",
+        "size": 25545710,
         "icon_sha256": "eeb387b49d2caa03e0e8578a371a02e1697b851f45d535ba0ce78b0466c8168e"
       },
       "mystyle": {
@@ -179,12 +179,12 @@
         "source_visibility": "private",
         "release_repo": "ikuaiapp/plugin-hub",
         "release_tag": "v1.0.0",
-        "tag": "v0.0.1",
-        "version": "0.0.1",
-        "asset_name": "socks5-server-0.0.1-ikuai-3.7.x-x64.tar.gz",
-        "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/socks5-server-0.0.1-ikuai-3.7.x-x64.tar.gz",
-        "sha256": "de972acfd4470413d1e67e0a26913103eed9b66828e748a644fcc8603ae2790c",
-        "size": 22673027,
+        "tag": "v0.0.2",
+        "version": "0.0.2",
+        "asset_name": "socks5-server-0.0.2-ikuai-3.7.x-x64.tar.gz",
+        "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/socks5-server-0.0.2-ikuai-3.7.x-x64.tar.gz",
+        "sha256": "5e861ddcbf2f041352a8227e65d12ac789769812086ce98603cf1283c74eebae",
+        "size": 22675966,
         "icon_sha256": "2071d4c72ff73c464a36f4176bd81e36a6691c067b0abe534eac941d353821d3"
       }
     },
