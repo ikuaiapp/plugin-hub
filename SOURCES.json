@@ -1,7 +1,7 @@
 {
   "target": {
     "catalog_schema_version": 1,
-    "catalog_version": "1.0.23",
+    "catalog_version": "1.0.24",
     "compat_ikuai": "3.7.x",
     "architecture": "x86_64",
     "hosting_branch": "main",
@@ -166,12 +166,12 @@
         "source_visibility": "private",
         "release_repo": "ikuaiapp/plugin-hub",
         "release_tag": "v1.0.0",
-        "tag": "v0.4.1",
-        "version": "0.4.1",
-        "asset_name": "airhand-0.4.1-ikuai-3.7.x-x64.tar.gz",
-        "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/airhand-0.4.1-ikuai-3.7.x-x64.tar.gz",
-        "sha256": "ee80dcc7ac07b1b07428e46f79e4495c85d2309e33da27761f99933fda58d53a",
-        "size": 5525847,
+        "tag": "v0.4.2",
+        "version": "0.4.2",
+        "asset_name": "airhand-0.4.2-ikuai-3.7.x-x64.tar.gz",
+        "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/airhand-0.4.2-ikuai-3.7.x-x64.tar.gz",
+        "sha256": "7fcea8895372a1f8104171a3e6e282d9d39be48835920eb6b65c23a568c38f4c",
+        "size": 5667028,
         "icon_sha256": "926b00d981b50dd32e7296e30b678f8c2fe1ead105f05691f147cbc4e8cf1300"
       },
       "socks5-server": {
