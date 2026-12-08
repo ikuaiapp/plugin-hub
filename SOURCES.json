@@ -1,7 +1,7 @@
 {
   "target": {
     "catalog_schema_version": 1,
-    "catalog_version": "1.0.26",
+    "catalog_version": "1.0.27",
     "compat_ikuai": "3.7.x",
     "architecture": "x86_64",
     "hosting_branch": "main",
@@ -56,12 +56,12 @@
         "source_visibility": "private",
         "release_repo": "ikuaiapp/plugin-hub",
         "release_tag": "v1.0.0",
-        "tag": "v3.7.27",
-        "version": "3.7.27",
-        "asset_name": "MeshCentral-3.7.27-ikuai-3.7.x-x64.tar.gz",
-        "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/MeshCentral-3.7.27-ikuai-3.7.x-x64.tar.gz",
-        "sha256": "e79985f36f7316f20a0dd37ea8ae066ed6b38ce710f98f933570fafa1d207461",
-        "size": 125788187,
+        "tag": "v3.7.27.1",
+        "version": "3.7.27.1",
+        "asset_name": "MeshCentral-3.7.27.1-ikuai-3.7.x-x64.tar.gz",
+        "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/MeshCentral-3.7.27.1-ikuai-3.7.x-x64.tar.gz",
+        "sha256": "4028918c915c463d74e0992b7d25b2f6ff55dfacf0c9c291dc3ddb139ce07247",
+        "size": 86527389,
         "icon_source_relpath": "MeshCentral/html/MeshCentral.png",
         "icon_sha256": "1b7d9724b4636be4ab88c373af21d5278b9f951acabcc6678c15c9b9ad7bc394"
       },

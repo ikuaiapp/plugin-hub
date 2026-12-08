@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-08T15:12:05Z",
+  "generated_at": "2026-12-08T23:30:20Z",
   "hub_repo": "ikuaiapp/plugin-hub",
   "mirrors": {
     "raw": [
@@ -121,8 +121,8 @@
       "name": "MeshCentral",
       "alias": "MeshCentral 远程管理",
       "repo": "ikuaiapp/MeshCentral",
-      "tag": "v3.7.27",
-      "version": "3.7.27",
+      "tag": "v3.7.27.1",
+      "version": "3.7.27.1",
       "arch": [
         "x64"
       ],
@@ -130,21 +130,21 @@
         "3.7.x"
       ],
       "description": "在爱快路由器本机运行 MeshCentral 1.3.1 远程管理平台（适配 iKuai 3.7.x x64）",
-      "asset_name": "MeshCentral-3.7.27-ikuai-3.7.x-x64.tar.gz",
-      "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/MeshCentral-3.7.27-ikuai-3.7.x-x64.tar.gz",
+      "asset_name": "MeshCentral-3.7.27.1-ikuai-3.7.x-x64.tar.gz",
+      "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/MeshCentral-3.7.27.1-ikuai-3.7.x-x64.tar.gz",
       "mirror_urls": [
-        "https://gh-proxy.org/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/MeshCentral-3.7.27-ikuai-3.7.x-x64.tar.gz",
-        "https://ghfast.top/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/MeshCentral-3.7.27-ikuai-3.7.x-x64.tar.gz",
-        "https://gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/MeshCentral-3.7.27-ikuai-3.7.x-x64.tar.gz",
-        "https://cdn.gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/MeshCentral-3.7.27-ikuai-3.7.x-x64.tar.gz",
-        "https://edgeone.gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/MeshCentral-3.7.27-ikuai-3.7.x-x64.tar.gz",
-        "https://wget.la/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/MeshCentral-3.7.27-ikuai-3.7.x-x64.tar.gz"
+        "https://gh-proxy.org/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/MeshCentral-3.7.27.1-ikuai-3.7.x-x64.tar.gz",
+        "https://ghfast.top/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/MeshCentral-3.7.27.1-ikuai-3.7.x-x64.tar.gz",
+        "https://gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/MeshCentral-3.7.27.1-ikuai-3.7.x-x64.tar.gz",
+        "https://cdn.gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/MeshCentral-3.7.27.1-ikuai-3.7.x-x64.tar.gz",
+        "https://edgeone.gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/MeshCentral-3.7.27.1-ikuai-3.7.x-x64.tar.gz",
+        "https://wget.la/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/MeshCentral-3.7.27.1-ikuai-3.7.x-x64.tar.gz"
       ],
-      "sha256": "e79985f36f7316f20a0dd37ea8ae066ed6b38ce710f98f933570fafa1d207461",
-      "size": 125788187,
+      "sha256": "4028918c915c463d74e0992b7d25b2f6ff55dfacf0c9c291dc3ddb139ce07247",
+      "size": 86527389,
       "icon": "icons/MeshCentral.png",
       "manufacturer": "MeshCentral / ikuaiapp",
-      "releasenotes": "放宽固件兼容门禁至 iKuai 3.7.26+（3.7.x，含 3.7.27 x64），保留 plugin-store v2.2.0 分账号分插件 RBAC 与 /etc/log 有界日志轮转。",
+      "releasenotes": "裁剪 runtime/app/views 中 27 种非中英文小语种模板（仅保留英文与简/繁体中文），安装包由 120 MiB 缩减至 83 MiB、解压占用由 460 MiB 降至 256 MiB。",
       "only_offline_install": false
     },
     {
