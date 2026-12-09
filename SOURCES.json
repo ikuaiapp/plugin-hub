@@ -1,7 +1,7 @@
 {
   "target": {
     "catalog_schema_version": 1,
-    "catalog_version": "1.0.27",
+    "catalog_version": "1.0.28",
     "compat_ikuai": "3.7.x",
     "architecture": "x86_64",
     "hosting_branch": "main",
@@ -28,12 +28,12 @@
         "source_visibility": "private",
         "release_repo": "ikuaiapp/plugin-hub",
         "release_tag": "v1.0.0",
-        "tag": "v2.5.11",
-        "version": "2.5.11",
-        "asset_name": "fn-knock-2.5.11-ikuai-3.7.x-x64.tar.gz",
-        "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/fn-knock-2.5.11-ikuai-3.7.x-x64.tar.gz",
-        "sha256": "2b0293574f72878de1955b3e3f5240b53747bbb640089cea39b274d5ba989e4e",
-        "size": 32157989,
+        "tag": "v2.6.0",
+        "version": "2.6.0",
+        "asset_name": "fn-knock-2.6.0-ikuai-3.7.x-x64.tar.gz",
+        "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/fn-knock-2.6.0-ikuai-3.7.x-x64.tar.gz",
+        "sha256": "d6b6dd946af541aaac3966c9583e482f5920c16bb4d4483f063291889ff1867e",
+        "size": 32554728,
         "icon_source_relpath": "fn-knock/html/fn-knock.png",
         "icon_sha256": "ab54cf8316515f214b4f62959116648a88afe4c3f9e96e6d9b8da8a1914b7131"
       },
