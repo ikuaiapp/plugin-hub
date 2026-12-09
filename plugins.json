@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-09T03:10:49Z",
+  "generated_at": "2026-12-09T10:00:49Z",
   "hub_repo": "ikuaiapp/plugin-hub",
   "mirrors": {
     "raw": [
@@ -361,8 +361,8 @@
       "name": "airhand",
       "alias": "AirHand 远程桌面",
       "repo": "ikuaiapp/airhand",
-      "tag": "v0.4.2",
-      "version": "0.4.2",
+      "tag": "v0.4.3",
+      "version": "0.4.3",
       "arch": [
         "x64"
       ],
@@ -370,21 +370,21 @@
         "3.7.x"
       ],
       "description": "高性能低延迟远程桌面中转站与内置 Web 控制台（QUIC/硬件编解码，适配 iKuai 3.7.x x64）",
-      "asset_name": "airhand-0.4.2-ikuai-3.7.x-x64.tar.gz",
-      "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/airhand-0.4.2-ikuai-3.7.x-x64.tar.gz",
+      "asset_name": "airhand-0.4.3-ikuai-3.7.x-x64.tar.gz",
+      "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/airhand-0.4.3-ikuai-3.7.x-x64.tar.gz",
       "mirror_urls": [
-        "https://gh-proxy.org/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/airhand-0.4.2-ikuai-3.7.x-x64.tar.gz",
-        "https://ghfast.top/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/airhand-0.4.2-ikuai-3.7.x-x64.tar.gz",
-        "https://gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/airhand-0.4.2-ikuai-3.7.x-x64.tar.gz",
-        "https://cdn.gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/airhand-0.4.2-ikuai-3.7.x-x64.tar.gz",
-        "https://edgeone.gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/airhand-0.4.2-ikuai-3.7.x-x64.tar.gz",
-        "https://wget.la/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/airhand-0.4.2-ikuai-3.7.x-x64.tar.gz"
+        "https://gh-proxy.org/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/airhand-0.4.3-ikuai-3.7.x-x64.tar.gz",
+        "https://ghfast.top/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/airhand-0.4.3-ikuai-3.7.x-x64.tar.gz",
+        "https://gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/airhand-0.4.3-ikuai-3.7.x-x64.tar.gz",
+        "https://cdn.gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/airhand-0.4.3-ikuai-3.7.x-x64.tar.gz",
+        "https://edgeone.gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/airhand-0.4.3-ikuai-3.7.x-x64.tar.gz",
+        "https://wget.la/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/airhand-0.4.3-ikuai-3.7.x-x64.tar.gz"
       ],
-      "sha256": "7fcea8895372a1f8104171a3e6e282d9d39be48835920eb6b65c23a568c38f4c",
-      "size": 5667028,
+      "sha256": "5e38fba73dc7c733d470c6478b620296caab848ece630429e99c0a43244d7119",
+      "size": 5670123,
       "icon": "icons/airhand.png",
       "manufacturer": "sqlpxc / ikuaiapp",
-      "releasenotes": "升级对齐官方 AirHand v0.4.2 稳定版：重编译静态 musl 中转与 Web 控制台，更新全平台 v0.4.2 客户端下载与 SHA-256 校验，并同步更新客户端界面直改中继服务器帮助说明。",
+      "releasenotes": "升级对齐官方 AirHand v0.4.3 稳定版：重编译静态 musl 中转与 Web 控制台，同步全平台 v0.4.3 客户端下载与 SHA-256 校验。",
       "only_offline_install": false
     },
     {
