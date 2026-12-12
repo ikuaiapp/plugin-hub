@@ -24,7 +24,7 @@
 | `socks5` | SK5分流 | `ikuaiapp/socks5` | `PRIVATE`（Release 同步收录） | `0.14` / `v0.14` | `3.7.x` | `25,560,854 B` (~24.4 MiB) | 批量支持 Socks5 及多协议代理分流插件，支持按局域网 IP/CIDR 批量分配代理节点、扩展 API 自动化与移动端适配。 |
 | `mystyle` | 爱快样式 | `ikuaiapp/mystyle` | `PRIVATE`（Release 同步收录） | `0.05` / `v0.05` | `3.7.x` | `22,901 B` (~22 KiB) | 爱快 3.7.x 界面精简与主题美化插件：支持 system/light/dark/auto 四种主题与插件页面暗黑跟随，隐藏登录页与顶栏 Logo/版本/外链、云绑定/升级/消息图标、帮助反馈及底部版权，支持逐项开关与一键还原。 |
 | `airhand` | AirHand 远程桌面 | `ikuaiapp/airhand` | `PRIVATE`（Release 同步收录） | `0.4.3` / `v0.4.3` | `3.7.x` | `5,670,123 B` (~5.4 MiB) | 高性能低延迟远程桌面中转站与内置 Web 控制台（QUIC/硬件编解码，适配 iKuai 3.7.x x64） |
-| `socks5-server` | SK5服务端 | `ikuaiapp/socks5-server` | `PRIVATE`（Release 同步收录） | `0.0.3` / `v0.0.3` | `3.7.x` | `22,680,165 B` (~21.6 MiB) | 爱快 3.7.x 多协议代理中转服务端与多 WAN/vwan/VPN 代理 IP 生成插件，支持 Hysteria2/VLESS-REALITY/TUIC/SS-2022/Trojan/VMess/SOCKS5、多上游 HA 故障切换、单端口月流量限额、免登录订阅 URL 与离线二维码。 |
+| `socks5-server` | SK5服务端 | `ikuaiapp/socks5-server` | `PRIVATE`（Release 同步收录） | `0.0.4` / `v0.0.4` | `3.7.x` | `22,681,674 B` (~21.6 MiB) | 爱快 3.7.x 多协议代理中转服务端与多 WAN/vwan/VPN 代理 IP 生成插件，支持 Hysteria2/VLESS-REALITY/TUIC/SS-2022/Trojan/VMess/SOCKS5、多上游 HA 故障切换、单端口月流量限额、免登录订阅 URL 与离线二维码。 |
 
 > **大体积插件提示**：`docker`（~95.4 MiB）与 `MeshCentral`（~120.0 MiB）超过原厂 iKuai `3.7.26` 的 50 MiB 默认上传限制，需配合 `plugin-store` 提供的 `128 MiB` 上传放行守护、在线安装链路或 `safe_import.sh` 使用，并确保 `/etc/log` 与 `/tmp` 拥有充足可用空间。
 
