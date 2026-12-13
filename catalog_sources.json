@@ -365,8 +365,8 @@
       "alias": "SK5服务端",
       "repo": "ikuaiapp/socks5-server",
       "visibility": "public",
-      "tag": "v0.0.6",
-      "version": "0.0.6",
+      "tag": "v0.0.7",
+      "version": "0.0.7",
       "arch": [
         "x86_64"
       ],
@@ -377,9 +377,9 @@
       "manufacturer": "ikuaiapp",
       "releasenotes": "",
       "only_offline_install": false,
-      "asset_name": "socks5-server-0.0.6-ikuai-3.7.x-x64.tar.gz",
-      "sha256": "7cbb953b919982c49d8bbac3ca97abc76663531dd084d82a25ada59f2cc87a10",
-      "size": 22687640,
+      "asset_name": "socks5-server-0.0.7-ikuai-3.7.x-x64.tar.gz",
+      "sha256": "ec7c3d4a84b4709e9bc2b8a922431c9fb3e865bc2f07e3e364a814f9461799f0",
+      "size": 22687934,
       "icon": "icons/socks5-server.png",
       "source_visibility": "private",
       "release_repo": "ikuaiapp/plugin-hub",
