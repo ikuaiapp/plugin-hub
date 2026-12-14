@@ -1,7 +1,7 @@
 {
   "target": {
     "catalog_schema_version": 1,
-    "catalog_version": "1.0.36",
+    "catalog_version": "1.0.37",
     "compat_ikuai": "3.7.x",
     "architecture": "x86_64",
     "hosting_branch": "main",
@@ -70,12 +70,12 @@
         "source_visibility": "private",
         "release_repo": "ikuaiapp/plugin-hub",
         "release_tag": "v1.0.0",
-        "tag": "v3.7.27",
-        "version": "3.7.27",
-        "asset_name": "vnt2-ikuai-3.7.27_x86_64.tar.gz",
-        "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/vnt2-ikuai-3.7.27_x86_64.tar.gz",
-        "sha256": "54a87f1b6208e2ad46642edc7d16a01ce8abb5a0840ae595edd63fa13f10919d",
-        "size": 11942231,
+        "tag": "v3.7.27.1",
+        "version": "3.7.27.1",
+        "asset_name": "vnt2-ikuai-3.7.27.1_x86_64.tar.gz",
+        "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/vnt2-ikuai-3.7.27.1_x86_64.tar.gz",
+        "sha256": "26a7e2084aa3a6e62bad98e880180cb0117112695ea384bc4a7b539ee2fe7c2b",
+        "size": 12241489,
         "icon_source_relpath": "vnt2/html/vnt2.png",
         "icon_sha256": "25946dbb92b7dba836681c376ff47ffe58f7efbe7cfa00cc3b92f13575fdd82c"
       },

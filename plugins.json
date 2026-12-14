@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-13T05:32:46Z",
+  "generated_at": "2026-12-14T09:13:38Z",
   "hub_repo": "ikuaiapp/plugin-hub",
   "mirrors": {
     "raw": [
@@ -151,8 +151,8 @@
       "name": "vnt2",
       "alias": "VNT 套件",
       "repo": "ikuaiapp/vnt",
-      "tag": "v3.7.27",
-      "version": "3.7.27",
+      "tag": "v3.7.27.1",
+      "version": "3.7.27.1",
       "arch": [
         "x64"
       ],
@@ -160,21 +160,21 @@
         "3.7.x"
       ],
       "description": "VNT 2.x 客户端与 VNTS 服务端爱快一体化管理套件。",
-      "asset_name": "vnt2-ikuai-3.7.27_x86_64.tar.gz",
-      "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/vnt2-ikuai-3.7.27_x86_64.tar.gz",
+      "asset_name": "vnt2-ikuai-3.7.27.1_x86_64.tar.gz",
+      "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/vnt2-ikuai-3.7.27.1_x86_64.tar.gz",
       "mirror_urls": [
-        "https://gh-proxy.org/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/vnt2-ikuai-3.7.27_x86_64.tar.gz",
-        "https://ghfast.top/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/vnt2-ikuai-3.7.27_x86_64.tar.gz",
-        "https://gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/vnt2-ikuai-3.7.27_x86_64.tar.gz",
-        "https://cdn.gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/vnt2-ikuai-3.7.27_x86_64.tar.gz",
-        "https://edgeone.gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/vnt2-ikuai-3.7.27_x86_64.tar.gz",
-        "https://wget.la/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/vnt2-ikuai-3.7.27_x86_64.tar.gz"
+        "https://gh-proxy.org/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/vnt2-ikuai-3.7.27.1_x86_64.tar.gz",
+        "https://ghfast.top/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/vnt2-ikuai-3.7.27.1_x86_64.tar.gz",
+        "https://gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/vnt2-ikuai-3.7.27.1_x86_64.tar.gz",
+        "https://cdn.gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/vnt2-ikuai-3.7.27.1_x86_64.tar.gz",
+        "https://edgeone.gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/vnt2-ikuai-3.7.27.1_x86_64.tar.gz",
+        "https://wget.la/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/vnt2-ikuai-3.7.27.1_x86_64.tar.gz"
       ],
-      "sha256": "54a87f1b6208e2ad46642edc7d16a01ce8abb5a0840ae595edd63fa13f10919d",
-      "size": 11942231,
+      "sha256": "26a7e2084aa3a6e62bad98e880180cb0117112695ea384bc4a7b539ee2fe7c2b",
+      "size": 12241489,
       "icon": "icons/vnt2.png",
       "manufacturer": "ikuaiapp",
-      "releasenotes": "放宽平台固件校验兼容 iKuai 3.7.x（支持 3.7.27 及 3.7.26），保持现有备份清单向后兼容，完整保留分插件 RBAC 权限管控与 /etc/log 有界日志。",
+      "releasenotes": "升级内置上游组件至 VNT 2.0.13 客户端与补丁版 VNTS 2.0.10 服务端（含服务端端口映射管理界面），兼容 iKuai 3.7.x x86_64。",
       "only_offline_install": false
     },
     {
