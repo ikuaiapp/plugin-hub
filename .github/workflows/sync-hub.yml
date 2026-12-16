@@ -67,6 +67,20 @@ jobs:
           git push origin HEAD:main
           echo "changed=true" >> "$GITHUB_OUTPUT"
 
+      - name: Purge jsDelivr CDN cache
+        if: steps.commit_step.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+        run: |
+          echo "Purging jsDelivr cache for plugins.json..."
+          curl -fsS --max-time 15 "https://purge.jsdelivr.net/gh/ikuaiapp/plugin-hub@main/plugins.json" || echo "Warning: jsDelivr purge for plugins.json failed"
+          echo ""
+          if [ "${{ steps.commit_step.outputs.changed }}" = "true" ]; then
+            for icon in $(git diff-tree --no-commit-id --name-only -r HEAD -- icons/); do
+              echo "Purging jsDelivr cache for ${icon}..."
+              curl -fsS --max-time 15 "https://purge.jsdelivr.net/gh/ikuaiapp/plugin-hub@main/${icon}" || echo "Warning: jsDelivr purge for ${icon} failed"
+              echo ""
+            done
+          fi
+
       - name: Verify live mirror and asset integrity
         run: |
           python3 -B scripts/verify_mirrors.py --check-assets --all-plugins --json
