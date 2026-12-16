@@ -17,7 +17,7 @@
 | `docker` | Docker容器 | `ikuaiapp/docker` | `PRIVATE`（Release 同步收录） | `28.5.2` / `v28.5.2` | `3.7.x` | `100,046,010 B` (~95.4 MiB) | 通过Docker功能，用户可以打包应用以及依赖包到一个可移植的镜像中，然后发布到任何流行的 Linux或Windows 机器上，也可以实现虚拟化。容器是完全使用沙箱机制，相互之间不会有任何接口。 |
 | `MeshCentral` | MeshCentral 远程管理 | `ikuaiapp/MeshCentral` | `PRIVATE`（Release 同步收录） | `3.7.27.1` / `v3.7.27.1` | `3.7.x` | `86,527,389 B` (~82.5 MiB) | 在爱快路由器本机运行 MeshCentral 1.3.1 远程管理平台（适配 iKuai 3.7.x x64） |
 | `vnt2` | VNT 套件 | `ikuaiapp/vnt` | `PRIVATE`（Release 同步收录） | `3.7.27.1` / `v3.7.27.1` | `3.7.x` | `12,241,489 B` (~11.7 MiB) | VNT 2.x 客户端与 VNTS 服务端爱快一体化管理套件。 |
-| `vnstat` | vnStat 流量统计 | `ikuaiapp/vnstat` | `PRIVATE`（Release 同步收录） | `3.7.26` / `v3.7.26` | `3.7.26+` | `1,395,719 B` (~1.3 MiB) | WAN出口与每接口独立账期流量统计（内置 vnStat 2.14） |
+| `vnstat` | vnStat 流量统计 | `ikuaiapp/vnstat` | `PRIVATE`（Release 同步收录） | `3.7.27` / `v3.7.27` | `3.7.x` | `1,398,009 B` (~1.3 MiB) | WAN出口与每接口独立账期流量统计（内置 vnStat 2.14） |
 | `system-tools` | 系统工具 | `ikuaiapp/system-tools` | `PRIVATE`（Release 同步收录） | `1.2.0` / `v1.2.0` | `3.7.x` | `287,711 B` (~281 KiB) | 爱快 3.7.x 全架构（x86_64/ARM64）系统安全加固、官方外联屏蔽、体验企业版切换（仅 x86）与路由ID管理插件 |
 | `ikev2-cert` | IKEv2证书申请 | `ikuaiapp/ikev2-acme` | `PRIVATE`（Release 同步收录） | `3.1.8` / `v3.1.8` | `3.7.x` | `116,329 B` (~114 KiB) | 腾讯云 DNSPod / Cloudflare DNS 验证，IKEv2 证书申请、续期及应用（acme.sh 3.1.8，支持 x86_64 与 ARM64） |
 | `Ttyd` | Ttyd终端 | `ikuaiapp/ttyd` | `PRIVATE`（Release 同步收录） | `1.7.7` / `v1.7.7` | `3.7.x` | `933,589 B` (~912 KiB) | Ttyd 是一个用于将命令行终端（TTY）共享到 Web 浏览器中的开源工具。通过路由器会话内嵌鉴权、分账号分插件 RBAC 权限控制与 Unix Socket 隔离，支持快速安全进入路由器终端。 |

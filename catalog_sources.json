@@ -170,28 +170,35 @@
       "alias": "vnStat 流量统计",
       "repo": "ikuaiapp/vnstat",
       "visibility": "public",
-      "tag": "v3.7.26",
-      "version": "3.7.26",
+      "tag": "v3.7.27",
+      "version": "3.7.27",
       "arch": [
-        "x64"
+        "x64",
+        "arm64"
       ],
       "compat": [
-        "3.7.26+"
+        "3.7.x"
       ],
       "description": "WAN出口与每接口独立账期流量统计（内置 vnStat 2.14）",
       "manufacturer": "vnStat / ikuaiapp",
       "releasenotes": "",
       "only_offline_install": false,
-      "asset_name": "vnstat-3.7.26-ikuai-3.7.26-x64.tar.gz",
-      "sha256": "45ceebeafea81de5bf5be66948b750adbe1fff7f4e1a04fcfe2ba9b180c08600",
-      "size": 1395719,
-      "icon": "icons/vnstat.png",
-      "local_source": {
-        "dir": "vnstat",
-        "metadata_relpath": "payload/html/metadata.json",
-        "icon_relpath": "payload/html/vnstat.png",
-        "sha256_relpath": "releases/vnstat-3.7.26-ikuai-3.7.26-x64.tar.gz.sha256"
+      "asset_name": "vnstat-3.7.27-ikuai-3.7.x-x64.tar.gz",
+      "sha256": "2aa4e58205e0e78cd1ed444e00a1480c5367639d7e631c1799c51ceef296919d",
+      "size": 1398009,
+      "packages": {
+        "x64": {
+          "asset_name": "vnstat-3.7.27-ikuai-3.7.x-x64.tar.gz",
+          "sha256": "2aa4e58205e0e78cd1ed444e00a1480c5367639d7e631c1799c51ceef296919d",
+          "size": 1398009
+        },
+        "arm64": {
+          "asset_name": "vnstat-3.7.27-ikuai-3.7.x-arm64.tar.gz",
+          "sha256": "c1b7c2c33769ed413a3a1f66d2fb1b36ba3e0d628885f089b228a7eabcdce370",
+          "size": 973174
+        }
       },
+      "icon": "icons/vnstat.png",
       "source_visibility": "private",
       "release_repo": "ikuaiapp/plugin-hub",
       "release_tag": "v1.0.0"
