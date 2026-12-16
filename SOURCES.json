@@ -1,7 +1,7 @@
 {
   "target": {
     "catalog_schema_version": 1,
-    "catalog_version": "1.0.39",
+    "catalog_version": "1.0.40",
     "compat_ikuai": "3.7.x",
     "architecture": "x86_64",
     "hosting_branch": "main",
@@ -16,10 +16,21 @@
         "release_tag": "v1.0.0",
         "tag": "v3.7",
         "version": "3.7",
+        "arch": [
+          "x64"
+        ],
         "asset_name": "config-backup-3.7-ikuai-3.7.x-x64.tar.gz",
         "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/config-backup-3.7-ikuai-3.7.x-x64.tar.gz",
         "sha256": "d6a6a0216f9a6f8f923fdc918422bc225f205bc0bc6c4261e8cdf17ca91012d9",
         "size": 47239,
+        "packages": {
+          "x64": {
+            "asset_name": "config-backup-3.7-ikuai-3.7.x-x64.tar.gz",
+            "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/config-backup-3.7-ikuai-3.7.x-x64.tar.gz",
+            "sha256": "d6a6a0216f9a6f8f923fdc918422bc225f205bc0bc6c4261e8cdf17ca91012d9",
+            "size": 47239
+          }
+        },
         "icon_source_relpath": "router_backup/html/router_backup.png",
         "icon_sha256": "6e36f984ed7cc3dc2efaceef60c7062c22af2c42dd2fa99c5388472206a5ca23"
       },
@@ -30,10 +41,21 @@
         "release_tag": "v1.0.0",
         "tag": "v2.6.1",
         "version": "2.6.1",
+        "arch": [
+          "x64"
+        ],
         "asset_name": "fn-knock-2.6.1-ikuai-3.7.x-x64.tar.gz",
         "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/fn-knock-2.6.1-ikuai-3.7.x-x64.tar.gz",
         "sha256": "67c0fd3b0efff168ad0b0c3a95727200dc991db0b8427b9eaa5ffa9052808e3e",
         "size": 32682457,
+        "packages": {
+          "x64": {
+            "asset_name": "fn-knock-2.6.1-ikuai-3.7.x-x64.tar.gz",
+            "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/fn-knock-2.6.1-ikuai-3.7.x-x64.tar.gz",
+            "sha256": "67c0fd3b0efff168ad0b0c3a95727200dc991db0b8427b9eaa5ffa9052808e3e",
+            "size": 32682457
+          }
+        },
         "icon_source_relpath": "fn-knock/html/fn-knock.png",
         "icon_sha256": "ab54cf8316515f214b4f62959116648a88afe4c3f9e96e6d9b8da8a1914b7131"
       },
@@ -44,10 +66,21 @@
         "release_tag": "v1.0.0",
         "tag": "v28.5.2",
         "version": "28.5.2",
+        "arch": [
+          "x64"
+        ],
         "asset_name": "docker-28.5.2-ikuai-3.7-x64.tar.gz",
         "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/docker-28.5.2-ikuai-3.7-x64.tar.gz",
         "sha256": "56157c934f3816f4ae6c53b6d070f359453b092bd375668a211fbcddb1f4600c",
         "size": 100046010,
+        "packages": {
+          "x64": {
+            "asset_name": "docker-28.5.2-ikuai-3.7-x64.tar.gz",
+            "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/docker-28.5.2-ikuai-3.7-x64.tar.gz",
+            "sha256": "56157c934f3816f4ae6c53b6d070f359453b092bd375668a211fbcddb1f4600c",
+            "size": 100046010
+          }
+        },
         "icon_source_relpath": "docker/html/docker.png",
         "icon_sha256": "c0637cce45c67407705a21f45698611b8f393a686ede4fd63519ebdf093a0538"
       },
@@ -58,10 +91,21 @@
         "release_tag": "v1.0.0",
         "tag": "v3.7.27.1",
         "version": "3.7.27.1",
+        "arch": [
+          "x64"
+        ],
         "asset_name": "MeshCentral-3.7.27.1-ikuai-3.7.x-x64.tar.gz",
         "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/MeshCentral-3.7.27.1-ikuai-3.7.x-x64.tar.gz",
         "sha256": "4028918c915c463d74e0992b7d25b2f6ff55dfacf0c9c291dc3ddb139ce07247",
         "size": 86527389,
+        "packages": {
+          "x64": {
+            "asset_name": "MeshCentral-3.7.27.1-ikuai-3.7.x-x64.tar.gz",
+            "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/MeshCentral-3.7.27.1-ikuai-3.7.x-x64.tar.gz",
+            "sha256": "4028918c915c463d74e0992b7d25b2f6ff55dfacf0c9c291dc3ddb139ce07247",
+            "size": 86527389
+          }
+        },
         "icon_source_relpath": "MeshCentral/html/MeshCentral.png",
         "icon_sha256": "1b7d9724b4636be4ab88c373af21d5278b9f951acabcc6678c15c9b9ad7bc394"
       },
@@ -72,10 +116,21 @@
         "release_tag": "v1.0.0",
         "tag": "v3.7.27.1",
         "version": "3.7.27.1",
+        "arch": [
+          "x64"
+        ],
         "asset_name": "vnt2-ikuai-3.7.27.1_x86_64.tar.gz",
         "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/vnt2-ikuai-3.7.27.1_x86_64.tar.gz",
         "sha256": "26a7e2084aa3a6e62bad98e880180cb0117112695ea384bc4a7b539ee2fe7c2b",
         "size": 12241489,
+        "packages": {
+          "x64": {
+            "asset_name": "vnt2-ikuai-3.7.27.1_x86_64.tar.gz",
+            "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/vnt2-ikuai-3.7.27.1_x86_64.tar.gz",
+            "sha256": "26a7e2084aa3a6e62bad98e880180cb0117112695ea384bc4a7b539ee2fe7c2b",
+            "size": 12241489
+          }
+        },
         "icon_source_relpath": "vnt2/html/vnt2.png",
         "icon_sha256": "25946dbb92b7dba836681c376ff47ffe58f7efbe7cfa00cc3b92f13575fdd82c"
       },
@@ -86,10 +141,21 @@
         "release_tag": "v1.0.0",
         "tag": "v3.7.26",
         "version": "3.7.26",
+        "arch": [
+          "x64"
+        ],
         "asset_name": "vnstat-3.7.26-ikuai-3.7.26-x64.tar.gz",
         "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/vnstat-3.7.26-ikuai-3.7.26-x64.tar.gz",
         "sha256": "45ceebeafea81de5bf5be66948b750adbe1fff7f4e1a04fcfe2ba9b180c08600",
         "size": 1395719,
+        "packages": {
+          "x64": {
+            "asset_name": "vnstat-3.7.26-ikuai-3.7.26-x64.tar.gz",
+            "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/vnstat-3.7.26-ikuai-3.7.26-x64.tar.gz",
+            "sha256": "45ceebeafea81de5bf5be66948b750adbe1fff7f4e1a04fcfe2ba9b180c08600",
+            "size": 1395719
+          }
+        },
         "icon_source_relpath": "payload/html/vnstat.png",
         "icon_sha256": "6c15449d945bbe91f948cca53fab7daf7162206e6c7d9b1f0c30eff225a875dc"
       },
@@ -100,10 +166,21 @@
         "release_tag": "v1.0.0",
         "tag": "v1.1.9",
         "version": "1.1.9",
+        "arch": [
+          "x64"
+        ],
         "asset_name": "system-tools-1.1.9-ikuai-3.7.x-x64.tar.gz",
         "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/system-tools-1.1.9-ikuai-3.7.x-x64.tar.gz",
         "sha256": "c50c5f79ff26b144db52f807e2e2fc5d77f3243547ff575351270e25401e40f6",
         "size": 284169,
+        "packages": {
+          "x64": {
+            "asset_name": "system-tools-1.1.9-ikuai-3.7.x-x64.tar.gz",
+            "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/system-tools-1.1.9-ikuai-3.7.x-x64.tar.gz",
+            "sha256": "c50c5f79ff26b144db52f807e2e2fc5d77f3243547ff575351270e25401e40f6",
+            "size": 284169
+          }
+        },
         "icon_source_relpath": "system-tools/html/system-tools.png",
         "icon_sha256": "ced3fb18c2654fe6dafd4b1a59b43857bdd0421586963b8381ecad421cc0b907"
       },
@@ -114,10 +191,21 @@
         "release_tag": "v1.0.0",
         "tag": "v3.1.7",
         "version": "3.1.7",
+        "arch": [
+          "x64"
+        ],
         "asset_name": "ikev2-acme-3.1.7-ikuai-3.7.x-x64.tar.gz",
         "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/ikev2-acme-3.1.7-ikuai-3.7.x-x64.tar.gz",
         "sha256": "dd60e3b0b5cf83a3d32f9f4e859019b6a0d252c85b79da4dc5ac0d5e246fcfa6",
         "size": 113141,
+        "packages": {
+          "x64": {
+            "asset_name": "ikev2-acme-3.1.7-ikuai-3.7.x-x64.tar.gz",
+            "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/ikev2-acme-3.1.7-ikuai-3.7.x-x64.tar.gz",
+            "sha256": "dd60e3b0b5cf83a3d32f9f4e859019b6a0d252c85b79da4dc5ac0d5e246fcfa6",
+            "size": 113141
+          }
+        },
         "icon_source_relpath": "ikev2-cert/html/ikev2-cert.png",
         "icon_sha256": "a8dd1989ce0979b13cbda66e1be96e184676897ad8d6ce2626c7d3acd7df3742"
       },
@@ -128,10 +216,21 @@
         "release_tag": "v1.0.0",
         "tag": "v1.7.7",
         "version": "1.7.7",
+        "arch": [
+          "x64"
+        ],
         "asset_name": "ttyd-1.7.7-ikuai-3.7.x-x64.tar.gz",
         "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/ttyd-1.7.7-ikuai-3.7.x-x64.tar.gz",
         "sha256": "771c3b50413ed8690bbf8aac2450a3c34aac1089bb5e5cdd933a078d36dd4da3",
         "size": 933391,
+        "packages": {
+          "x64": {
+            "asset_name": "ttyd-1.7.7-ikuai-3.7.x-x64.tar.gz",
+            "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/ttyd-1.7.7-ikuai-3.7.x-x64.tar.gz",
+            "sha256": "771c3b50413ed8690bbf8aac2450a3c34aac1089bb5e5cdd933a078d36dd4da3",
+            "size": 933391
+          }
+        },
         "icon_source_relpath": "Ttyd/html/Ttyd.png",
         "icon_sha256": "21964f858474fce7d828ab9986f2c9df2b555ffa9d2057608af32c14a116c9b7"
       },
@@ -140,12 +239,30 @@
         "source_visibility": "private",
         "release_repo": "ikuaiapp/plugin-hub",
         "release_tag": "v1.0.0",
-        "tag": "v0.16",
-        "version": "0.16",
-        "asset_name": "socks5-0.16-ikuai-3.7.x-x64.tar.gz",
-        "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/socks5-0.16-ikuai-3.7.x-x64.tar.gz",
-        "sha256": "90ca4d4d38a39bf830bba3b6c888b3d3acadb98b7f1188dfe45790385369536c",
-        "size": 25564669,
+        "tag": "v0.17",
+        "version": "0.17",
+        "arch": [
+          "x64",
+          "arm64"
+        ],
+        "asset_name": "socks5-0.17-ikuai-3.7.x-x64.tar.gz",
+        "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/socks5-0.17-ikuai-3.7.x-x64.tar.gz",
+        "sha256": "b30422fcacab8e2c96ba9235c7f56b1a651b45e487180b74b1aa0b4159f20368",
+        "size": 25564656,
+        "packages": {
+          "x64": {
+            "asset_name": "socks5-0.17-ikuai-3.7.x-x64.tar.gz",
+            "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/socks5-0.17-ikuai-3.7.x-x64.tar.gz",
+            "sha256": "b30422fcacab8e2c96ba9235c7f56b1a651b45e487180b74b1aa0b4159f20368",
+            "size": 25564656
+          },
+          "arm64": {
+            "asset_name": "socks5-0.17-ikuai-3.7.x-arm64.tar.gz",
+            "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/socks5-0.17-ikuai-3.7.x-arm64.tar.gz",
+            "sha256": "c23f16d1ae182e4bd64a2fa1cb064da7d9de1ce8eea3c8fc0fce529d05086c1d",
+            "size": 8543878
+          }
+        },
         "icon_sha256": "eeb387b49d2caa03e0e8578a371a02e1697b851f45d535ba0ce78b0466c8168e"
       },
       "mystyle": {
@@ -155,10 +272,21 @@
         "release_tag": "v1.0.0",
         "tag": "v0.05",
         "version": "0.05",
+        "arch": [
+          "x64"
+        ],
         "asset_name": "mystyle-0.05-ikuai-3.7.x.tar.gz",
         "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/mystyle-0.05-ikuai-3.7.x.tar.gz",
         "sha256": "cdd5996ccebb051cd27fec1320b831551cbb9d351515511084d8b2036a0d8b6b",
         "size": 22901,
+        "packages": {
+          "x64": {
+            "asset_name": "mystyle-0.05-ikuai-3.7.x.tar.gz",
+            "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/mystyle-0.05-ikuai-3.7.x.tar.gz",
+            "sha256": "cdd5996ccebb051cd27fec1320b831551cbb9d351515511084d8b2036a0d8b6b",
+            "size": 22901
+          }
+        },
         "icon_sha256": "4e000761576547d1cf01afffa8465b2831b91bed1ece2b51e8282ad4e66b5957"
       },
       "airhand": {
@@ -168,10 +296,21 @@
         "release_tag": "v1.0.0",
         "tag": "v0.4.4",
         "version": "0.4.4",
+        "arch": [
+          "x64"
+        ],
         "asset_name": "airhand-0.4.4-ikuai-3.7.x-x64.tar.gz",
         "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/airhand-0.4.4-ikuai-3.7.x-x64.tar.gz",
         "sha256": "aa9a927a2e40177f471eca94bfc94e00a2fc96fc1170f7107dc8c7fb875c5907",
         "size": 5884611,
+        "packages": {
+          "x64": {
+            "asset_name": "airhand-0.4.4-ikuai-3.7.x-x64.tar.gz",
+            "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/airhand-0.4.4-ikuai-3.7.x-x64.tar.gz",
+            "sha256": "aa9a927a2e40177f471eca94bfc94e00a2fc96fc1170f7107dc8c7fb875c5907",
+            "size": 5884611
+          }
+        },
         "icon_sha256": "926b00d981b50dd32e7296e30b678f8c2fe1ead105f05691f147cbc4e8cf1300"
       },
       "socks5-server": {
@@ -181,10 +320,21 @@
         "release_tag": "v1.0.0",
         "tag": "v0.0.7",
         "version": "0.0.7",
+        "arch": [
+          "x86_64"
+        ],
         "asset_name": "socks5-server-0.0.7-ikuai-3.7.x-x64.tar.gz",
         "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/socks5-server-0.0.7-ikuai-3.7.x-x64.tar.gz",
         "sha256": "ec7c3d4a84b4709e9bc2b8a922431c9fb3e865bc2f07e3e364a814f9461799f0",
         "size": 22687934,
+        "packages": {
+          "x86_64": {
+            "asset_name": "socks5-server-0.0.7-ikuai-3.7.x-x64.tar.gz",
+            "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/socks5-server-0.0.7-ikuai-3.7.x-x64.tar.gz",
+            "sha256": "ec7c3d4a84b4709e9bc2b8a922431c9fb3e865bc2f07e3e364a814f9461799f0",
+            "size": 22687934
+          }
+        },
         "icon_sha256": "2071d4c72ff73c464a36f4176bd81e36a6691c067b0abe534eac941d353821d3"
       }
     },
