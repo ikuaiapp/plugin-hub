@@ -201,29 +201,29 @@
       "alias": "系统工具",
       "repo": "ikuaiapp/system-tools",
       "visibility": "public",
-      "tag": "v1.1.9",
-      "version": "1.1.9",
+      "tag": "v1.2.0",
+      "version": "1.2.0",
       "arch": [
-        "x64"
+        "all"
       ],
       "compat": [
         "3.7.x"
       ],
-      "description": "爱快 3.7.x 系统安全加固、官方外联屏蔽、体验企业版切换与路由ID管理插件",
+      "description": "爱快 3.7.x 全架构（x86_64/ARM64）系统安全加固、官方外联屏蔽、体验企业版切换（仅 x86）与路由ID管理插件",
       "manufacturer": "ikuaiapp",
-      "releasenotes": "",
+      "releasenotes": "v1.2.0：支持 iKuai 3.7.x 全架构通用单包（x86_64 + ARM64/IK-Q3000）；ARM64/闪存硬件路由自动安全降级体验企业版与路由ID管理为仅 x86 支持，修复独立 /usr/sbin/cre 包装与 ikmessages 符号链接保持，收紧 runtime.log 轮转至 128 KiB x 3。",
       "only_offline_install": false,
-      "asset_name": "system-tools-1.1.9-ikuai-3.7.x-x64.tar.gz",
-      "sha256": "c50c5f79ff26b144db52f807e2e2fc5d77f3243547ff575351270e25401e40f6",
-      "size": 284169,
-      "icon": "icons/system-tools.png",
-      "local_source": {
-        "dir": "system-tools",
-        "metadata_relpath": "system-tools/html/metadata.json",
-        "icon_relpath": "system-tools/html/system-tools.png",
-        "sha256_relpath": "releases/system-tools-1.1.9-ikuai-3.7.x-x64.tar.gz.sha256",
-        "manifest_relpath": "releases/BUILD-MANIFEST.json"
+      "asset_name": "system-tools-1.2.0-ikuai-3.7.x-all.tar.gz",
+      "sha256": "742abd99758baeb5baa72abbf3a002122b4556d0379f9d1fca54fba561bdb623",
+      "size": 287711,
+      "packages": {
+        "all": {
+          "asset_name": "system-tools-1.2.0-ikuai-3.7.x-all.tar.gz",
+          "sha256": "742abd99758baeb5baa72abbf3a002122b4556d0379f9d1fca54fba561bdb623",
+          "size": 287711
+        }
       },
+      "icon": "icons/system-tools.png",
       "source_visibility": "private",
       "release_repo": "ikuaiapp/plugin-hub",
       "release_tag": "v1.0.0"
