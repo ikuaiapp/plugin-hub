@@ -268,18 +268,31 @@
       "tag": "v1.7.7",
       "version": "1.7.7",
       "arch": [
-        "x64"
+        "x64",
+        "arm64"
       ],
       "compat": [
         "3.7.x"
       ],
       "description": "Ttyd 是一个用于将命令行终端（TTY）共享到 Web 浏览器中的开源工具。通过路由器会话内嵌鉴权、分账号分插件 RBAC 权限控制与 Unix Socket 隔离，支持快速安全进入路由器终端。",
       "manufacturer": "iKuai",
-      "releasenotes": "适配 plugin-store v2.2.0 分账号分插件 RBAC（终端与写操作强制要求可修改 x 权限，只读 r 账号仅展示状态并隐藏终端，取消 x 权限 1 秒内断开 WebSocket）。",
+      "releasenotes": "新增 x86_64 与 ARM64（IK-Q3000 / MT7981B，3.7.x）双架构独立安装包，兼容 Q3000 交互式 Shell（/bin/bash 回退 /bin/ash）与 plugin-store v2.2.0 分账号分插件 RBAC。",
       "only_offline_install": false,
       "asset_name": "ttyd-1.7.7-ikuai-3.7.x-x64.tar.gz",
-      "sha256": "771c3b50413ed8690bbf8aac2450a3c34aac1089bb5e5cdd933a078d36dd4da3",
-      "size": 933391,
+      "sha256": "914dcaf726ab244ccd19d1fd18eccebfdcbc9d554074cb779c023128a4cc45d4",
+      "size": 933589,
+      "packages": {
+        "x64": {
+          "asset_name": "ttyd-1.7.7-ikuai-3.7.x-x64.tar.gz",
+          "sha256": "914dcaf726ab244ccd19d1fd18eccebfdcbc9d554074cb779c023128a4cc45d4",
+          "size": 933589
+        },
+        "arm64": {
+          "asset_name": "ttyd-1.7.7-ikuai-3.7.x-arm64.tar.gz",
+          "sha256": "f24d8143dfba4c6279eb77ac4fb1d3d7845dc9414dd2780c85bbb5b2118b75ca",
+          "size": 940539
+        }
+      },
       "icon": "icons/Ttyd.png",
       "source_visibility": "private",
       "release_repo": "ikuaiapp/plugin-hub",
