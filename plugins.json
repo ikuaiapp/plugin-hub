@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-16T09:25:32Z",
+  "generated_at": "2026-12-16T09:32:31Z",
   "hub_repo": "ikuaiapp/plugin-hub",
   "mirrors": {
     "raw": [
@@ -353,46 +353,46 @@
       "name": "ikev2-cert",
       "alias": "IKEv2证书申请",
       "repo": "ikuaiapp/ikev2-acme",
-      "tag": "v3.1.7",
-      "version": "3.1.7",
+      "tag": "v3.1.8",
+      "version": "3.1.8",
       "arch": [
-        "x64"
+        "all"
       ],
       "compat": [
         "3.7.x"
       ],
-      "description": "腾讯云 DNSPod / Cloudflare DNS 验证，IKEv2 证书申请、续期及应用（acme.sh 3.1.7）",
-      "asset_name": "ikev2-acme-3.1.7-ikuai-3.7.x-x64.tar.gz",
-      "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/ikev2-acme-3.1.7-ikuai-3.7.x-x64.tar.gz",
+      "description": "腾讯云 DNSPod / Cloudflare DNS 验证，IKEv2 证书申请、续期及应用（acme.sh 3.1.8，支持 x86_64 与 ARM64）",
+      "asset_name": "ikev2-acme-3.1.8-ikuai-3.7.x-all.tar.gz",
+      "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/ikev2-acme-3.1.8-ikuai-3.7.x-all.tar.gz",
       "mirror_urls": [
-        "https://gh-proxy.org/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/ikev2-acme-3.1.7-ikuai-3.7.x-x64.tar.gz",
-        "https://ghfast.top/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/ikev2-acme-3.1.7-ikuai-3.7.x-x64.tar.gz",
-        "https://gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/ikev2-acme-3.1.7-ikuai-3.7.x-x64.tar.gz",
-        "https://cdn.gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/ikev2-acme-3.1.7-ikuai-3.7.x-x64.tar.gz",
-        "https://edgeone.gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/ikev2-acme-3.1.7-ikuai-3.7.x-x64.tar.gz",
-        "https://wget.la/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/ikev2-acme-3.1.7-ikuai-3.7.x-x64.tar.gz"
+        "https://gh-proxy.org/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/ikev2-acme-3.1.8-ikuai-3.7.x-all.tar.gz",
+        "https://ghfast.top/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/ikev2-acme-3.1.8-ikuai-3.7.x-all.tar.gz",
+        "https://gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/ikev2-acme-3.1.8-ikuai-3.7.x-all.tar.gz",
+        "https://cdn.gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/ikev2-acme-3.1.8-ikuai-3.7.x-all.tar.gz",
+        "https://edgeone.gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/ikev2-acme-3.1.8-ikuai-3.7.x-all.tar.gz",
+        "https://wget.la/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/ikev2-acme-3.1.8-ikuai-3.7.x-all.tar.gz"
       ],
-      "sha256": "dd60e3b0b5cf83a3d32f9f4e859019b6a0d252c85b79da4dc5ac0d5e246fcfa6",
-      "size": 113141,
+      "sha256": "505ac7af1c421aab205cfa61260c2155682dc75779b51051262171fa4c27f269",
+      "size": 116329,
       "packages": {
-        "x64": {
-          "asset_name": "ikev2-acme-3.1.7-ikuai-3.7.x-x64.tar.gz",
-          "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/ikev2-acme-3.1.7-ikuai-3.7.x-x64.tar.gz",
+        "all": {
+          "asset_name": "ikev2-acme-3.1.8-ikuai-3.7.x-all.tar.gz",
+          "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/ikev2-acme-3.1.8-ikuai-3.7.x-all.tar.gz",
           "mirror_urls": [
-            "https://gh-proxy.org/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/ikev2-acme-3.1.7-ikuai-3.7.x-x64.tar.gz",
-            "https://ghfast.top/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/ikev2-acme-3.1.7-ikuai-3.7.x-x64.tar.gz",
-            "https://gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/ikev2-acme-3.1.7-ikuai-3.7.x-x64.tar.gz",
-            "https://cdn.gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/ikev2-acme-3.1.7-ikuai-3.7.x-x64.tar.gz",
-            "https://edgeone.gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/ikev2-acme-3.1.7-ikuai-3.7.x-x64.tar.gz",
-            "https://wget.la/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/ikev2-acme-3.1.7-ikuai-3.7.x-x64.tar.gz"
+            "https://gh-proxy.org/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/ikev2-acme-3.1.8-ikuai-3.7.x-all.tar.gz",
+            "https://ghfast.top/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/ikev2-acme-3.1.8-ikuai-3.7.x-all.tar.gz",
+            "https://gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/ikev2-acme-3.1.8-ikuai-3.7.x-all.tar.gz",
+            "https://cdn.gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/ikev2-acme-3.1.8-ikuai-3.7.x-all.tar.gz",
+            "https://edgeone.gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/ikev2-acme-3.1.8-ikuai-3.7.x-all.tar.gz",
+            "https://wget.la/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/ikev2-acme-3.1.8-ikuai-3.7.x-all.tar.gz"
           ],
-          "sha256": "dd60e3b0b5cf83a3d32f9f4e859019b6a0d252c85b79da4dc5ac0d5e246fcfa6",
-          "size": 113141
+          "sha256": "505ac7af1c421aab205cfa61260c2155682dc75779b51051262171fa4c27f269",
+          "size": 116329
         }
       },
       "icon": "icons/ikev2-cert.png",
       "manufacturer": "本地插件适配",
-      "releasenotes": "",
+      "releasenotes": "v3.1.8：升级内置 acme.sh 至 3.1.8，解除仅限 x86_64 架构限制，支持爱快 3.7.x x86_64 与 ARM64（IK-Q3000 / MT7981B）通用单包（arch=[\"all\"]）。",
       "only_offline_install": false
     },
     {
