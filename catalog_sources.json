@@ -31,29 +31,29 @@
       "alias": "路由远程备份",
       "repo": "ikuaiapp/config-backup",
       "visibility": "public",
-      "tag": "v3.7",
-      "version": "3.7",
+      "tag": "v3.7.1",
+      "version": "3.7.1",
       "arch": [
-        "x64"
+        "all"
       ],
       "compat": [
         "3.7.x"
       ],
-      "description": "自定义时间备份爱快路由原生配置，支持本地与当前设备远端 FTP/FTPS 管理及校验恢复",
+      "description": "自定义时间备份爱快路由原生配置，支持本地与当前设备远端 FTP/FTPS 管理及校验恢复（支持 x86_64 与 ARM64）",
       "manufacturer": "ikuaiapp",
-      "releasenotes": "",
+      "releasenotes": "v3.7.1：解除仅限 x86_64 架构限制，发布 x86_64 与 ARM64（IK-Q3000 / MT7981B）全架构通用单包（arch=[\"all\"]），新增 26 MiB 小闪存自适应本地备份与日志容量控制。",
       "only_offline_install": false,
-      "asset_name": "config-backup-3.7-ikuai-3.7.x-x64.tar.gz",
-      "sha256": "d6a6a0216f9a6f8f923fdc918422bc225f205bc0bc6c4261e8cdf17ca91012d9",
-      "size": 47239,
-      "icon": "icons/router_backup.png",
-      "local_source": {
-        "dir": "config-backup",
-        "metadata_relpath": "router_backup/html/metadata.json",
-        "icon_relpath": "router_backup/html/router_backup.png",
-        "sha256_relpath": "releases/config-backup-3.7-ikuai-3.7.x-x64.tar.gz.sha256",
-        "manifest_relpath": "releases/BUILD-MANIFEST.json"
+      "asset_name": "config-backup-3.7.1-ikuai-3.7.x-all.tar.gz",
+      "sha256": "b22c1154a35d1dfd334550d0a83c0c938fb59ea9e0955671d5eb61f1b40d9b0f",
+      "size": 48511,
+      "packages": {
+        "all": {
+          "asset_name": "config-backup-3.7.1-ikuai-3.7.x-all.tar.gz",
+          "sha256": "b22c1154a35d1dfd334550d0a83c0c938fb59ea9e0955671d5eb61f1b40d9b0f",
+          "size": 48511
+        }
       },
+      "icon": "icons/router_backup.png",
       "source_visibility": "private",
       "release_repo": "ikuaiapp/plugin-hub",
       "release_tag": "v1.0.0"
