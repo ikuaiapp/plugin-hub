@@ -366,7 +366,49 @@ def _validate_plugin_entry(plugin: Any, idx: int) -> dict[str, Any]:
         val = plugin.get(req_key)
         if not isinstance(val, str) or not val.strip():
             raise ValueError(f"plugin entry [{idx}] missing or invalid {req_key!r}")
+    if "packages" in plugin:
+        packages = plugin["packages"]
+        if not isinstance(packages, dict) or not packages:
+            raise ValueError(f"plugin entry [{idx}] 'packages' must be a non-empty object")
+        for arch_key, pkg in packages.items():
+            if not isinstance(arch_key, str) or not arch_key.strip():
+                raise ValueError(f"plugin entry [{idx}] has invalid package architecture key {arch_key!r}")
+            if not isinstance(pkg, dict):
+                raise ValueError(f"plugin entry [{idx}] packages.{arch_key} must be an object")
+            for req_key in ("download_url", "sha256", "asset_name"):
+                val = pkg.get(req_key)
+                if not isinstance(val, str) or not val.strip():
+                    raise ValueError(f"plugin entry [{idx}] packages.{arch_key} missing or invalid {req_key!r}")
     return plugin
+
+
+def _collect_plugin_packages(plugin: dict[str, Any]) -> list[tuple[str, str, str, str]]:
+    """Return deduplicated (arch_label, download_url, sha256, asset_name) tuples for a plugin."""
+    collected: list[tuple[str, str, str, str]] = []
+    seen: set[tuple[str, str, str]] = set()
+
+    def _add(arch_label: str, download_url: str, sha256: str, asset_name: str) -> None:
+        key = (download_url, sha256, asset_name)
+        if key not in seen:
+            seen.add(key)
+            collected.append((arch_label, download_url, sha256, asset_name))
+
+    raw_packages = plugin.get("packages")
+    if isinstance(raw_packages, dict):
+        for arch_key, pkg in raw_packages.items():
+            _add(
+                str(arch_key),
+                str(pkg["download_url"]),
+                str(pkg["sha256"]),
+                str(pkg["asset_name"]),
+            )
+    _add(
+        "primary",
+        str(plugin["download_url"]),
+        str(plugin["sha256"]),
+        str(plugin["asset_name"]),
+    )
+    return collected
 
 
 def load_index(index_path: Path) -> dict[str, Any]:
@@ -423,11 +465,9 @@ def verify_all(
         results.append(res)
 
     per_plugin_ok = True
+    packages_checked = 0
     for plugin in validated_plugins:
         sample_icon = str(plugin["icon"])
-        sample_url = str(plugin["download_url"])
-        sample_sha256 = str(plugin["sha256"])
-        sample_asset = str(plugin["asset_name"])
 
         p_icon_ok = 0
         if check_assets:
@@ -443,44 +483,48 @@ def verify_all(
                 results.append(res)
                 if res.ok:
                     p_icon_ok += 1
+            if p_icon_ok < min_raw:
+                per_plugin_ok = False
 
-        p_sha_ok = 0
-        for role, mirror, sidecar_url in build_release_targets(index, f"{sample_url}.sha256"):
-            res = _probe_single(
-                client,
-                role=role,
-                mirror=mirror,
-                url=sidecar_url,
-                timeout=timeout,
-                validator=lambda body, s=sample_sha256, a=sample_asset: _validate_sha256_sidecar(body, s, a),
-                max_bytes=4096,
-            )
-            results.append(res)
-            if res.ok:
-                p_sha_ok += 1
-
-        p_range_ok = 0
-        if check_assets:
-            for role, mirror, asset_url in build_release_targets(index, sample_url):
+        for _arch_label, pkg_url, pkg_sha256, pkg_asset in _collect_plugin_packages(plugin):
+            packages_checked += 1
+            pkg_sha_ok = 0
+            for role, mirror, sidecar_url in build_release_targets(index, f"{pkg_url}.sha256"):
                 res = _probe_single(
                     client,
-                    role=f"{role}_range",
+                    role=role,
                     mirror=mirror,
-                    url=asset_url,
+                    url=sidecar_url,
                     timeout=timeout,
-                    validator=_validate_gzip_magic,
-                    headers={"Range": "bytes=0-511"},
-                    max_bytes=512,
-                    expected_statuses=(200, 206),
+                    validator=lambda body, s=pkg_sha256, a=pkg_asset: _validate_sha256_sidecar(body, s, a),
+                    max_bytes=4096,
                 )
                 results.append(res)
                 if res.ok:
-                    p_range_ok += 1
+                    pkg_sha_ok += 1
 
-        if p_sha_ok < min_release:
-            per_plugin_ok = False
-        if check_assets and (p_icon_ok < min_raw or p_range_ok < min_release):
-            per_plugin_ok = False
+            pkg_range_ok = 0
+            if check_assets:
+                for role, mirror, asset_url in build_release_targets(index, pkg_url):
+                    res = _probe_single(
+                        client,
+                        role=f"{role}_range",
+                        mirror=mirror,
+                        url=asset_url,
+                        timeout=timeout,
+                        validator=_validate_gzip_magic,
+                        headers={"Range": "bytes=0-511"},
+                        max_bytes=512,
+                        expected_statuses=(200, 206),
+                    )
+                    results.append(res)
+                    if res.ok:
+                        pkg_range_ok += 1
+
+            if pkg_sha_ok < min_release:
+                per_plugin_ok = False
+            if check_assets and pkg_range_ok < min_release:
+                per_plugin_ok = False
 
     raw_ok = sum(1 for r in results if r.role in {"raw", "jsdelivr", "raw_direct", "raw_canonical"} and r.ok)
     release_ok = sum(1 for r in results if r.role in {"release", "release_canonical"} and r.ok)
@@ -505,6 +549,7 @@ def verify_all(
             "min_raw": min_raw,
             "min_release": min_release,
             "plugins_checked": len(validated_plugins),
+            "packages_checked": packages_checked,
             "total_probes": len(results),
             "per_plugin_ok": per_plugin_ok,
         },
@@ -518,10 +563,10 @@ class _OfflineMockProbeClient:
     def __init__(self, index: dict[str, Any]) -> None:
         self.index = index
         self.plugins = index["plugins"]
-        self.sidecars_by_suffix = {
-            f"{p['download_url']}.sha256": f"{p['sha256']}  {p['asset_name']}\n".encode("utf-8")
-            for p in self.plugins
-        }
+        self.sidecars_by_suffix: dict[str, bytes] = {}
+        for p in self.plugins:
+            for _arch_label, pkg_url, pkg_sha256, pkg_asset in _collect_plugin_packages(p):
+                self.sidecars_by_suffix[f"{pkg_url}.sha256"] = f"{pkg_sha256}  {pkg_asset}\n".encode("utf-8")
         self.index_bytes = json.dumps(index, ensure_ascii=False).encode("utf-8")
         self.png_bytes = PNG_MAGIC + b"\x00\x00\x00\x0dIHDR" + b"\x00" * 16
         self.gzip_bytes = GZIP_MAGIC + b"\x00" * 64

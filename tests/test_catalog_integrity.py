@@ -76,6 +76,7 @@ class CatalogIntegrityTests(unittest.TestCase):
             "mirror_urls",
             "sha256",
             "size",
+            "packages",
             "icon",
         }
         for plugin in plugins:
@@ -93,6 +94,27 @@ class CatalogIntegrityTests(unittest.TestCase):
                 plugin["mirror_urls"],
                 [f"{prefix}{expected_dl}" for prefix in mirrors["release"]],
             )
+            self.assertIsInstance(plugin["packages"], dict)
+            self.assertEqual(list(plugin["packages"].keys()), plugin["arch"])
+            primary_arch = build_index.select_primary_arch(plugin["arch"])
+            primary_pkg = plugin["packages"][primary_arch]
+            self.assertEqual(primary_pkg["asset_name"], plugin["asset_name"])
+            self.assertEqual(primary_pkg["download_url"], plugin["download_url"])
+            self.assertEqual(primary_pkg["mirror_urls"], plugin["mirror_urls"])
+            self.assertEqual(primary_pkg["sha256"], plugin["sha256"])
+            self.assertEqual(primary_pkg["size"], plugin["size"])
+            for arch_key, pkg in plugin["packages"].items():
+                self.assertIn(arch_key, build_index.CANONICAL_ARCH_ORDER)
+                self.assertRegex(pkg["sha256"], build_index.SHA256_RE)
+                self.assertGreater(pkg["size"], 0)
+                pkg_expected_dl = (
+                    f"https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/{pkg['asset_name']}"
+                )
+                self.assertEqual(pkg["download_url"], pkg_expected_dl)
+                self.assertEqual(
+                    pkg["mirror_urls"],
+                    [f"{prefix}{pkg_expected_dl}" for prefix in mirrors["release"]],
+                )
             self.assertFalse(re.search(r"[\ufeff\u200b\u200c\u200d]", plugin["description"]))
             self.assertIsInstance(plugin["only_offline_install"], bool)
 

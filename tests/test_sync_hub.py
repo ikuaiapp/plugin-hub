@@ -36,24 +36,25 @@ def _make_plugin_tarball(
     alias: str,
     version: str,
     description: str = "Clean test plugin",
+    arch: list[str] | str | None = None,
     extra_files: dict[str, bytes] | None = None,
     traversal_member: str | None = None,
 ) -> tuple[Path, str]:
     dest.parent.mkdir(parents=True, exist_ok=True)
     with tarfile.open(dest, "w:gz") as tf:
         _add_file(tf, f"{top_dir}/install.sh", b"#!/bin/bash\nexit 0\n", 0o755)
-        meta = json.dumps(
-            {
-                "name": name,
-                "alias": alias,
-                "version": version,
-                "description": description,
-                "manufacturer": "ikuaiapp",
-                "releasenotes": f"Release {version}",
-                "onlyOfflineInstall": False,
-            },
-            ensure_ascii=False,
-        ).encode("utf-8")
+        meta_obj = {
+            "name": name,
+            "alias": alias,
+            "version": version,
+            "description": description,
+            "manufacturer": "ikuaiapp",
+            "releasenotes": f"Release {version}",
+            "onlyOfflineInstall": False,
+        }
+        if arch is not None:
+            meta_obj["arch"] = arch
+        meta = json.dumps(meta_obj, ensure_ascii=False).encode("utf-8")
         _add_file(tf, f"{top_dir}/html/metadata.json", meta)
         _add_file(tf, f"{top_dir}/html/{name}.png", _make_png(24, 24))
         for rel, body in (extra_files or {}).items():
@@ -276,6 +277,324 @@ class SyncHubTests(unittest.TestCase):
             )
             with self.assertRaises(sync_hub.SyncHubError):
                 sync_hub.inspect_plugin_tarball(trav_path, asset_name="trav.tar.gz")
+
+    def test_multi_arch_discovery_upload_all_arch_and_incremental_arm64_addition(self) -> None:
+        from unittest import mock
+
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            hub = tmp_path / "hub"
+            hub.mkdir()
+            self._setup_hub_copy(hub)
+
+            offline = tmp_path / "offline"
+            (offline / "releases").mkdir(parents=True)
+
+            repos = [
+                {"name": "multi-dash", "nameWithOwner": "ikuaiapp/multi-dash", "visibility": "PRIVATE", "isArchived": False},
+                {"name": "multi-gnu", "nameWithOwner": "ikuaiapp/multi-gnu", "visibility": "PUBLIC", "isArchived": False},
+                {"name": "pure-script", "nameWithOwner": "ikuaiapp/pure-script", "visibility": "PUBLIC", "isArchived": False},
+            ]
+            (offline / "repos.json").write_text(json.dumps(repos), encoding="utf-8")
+
+            # 1. multi-dash: initially x64 + arm64 + unrelated non-plugin tarball
+            md_x64 = "multi-dash-1.0.0-ikuai-3.7.x-x64.tar.gz"
+            md_arm64 = "multi-dash-1.0.0-ikuai-3.7.x-arm64.tar.gz"
+            md_src = "multi-dash-1.0.0-docs.tar.gz"
+            md_x64_path, md_x64_sha = _make_plugin_tarball(
+                offline / "assets" / "multi-dash" / md_x64,
+                top_dir="multi_dash",
+                name="multi_dash",
+                alias="多架构插件",
+                version="1.0.0",
+                extra_files={"bin/app": b"x64-payload"},
+            )
+            md_arm64_path, md_arm64_sha = _make_plugin_tarball(
+                offline / "assets" / "multi-dash" / md_arm64,
+                top_dir="multi_dash",
+                name="multi_dash",
+                alias="多架构插件",
+                version="1.0.0",
+                extra_files={"bin/app": b"arm64-payload-different-size"},
+            )
+            md_src_path = offline / "assets" / "multi-dash" / md_src
+            with tarfile.open(md_src_path, "w:gz") as tf:
+                _add_file(tf, "docs/README.md", b"# Not a plugin\n")
+            (offline / "assets" / "multi-dash" / f"{md_x64}.sha256").write_text(
+                f"{md_x64_sha}  {md_x64}\n", encoding="utf-8"
+            )
+            (offline / "assets" / "multi-dash" / f"{md_arm64}.sha256").write_text(
+                f"{md_arm64_sha}  {md_arm64}\n", encoding="utf-8"
+            )
+            (offline / "releases" / "multi-dash.json").write_text(
+                json.dumps(
+                    {
+                        "tagName": "v1.0.0",
+                        "isDraft": False,
+                        "isPrerelease": False,
+                        "assets": [
+                            {"name": md_arm64, "size": md_arm64_path.stat().st_size},
+                            {"name": f"{md_arm64}.sha256", "size": 90},
+                            {"name": md_src, "size": md_src_path.stat().st_size},
+                            {"name": md_x64, "size": md_x64_path.stat().st_size},
+                            {"name": f"{md_x64}.sha256", "size": 90},
+                        ],
+                    }
+                ),
+                encoding="utf-8",
+            )
+
+            # 2. multi-gnu: initially only _x86_64.tar.gz, later adds _aarch64.tar.gz on same tag
+            mg_x64 = "multi_gnu_2.0.0_x86_64.tar.gz"
+            mg_x64_path, mg_x64_sha = _make_plugin_tarball(
+                offline / "assets" / "multi-gnu" / mg_x64,
+                top_dir="multi_gnu",
+                name="multi_gnu",
+                alias="GNU命名插件",
+                version="2.0.0",
+                extra_files={"bin/tool": b"x86_64-bin"},
+            )
+            (offline / "assets" / "multi-gnu" / f"{mg_x64}.sha256").write_text(
+                f"{mg_x64_sha}  {mg_x64}\n", encoding="utf-8"
+            )
+            (offline / "releases" / "multi-gnu.json").write_text(
+                json.dumps(
+                    {
+                        "tagName": "v2.0.0",
+                        "isDraft": False,
+                        "isPrerelease": False,
+                        "assets": [
+                            {"name": mg_x64, "size": mg_x64_path.stat().st_size},
+                            {"name": f"{mg_x64}.sha256", "size": 90},
+                        ],
+                    }
+                ),
+                encoding="utf-8",
+            )
+
+            # 3. pure-script: universal plugin marked ["all"] via metadata.json
+            ps_asset = "pure-script-1.1.0-ikuai-3.7.x-all.tar.gz"
+            ps_path, ps_sha = _make_plugin_tarball(
+                offline / "assets" / "pure-script" / ps_asset,
+                top_dir="pure_script",
+                name="pure_script",
+                alias="纯脚本插件",
+                version="1.1.0",
+                arch=["all"],
+            )
+            (offline / "assets" / "pure-script" / f"{ps_asset}.sha256").write_text(
+                f"{ps_sha}  {ps_asset}\n", encoding="utf-8"
+            )
+            (offline / "releases" / "pure-script.json").write_text(
+                json.dumps(
+                    {
+                        "tagName": "v1.1.0",
+                        "isDraft": False,
+                        "isPrerelease": False,
+                        "assets": [
+                            {"name": ps_asset, "size": ps_path.stat().st_size},
+                            {"name": f"{ps_asset}.sha256", "size": 90},
+                        ],
+                    }
+                ),
+                encoding="utf-8",
+            )
+
+            uploaded_batches: list[list[str]] = []
+            orig_upload = sync_hub._OfflineProvider.upload_release_assets
+
+            def _capture_upload(self_prov, rel_repo: str, rel_tag: str, files: list[Path]) -> None:
+                uploaded_batches.append([f.name for f in files])
+                orig_upload(self_prov, rel_repo, rel_tag, files)
+
+            with mock.patch.object(sync_hub._OfflineProvider, "upload_release_assets", _capture_upload):
+                first = sync_hub.sync_hub(
+                    repo_root=hub,
+                    upload_release=True,
+                    bump_version=True,
+                    offline_dir=offline,
+                )
+
+            self.assertTrue(first["changed"])
+            self.assertEqual([x["name"] for x in first["added"]], ["multi_dash", "multi_gnu", "pure_script"])
+            self.assertIn(
+                [md_x64, f"{md_x64}.sha256", md_arm64, f"{md_arm64}.sha256"],
+                uploaded_batches,
+            )
+
+            doc = json.loads((hub / "plugins.json").read_text(encoding="utf-8"))
+            self.assertEqual(doc["schema_version"], 1)
+
+            md_entry = next(p for p in doc["plugins"] if p["name"] == "multi_dash")
+            self.assertEqual(md_entry["arch"], ["x64", "arm64"])
+            self.assertEqual(md_entry["asset_name"], md_x64)
+            self.assertEqual(md_entry["sha256"], md_x64_sha)
+            self.assertEqual(md_entry["size"], md_x64_path.stat().st_size)
+            self.assertEqual(list(md_entry["packages"].keys()), ["x64", "arm64"])
+            self.assertEqual(md_entry["packages"]["x64"]["asset_name"], md_x64)
+            self.assertEqual(md_entry["packages"]["arm64"]["asset_name"], md_arm64)
+            self.assertEqual(md_entry["packages"]["arm64"]["sha256"], md_arm64_sha)
+            self.assertEqual(md_entry["packages"]["arm64"]["size"], md_arm64_path.stat().st_size)
+            self.assertEqual(
+                md_entry["packages"]["arm64"]["download_url"],
+                f"https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/{md_arm64}",
+            )
+
+            ps_entry = next(p for p in doc["plugins"] if p["name"] == "pure_script")
+            self.assertEqual(ps_entry["arch"], ["all"])
+            self.assertEqual(list(ps_entry["packages"].keys()), ["all"])
+            self.assertEqual(ps_entry["packages"]["all"]["asset_name"], ps_asset)
+
+            sources_manifest = json.loads((hub / "SOURCES.json").read_text(encoding="utf-8"))
+            self.assertEqual(sources_manifest["upstream"]["plugins"]["multi_dash"]["arch"], ["x64", "arm64"])
+            self.assertIn("arm64", sources_manifest["upstream"]["plugins"]["multi_dash"]["packages"])
+
+            # Now add _aarch64.tar.gz to existing multi-gnu v2.0.0 release -> must re-sync, not skip!
+            mg_arm64 = "multi_gnu_2.0.0_aarch64.tar.gz"
+            mg_arm64_path, mg_arm64_sha = _make_plugin_tarball(
+                offline / "assets" / "multi-gnu" / mg_arm64,
+                top_dir="multi_gnu",
+                name="multi_gnu",
+                alias="GNU命名插件",
+                version="2.0.0",
+                extra_files={"bin/tool": b"aarch64-bin-extra"},
+            )
+            (offline / "assets" / "multi-gnu" / f"{mg_arm64}.sha256").write_text(
+                f"{mg_arm64_sha}  {mg_arm64}\n", encoding="utf-8"
+            )
+            (offline / "releases" / "multi-gnu.json").write_text(
+                json.dumps(
+                    {
+                        "tagName": "v2.0.0",
+                        "isDraft": False,
+                        "isPrerelease": False,
+                        "assets": [
+                            {"name": mg_x64, "size": mg_x64_path.stat().st_size},
+                            {"name": f"{mg_x64}.sha256", "size": 90},
+                            {"name": mg_arm64, "size": mg_arm64_path.stat().st_size},
+                            {"name": f"{mg_arm64}.sha256", "size": 90},
+                        ],
+                    }
+                ),
+                encoding="utf-8",
+            )
+            uploaded_batches.clear()
+            with mock.patch.object(sync_hub._OfflineProvider, "upload_release_assets", _capture_upload):
+                second = sync_hub.sync_hub(
+                    repo_root=hub,
+                    upload_release=True,
+                    bump_version=True,
+                    offline_dir=offline,
+                )
+            self.assertTrue(second["changed"])
+            self.assertEqual([x["name"] for x in second["updated"]], ["multi_gnu"])
+            self.assertIn(
+                [mg_x64, f"{mg_x64}.sha256", mg_arm64, f"{mg_arm64}.sha256"],
+                uploaded_batches,
+            )
+            doc2 = json.loads((hub / "plugins.json").read_text(encoding="utf-8"))
+            mg_entry = next(p for p in doc2["plugins"] if p["name"] == "multi_gnu")
+            self.assertEqual(mg_entry["arch"], ["x64", "arm64"])
+            self.assertEqual(mg_entry["asset_name"], mg_x64)
+            self.assertEqual(mg_entry["packages"]["arm64"]["asset_name"], mg_arm64)
+            self.assertEqual(mg_entry["packages"]["arm64"]["sha256"], mg_arm64_sha)
+
+            # Third run with no changes must be a clean no-op
+            # Remove the non-plugin docs tarball from multi-dash so fast-path up_to_date check covers all 3
+            (offline / "releases" / "multi-dash.json").write_text(
+                json.dumps(
+                    {
+                        "tagName": "v1.0.0",
+                        "isDraft": False,
+                        "isPrerelease": False,
+                        "assets": [
+                            {"name": md_x64, "size": md_x64_path.stat().st_size},
+                            {"name": f"{md_x64}.sha256", "size": 90},
+                            {"name": md_arm64, "size": md_arm64_path.stat().st_size},
+                            {"name": f"{md_arm64}.sha256", "size": 90},
+                        ],
+                    }
+                ),
+                encoding="utf-8",
+            )
+            third = sync_hub.sync_hub(
+                repo_root=hub,
+                upload_release=True,
+                bump_version=True,
+                offline_dir=offline,
+            )
+            self.assertFalse(third["changed"])
+            build_index.build_index(
+                sources_path=hub / "catalog_sources.json",
+                output_path=hub / "plugins.json",
+                check=True,
+                repo_root=hub,
+            )
+
+    def test_multi_arch_rejects_arm64_secret_leak_version_mismatch_and_duplicate_arch(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            hub = tmp_path / "hub"
+            hub.mkdir()
+            self._setup_hub_copy(hub)
+
+            def _run_case(case_name: str, assets_spec: list[tuple[str, dict]]) -> None:
+                offline = tmp_path / f"offline_{case_name}"
+                (offline / "releases").mkdir(parents=True)
+                (offline / "repos.json").write_text(
+                    json.dumps(
+                        [{"name": "bad-multi", "nameWithOwner": "ikuaiapp/bad-multi", "visibility": "PRIVATE", "isArchived": False}]
+                    ),
+                    encoding="utf-8",
+                )
+                rel_assets = []
+                for fname, kwargs in assets_spec:
+                    fpath, fsha = _make_plugin_tarball(offline / "assets" / "bad-multi" / fname, **kwargs)
+                    (offline / "assets" / "bad-multi" / f"{fname}.sha256").write_text(
+                        f"{fsha}  {fname}\n", encoding="utf-8"
+                    )
+                    rel_assets.append({"name": fname, "size": fpath.stat().st_size})
+                    rel_assets.append({"name": f"{fname}.sha256", "size": 90})
+                (offline / "releases" / "bad-multi.json").write_text(
+                    json.dumps({"tagName": "v1.0.0", "isDraft": False, "isPrerelease": False, "assets": rel_assets}),
+                    encoding="utf-8",
+                )
+                with self.assertRaises(sync_hub.SyncHubError):
+                    sync_hub.sync_hub(repo_root=hub, offline_dir=offline)
+
+            # 1. Secret leaked only in arm64 tarball
+            _run_case(
+                "arm64_leak",
+                [
+                    ("bad-multi-1.0.0-x64.tar.gz", {"top_dir": "bad_multi", "name": "bad_multi", "alias": "Bad", "version": "1.0.0"}),
+                    (
+                        "bad-multi-1.0.0-arm64.tar.gz",
+                        {
+                            "top_dir": "bad_multi",
+                            "name": "bad_multi",
+                            "alias": "Bad",
+                            "version": "1.0.0",
+                            "extra_files": {"script/leak.sh": ("TOKEN=ghp_" + "A" * 36 + "\n").encode("utf-8")},
+                        },
+                    ),
+                ],
+            )
+            # 2. Version mismatch between x64 and arm64
+            _run_case(
+                "ver_mismatch",
+                [
+                    ("bad-multi-1.0.0-x64.tar.gz", {"top_dir": "bad_multi", "name": "bad_multi", "alias": "Bad", "version": "1.0.0"}),
+                    ("bad-multi-1.0.0-arm64.tar.gz", {"top_dir": "bad_multi", "name": "bad_multi", "alias": "Bad", "version": "1.0.1"}),
+                ],
+            )
+            # 3. Duplicate normalized architecture (x64 + amd64)
+            _run_case(
+                "dup_arch",
+                [
+                    ("bad-multi-1.0.0-x64.tar.gz", {"top_dir": "bad_multi", "name": "bad_multi", "alias": "Bad", "version": "1.0.0"}),
+                    ("bad-multi-1.0.0-amd64.tar.gz", {"top_dir": "bad_multi", "name": "bad_multi", "alias": "Bad", "version": "1.0.0"}),
+                ],
+            )
 
 
 if __name__ == "__main__":

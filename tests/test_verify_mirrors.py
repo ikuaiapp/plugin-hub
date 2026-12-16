@@ -483,6 +483,97 @@ class VerifyMirrorsTests(unittest.TestCase):
         self.assertFalse(sha_no_assets["passed"])
         self.assertFalse(sha_no_assets["summary"]["per_plugin_ok"])
 
+    def test_verifies_all_multi_arch_packages_and_fails_on_arm64_error(self) -> None:
+        idx = _sample_index()
+        x64_sha = "1" * 64
+        arm64_sha = "2" * 64
+        x64_asset = "router-backup-3.7-ikuai-3.7.x-x64.tar.gz"
+        arm64_asset = "router-backup-3.7-ikuai-3.7.x-arm64.tar.gz"
+        x64_url = f"https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/{x64_asset}"
+        arm64_url = f"https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/{arm64_asset}"
+
+        plugin = idx["plugins"][0]
+        plugin["arch"] = ["x64", "arm64"]
+        plugin["asset_name"] = x64_asset
+        plugin["download_url"] = x64_url
+        plugin["sha256"] = x64_sha
+        plugin["packages"] = {
+            "x64": {
+                "asset_name": x64_asset,
+                "download_url": x64_url,
+                "mirror_urls": [f"https://gh-proxy.org/{x64_url}"],
+                "sha256": x64_sha,
+                "size": 47239,
+            },
+            "arm64": {
+                "asset_name": arm64_asset,
+                "download_url": arm64_url,
+                "mirror_urls": [f"https://gh-proxy.org/{arm64_url}"],
+                "sha256": arm64_sha,
+                "size": 45100,
+            },
+        }
+
+        # Built-in _OfflineMockProbeClient supports all packages across all arches
+        offline_rep = verify_mirrors.verify_all(
+            idx,
+            client=verify_mirrors._OfflineMockProbeClient(idx),
+            check_assets=True,
+            all_plugins=True,
+        )
+        self.assertTrue(offline_rep["passed"])
+        self.assertEqual(offline_rep["summary"]["packages_checked"], 2)
+        self.assertTrue(any(arm64_asset in r["url"] for r in offline_rep["results"]))
+
+        class _MultiArchSelectiveClient:
+            def __init__(self, fail_mode: str) -> None:
+                self.fail_mode = fail_mode
+                self.urls: list[str] = []
+
+            def fetch(self, url: str, *, timeout: float, headers: dict[str, str] | None = None, max_bytes: int = 1048576):
+                self.urls.append(url)
+                if url.endswith("plugins.json"):
+                    return verify_mirrors.ProbeResponse(200, {"content-type": "application/json"}, json.dumps(idx).encode(), "TLSv1.2")
+                if url.endswith(".png"):
+                    return verify_mirrors.ProbeResponse(200, {"content-type": "image/png"}, verify_mirrors.PNG_MAGIC + b"\x00" * 24, "TLSv1.2")
+                if url.endswith(f"{arm64_asset}.sha256"):
+                    if self.fail_mode == "arm64_sha256":
+                        return verify_mirrors.ProbeResponse(200, {"content-type": "text/plain"}, f"{'f' * 64}  {arm64_asset}\n".encode(), "TLSv1.2")
+                    return verify_mirrors.ProbeResponse(200, {"content-type": "text/plain"}, f"{arm64_sha}  {arm64_asset}\n".encode(), "TLSv1.2")
+                if url.endswith(f"{x64_asset}.sha256"):
+                    return verify_mirrors.ProbeResponse(200, {"content-type": "text/plain"}, f"{x64_sha}  {x64_asset}\n".encode(), "TLSv1.2")
+                if url.endswith(arm64_asset):
+                    if self.fail_mode == "arm64_range":
+                        return verify_mirrors.ProbeResponse(404, {}, b"missing", "TLSv1.2")
+                    return verify_mirrors.ProbeResponse(206, {"content-type": "application/octet-stream"}, verify_mirrors.GZIP_MAGIC + b"\x00" * 32, "TLSv1.2")
+                if url.endswith(x64_asset):
+                    return verify_mirrors.ProbeResponse(206, {"content-type": "application/octet-stream"}, verify_mirrors.GZIP_MAGIC + b"\x00" * 32, "TLSv1.2")
+                return verify_mirrors.ProbeResponse(404, {}, b"unexpected", "TLSv1.2")
+
+        ok_client = _MultiArchSelectiveClient("none")
+        ok_rep = verify_mirrors.verify_all(idx, client=ok_client, check_assets=True, all_plugins=True)
+        self.assertTrue(ok_rep["passed"])
+        self.assertEqual(ok_rep["summary"]["packages_checked"], 2)
+        self.assertTrue(any(arm64_asset + ".sha256" in u for u in ok_client.urls))
+        self.assertTrue(any(u.endswith(arm64_asset) for u in ok_client.urls))
+
+        for mode in ("arm64_sha256", "arm64_range"):
+            with self.subTest(fail_mode=mode):
+                fail_rep = verify_mirrors.verify_all(
+                    idx,
+                    client=_MultiArchSelectiveClient(mode),
+                    check_assets=True,
+                    all_plugins=True,
+                )
+                self.assertFalse(fail_rep["passed"])
+                self.assertFalse(fail_rep["summary"]["per_plugin_ok"])
+
+        # Malformed packages map must fail validation
+        bad_idx = _sample_index()
+        bad_idx["plugins"][0]["packages"] = {"arm64": {"asset_name": "only-name.tar.gz"}}
+        with self.assertRaises(ValueError):
+            verify_mirrors.verify_all(bad_idx, client=ok_client)
+
 
 if __name__ == "__main__":
     unittest.main()

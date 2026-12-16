@@ -33,6 +33,25 @@ ISO_UTC_RE = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$")
 INVISIBLE_CHARS_RE = re.compile(r"[\ufeff\u200b\u200c\u200d]")
 VALID_VISIBILITIES = {"public", "private_pending", "disabled"}
 REQUIRED_MIRROR_GROUPS = ("raw", "release", "jsdelivr")
+CANONICAL_ARCH_ORDER = ("x64", "arm64", "all")
+PRIMARY_ARCH_ORDER = ("x64", "all", "arm64")
+ARCH_ALIASES = {
+    "x64": "x64",
+    "x86_64": "x64",
+    "x86-64": "x64",
+    "amd64": "x64",
+    "arm64": "arm64",
+    "aarch64": "arm64",
+    "arm64v8": "arm64",
+    "all": "all",
+    "noarch": "all",
+    "any": "all",
+}
+ASSET_ARCH_PATTERNS = (
+    ("x64", re.compile(r"(?:^|[-_.])(x64|x86_64|x86-64|amd64)(?:[-_.]|\.tar\.gz$)", re.IGNORECASE)),
+    ("arm64", re.compile(r"(?:^|[-_.])(arm64|aarch64|arm64v8)(?:[-_.]|\.tar\.gz$)", re.IGNORECASE)),
+    ("all", re.compile(r"(?:^|[-_.])(all|noarch|any)(?:[-_.]|\.tar\.gz$)", re.IGNORECASE)),
+)
 
 
 class BuildIndexError(Exception):
@@ -175,6 +194,87 @@ def _validate_str_list(value: Any, label: str) -> list[str]:
             raise BuildIndexError(f"{label} contains empty/non-string item: {item!r}")
         out.append(item.strip())
     return out
+
+
+def normalize_arch(value: Any, label: str = "arch") -> str:
+    if not isinstance(value, str) or not value.strip():
+        raise BuildIndexError(f"{label} must be a non-empty architecture string, got {value!r}")
+    normalized = ARCH_ALIASES.get(value.strip().lower())
+    if normalized is None:
+        raise BuildIndexError(
+            f"{label} contains unsupported architecture {value!r} (expected one of {sorted(ARCH_ALIASES)})"
+        )
+    return normalized
+
+
+def normalize_arch_list(value: Any, label: str = "arch") -> list[str]:
+    raw_items = _validate_str_list(value, label)
+    seen: set[str] = set()
+    for item in raw_items:
+        seen.add(normalize_arch(item, label))
+    if "all" in seen and len(seen) > 1:
+        raise BuildIndexError(f"{label} cannot combine 'all' with specific architectures: {sorted(seen)!r}")
+    return [arch for arch in CANONICAL_ARCH_ORDER if arch in seen]
+
+
+def detect_asset_arch(asset_name: str) -> str | None:
+    matched = [arch for arch, pattern in ASSET_ARCH_PATTERNS if pattern.search(asset_name)]
+    if len(matched) > 1:
+        raise BuildIndexError(f"ambiguous architecture tokens {matched!r} in asset name {asset_name!r}")
+    return matched[0] if matched else None
+
+
+def select_primary_arch(arches: list[str] | tuple[str, ...] | set[str]) -> str:
+    arch_set = set(arches)
+    for arch in PRIMARY_ARCH_ORDER:
+        if arch in arch_set:
+            return arch
+    raise BuildIndexError(f"unable to select primary architecture from {sorted(arch_set)!r}")
+
+
+def _validate_release_coords(
+    entry: dict[str, Any],
+    *,
+    default_repo: str,
+    default_tag: str,
+    label: str,
+) -> tuple[str, str]:
+    release_repo = entry["release_repo"] if "release_repo" in entry else default_repo
+    if not isinstance(release_repo, str) or not REPO_RE.match(release_repo) or ".." in release_repo:
+        raise BuildIndexError(
+            f"{label}: release_repo must match '^ikuaiapp/[A-Za-z0-9._-]+$' without '..', got {release_repo!r}"
+        )
+    release_tag = entry["release_tag"] if "release_tag" in entry else default_tag
+    if not isinstance(release_tag, str) or not TAG_RE.match(release_tag) or ".." in release_tag:
+        raise BuildIndexError(f"{label}: invalid release_tag {release_tag!r}")
+    return release_repo, release_tag
+
+
+def _build_package_record(
+    *,
+    asset_name: Any,
+    sha256: Any,
+    size: Any,
+    release_repo: str,
+    release_tag: str,
+    release_mirrors: list[str],
+    label: str,
+) -> dict[str, Any]:
+    if not isinstance(asset_name, str) or not ASSET_RE.match(asset_name) or ".." in asset_name:
+        raise BuildIndexError(f"{label}: invalid asset_name {asset_name!r}")
+    if not isinstance(sha256, str) or not SHA256_RE.match(sha256):
+        raise BuildIndexError(f"{label}: sha256 must be 64 lowercase hex characters, got {sha256!r}")
+    if isinstance(size, bool) or not isinstance(size, int) or size <= 0:
+        raise BuildIndexError(f"{label}: size must be a positive integer, got {size!r}")
+    download_url = f"https://github.com/{release_repo}/releases/download/{release_tag}/{asset_name}"
+    mirror_urls = [f"{prefix}{download_url}" for prefix in release_mirrors]
+    return {
+        "asset_name": asset_name,
+        "download_url": download_url,
+        "mirror_urls": mirror_urls,
+        "sha256": sha256,
+        "size": size,
+    }
 
 
 def _default_remote_sha256_fetcher(url: str, timeout: float = 10.0) -> str:
@@ -338,32 +438,89 @@ def build_index(
 
         if not isinstance(tag, str) or not TAG_RE.match(tag) or ".." in tag:
             raise BuildIndexError(f"{name}: invalid tag {tag!r}")
-        release_repo = entry["release_repo"] if "release_repo" in entry else repo
-        if not isinstance(release_repo, str) or not REPO_RE.match(release_repo) or ".." in release_repo:
-            raise BuildIndexError(
-                f"{name}: release_repo must match '^ikuaiapp/[A-Za-z0-9._-]+$' without '..', got {release_repo!r}"
-            )
-        release_tag = entry["release_tag"] if "release_tag" in entry else tag
-        if not isinstance(release_tag, str) or not TAG_RE.match(release_tag) or ".." in release_tag:
-            raise BuildIndexError(f"{name}: invalid release_tag {release_tag!r}")
+        release_repo, release_tag = _validate_release_coords(
+            entry, default_repo=repo, default_tag=tag, label=name
+        )
         if not isinstance(version, str) or not version.strip():
             raise BuildIndexError(f"{name}: version must be a non-empty string")
-        if not isinstance(asset_name, str) or not ASSET_RE.match(asset_name) or ".." in asset_name:
-            raise BuildIndexError(f"{name}: invalid asset_name {asset_name!r}")
-        if not isinstance(sha256, str) or not SHA256_RE.match(sha256):
-            raise BuildIndexError(f"{name}: sha256 must be 64 lowercase hex characters, got {sha256!r}")
-        if isinstance(size, bool) or not isinstance(size, int) or size <= 0:
-            raise BuildIndexError(f"{name}: size must be a positive integer, got {size!r}")
 
-        arch = _validate_str_list(entry.get("arch"), f"{name}.arch")
+        arch = normalize_arch_list(entry.get("arch"), f"{name}.arch")
         compat = _validate_str_list(entry.get("compat"), f"{name}.compat")
 
         expected_icon = f"icons/{name}.png"
         if icon_rel != expected_icon:
             raise BuildIndexError(f"{name}: icon must be {expected_icon!r}, got {icon_rel!r}")
 
-        download_url = f"https://github.com/{release_repo}/releases/download/{release_tag}/{asset_name}"
-        mirror_urls = [f"{prefix}{download_url}" for prefix in mirrors["release"]]
+        top_pkg = _build_package_record(
+            asset_name=asset_name,
+            sha256=sha256,
+            size=size,
+            release_repo=release_repo,
+            release_tag=release_tag,
+            release_mirrors=mirrors["release"],
+            label=name,
+        )
+        download_url = top_pkg["download_url"]
+        mirror_urls = top_pkg["mirror_urls"]
+
+        raw_packages = entry.get("packages")
+        if raw_packages is None:
+            if len(arch) != 1:
+                raise BuildIndexError(
+                    f"{name}: multi-arch entry {arch!r} requires explicit 'packages' mapping"
+                )
+            packages: dict[str, dict[str, Any]] = {arch[0]: dict(top_pkg)}
+        else:
+            if not isinstance(raw_packages, dict) or not raw_packages:
+                raise BuildIndexError(f"{name}.packages must be a non-empty JSON object")
+            normalized_packages: dict[str, dict[str, Any]] = {}
+            for raw_arch_key, raw_pkg in raw_packages.items():
+                norm_arch = normalize_arch(raw_arch_key, f"{name}.packages")
+                if norm_arch in normalized_packages:
+                    raise BuildIndexError(
+                        f"{name}.packages contains duplicate normalized architecture {norm_arch!r}"
+                    )
+                if not isinstance(raw_pkg, dict):
+                    raise BuildIndexError(f"{name}.packages.{norm_arch} must be a JSON object")
+                pkg_release_repo, pkg_release_tag = _validate_release_coords(
+                    raw_pkg,
+                    default_repo=release_repo,
+                    default_tag=release_tag,
+                    label=f"{name}.packages.{norm_arch}",
+                )
+                normalized_packages[norm_arch] = _build_package_record(
+                    asset_name=raw_pkg.get("asset_name"),
+                    sha256=raw_pkg.get("sha256"),
+                    size=raw_pkg.get("size"),
+                    release_repo=pkg_release_repo,
+                    release_tag=pkg_release_tag,
+                    release_mirrors=mirrors["release"],
+                    label=f"{name}.packages.{norm_arch}",
+                )
+            if "all" in normalized_packages and len(normalized_packages) > 1:
+                raise BuildIndexError(
+                    f"{name}.packages cannot combine 'all' with specific architectures"
+                )
+            packages = {
+                arch_key: normalized_packages[arch_key]
+                for arch_key in CANONICAL_ARCH_ORDER
+                if arch_key in normalized_packages
+            }
+            if list(packages.keys()) != arch:
+                raise BuildIndexError(
+                    f"{name}: arch {arch!r} does not match packages keys {list(packages.keys())!r}"
+                )
+            primary_arch = select_primary_arch(arch)
+            primary_pkg = packages[primary_arch]
+            if (
+                top_pkg["asset_name"] != primary_pkg["asset_name"]
+                or top_pkg["sha256"] != primary_pkg["sha256"]
+                or top_pkg["size"] != primary_pkg["size"]
+                or top_pkg["download_url"] != primary_pkg["download_url"]
+            ):
+                raise BuildIndexError(
+                    f"{name}: top-level package fields must match primary architecture {primary_arch!r} package"
+                )
 
         alias = strip_invisible(str(entry.get("alias", "")))
         description = strip_invisible(str(entry.get("description", "")))
@@ -377,111 +534,118 @@ def build_index(
 
         if source_root is not None:
             local_source = entry.get("local_source")
-            if not isinstance(local_source, dict):
-                raise BuildIndexError(f"{name}: missing local_source object for --source-root validation")
-            local_dir = _resolve_contained_path(
-                source_root, local_source.get("dir"), f"{name}.local_source.dir"
-            )
-            if not local_dir.is_dir():
-                raise BuildIndexError(f"{name}: source repo directory not found: {local_dir}")
-
-            meta_path = _resolve_contained_path(
-                local_dir, local_source.get("metadata_relpath"), f"{name}.local_source.metadata_relpath"
-            )
-            metadata = _load_json(meta_path, f"{name} metadata.json")
-            if metadata.get("name") != name:
-                raise BuildIndexError(
-                    f"{name}: metadata.json name {metadata.get('name')!r} != {name!r}"
-                )
-            if metadata.get("version") != version:
-                raise BuildIndexError(
-                    f"{name}: metadata.json version {metadata.get('version')!r} != {version!r}"
-                )
-
-            alias = strip_invisible(str(metadata.get("alias") or alias))
-            description = strip_invisible(str(metadata.get("description") or description))
-            manufacturer = strip_invisible(str(metadata.get("manufacturer", manufacturer)))
-            releasenotes = strip_invisible(str(metadata.get("releasenotes", releasenotes)))
-            if "onlyOfflineInstall" in metadata:
-                only_offline_install = normalize_bool(
-                    metadata["onlyOfflineInstall"], f"{name}.metadata.onlyOfflineInstall"
-                )
-            elif "only_offline_install" in metadata:
-                only_offline_install = normalize_bool(
-                    metadata["only_offline_install"], f"{name}.metadata.only_offline_install"
-                )
-
-            sha_path = _resolve_contained_path(
-                local_dir, local_source.get("sha256_relpath"), f"{name}.local_source.sha256_relpath"
-            )
-            if not sha_path.is_file():
-                raise BuildIndexError(f"{name}: missing .sha256 sidecar: {sha_path}")
-            sidecar_digest, sidecar_file = parse_sha256_sidecar(
-                sha_path.read_text(encoding="utf-8"), str(sha_path)
-            )
-            if sidecar_digest != sha256:
-                raise BuildIndexError(
-                    f"{name}: .sha256 digest mismatch ({sidecar_digest} != {sha256})"
-                )
-            if sidecar_file != asset_name:
-                raise BuildIndexError(
-                    f"{name}: .sha256 filename mismatch ({sidecar_file!r} != {asset_name!r})"
-                )
-
-            tarball_path = local_dir / "releases" / asset_name
-            if tarball_path.is_file():
-                actual_size = tarball_path.stat().st_size
-                if actual_size != size:
-                    raise BuildIndexError(
-                        f"{name}: local tarball size mismatch ({actual_size} != {size})"
-                    )
-                actual_sha = sha256_file(tarball_path)
-                if actual_sha != sha256:
-                    raise BuildIndexError(
-                        f"{name}: local tarball sha256 mismatch ({actual_sha} != {sha256})"
-                    )
-
-            manifest_rel = local_source.get("manifest_relpath")
-            if manifest_rel:
-                manifest_path = _resolve_contained_path(
-                    local_dir, manifest_rel, f"{name}.local_source.manifest_relpath"
-                )
-                manifest = _load_json(manifest_path, f"{name} BUILD-MANIFEST.json")
-                if manifest.get("package") != asset_name:
-                    raise BuildIndexError(
-                        f"{name}: BUILD-MANIFEST package {manifest.get('package')!r} != {asset_name!r}"
-                    )
-                if manifest.get("sha256") != sha256:
-                    raise BuildIndexError(
-                        f"{name}: BUILD-MANIFEST sha256 mismatch"
-                    )
-                if "size_bytes" in manifest and manifest["size_bytes"] != size:
-                    raise BuildIndexError(
-                        f"{name}: BUILD-MANIFEST size_bytes {manifest['size_bytes']} != {size}"
-                    )
-
-            src_icon_path = _resolve_contained_path(
-                local_dir, local_source.get("icon_relpath"), f"{name}.local_source.icon_relpath"
-            )
-            src_icon_bytes = validate_png_file(src_icon_path, f"{name} source icon")
-            if sync_icons:
-                if dest_icon_path.parent.is_symlink():
-                    raise BuildIndexError(
-                        f"{name}: refusing symlinked destination icon directory: {dest_icon_path.parent}"
-                    )
-                if dest_icon_path.is_symlink():
-                    raise BuildIndexError(f"{name}: refusing symlinked destination icon: {dest_icon_path}")
-                _atomic_write_bytes(dest_icon_path, src_icon_bytes)
-            else:
+            if local_source is None:
                 if dest_icon_path.parent.is_symlink():
                     raise BuildIndexError(
                         f"{name}: refusing symlinked repo icon directory: {dest_icon_path.parent}"
                     )
-                dest_icon_bytes = validate_png_file(dest_icon_path, f"{name} repo icon")
-                if dest_icon_bytes != src_icon_bytes:
+                validate_png_file(dest_icon_path, f"{name} repo icon")
+            else:
+                if not isinstance(local_source, dict):
+                    raise BuildIndexError(f"{name}: local_source must be a JSON object for --source-root validation")
+                local_dir = _resolve_contained_path(
+                    source_root, local_source.get("dir"), f"{name}.local_source.dir"
+                )
+                if not local_dir.is_dir():
+                    raise BuildIndexError(f"{name}: source repo directory not found: {local_dir}")
+
+                meta_path = _resolve_contained_path(
+                    local_dir, local_source.get("metadata_relpath"), f"{name}.local_source.metadata_relpath"
+                )
+                metadata = _load_json(meta_path, f"{name} metadata.json")
+                if metadata.get("name") != name:
                     raise BuildIndexError(
-                        f"{name}: {expected_icon} differs from {src_icon_path} (run with --sync-icons)"
+                        f"{name}: metadata.json name {metadata.get('name')!r} != {name!r}"
                     )
+                if metadata.get("version") != version:
+                    raise BuildIndexError(
+                        f"{name}: metadata.json version {metadata.get('version')!r} != {version!r}"
+                    )
+
+                alias = strip_invisible(str(metadata.get("alias") or alias))
+                description = strip_invisible(str(metadata.get("description") or description))
+                manufacturer = strip_invisible(str(metadata.get("manufacturer", manufacturer)))
+                releasenotes = strip_invisible(str(metadata.get("releasenotes", releasenotes)))
+                if "onlyOfflineInstall" in metadata:
+                    only_offline_install = normalize_bool(
+                        metadata["onlyOfflineInstall"], f"{name}.metadata.onlyOfflineInstall"
+                    )
+                elif "only_offline_install" in metadata:
+                    only_offline_install = normalize_bool(
+                        metadata["only_offline_install"], f"{name}.metadata.only_offline_install"
+                    )
+
+                sha_path = _resolve_contained_path(
+                    local_dir, local_source.get("sha256_relpath"), f"{name}.local_source.sha256_relpath"
+                )
+                if not sha_path.is_file():
+                    raise BuildIndexError(f"{name}: missing .sha256 sidecar: {sha_path}")
+                sidecar_digest, sidecar_file = parse_sha256_sidecar(
+                    sha_path.read_text(encoding="utf-8"), str(sha_path)
+                )
+                if sidecar_digest != sha256:
+                    raise BuildIndexError(
+                        f"{name}: .sha256 digest mismatch ({sidecar_digest} != {sha256})"
+                    )
+                if sidecar_file != asset_name:
+                    raise BuildIndexError(
+                        f"{name}: .sha256 filename mismatch ({sidecar_file!r} != {asset_name!r})"
+                    )
+
+                tarball_path = local_dir / "releases" / asset_name
+                if tarball_path.is_file():
+                    actual_size = tarball_path.stat().st_size
+                    if actual_size != size:
+                        raise BuildIndexError(
+                            f"{name}: local tarball size mismatch ({actual_size} != {size})"
+                        )
+                    actual_sha = sha256_file(tarball_path)
+                    if actual_sha != sha256:
+                        raise BuildIndexError(
+                            f"{name}: local tarball sha256 mismatch ({actual_sha} != {sha256})"
+                        )
+
+                manifest_rel = local_source.get("manifest_relpath")
+                if manifest_rel:
+                    manifest_path = _resolve_contained_path(
+                        local_dir, manifest_rel, f"{name}.local_source.manifest_relpath"
+                    )
+                    manifest = _load_json(manifest_path, f"{name} BUILD-MANIFEST.json")
+                    if manifest.get("package") != asset_name:
+                        raise BuildIndexError(
+                            f"{name}: BUILD-MANIFEST package {manifest.get('package')!r} != {asset_name!r}"
+                        )
+                    if manifest.get("sha256") != sha256:
+                        raise BuildIndexError(
+                            f"{name}: BUILD-MANIFEST sha256 mismatch"
+                        )
+                    if "size_bytes" in manifest and manifest["size_bytes"] != size:
+                        raise BuildIndexError(
+                            f"{name}: BUILD-MANIFEST size_bytes {manifest['size_bytes']} != {size}"
+                        )
+
+                src_icon_path = _resolve_contained_path(
+                    local_dir, local_source.get("icon_relpath"), f"{name}.local_source.icon_relpath"
+                )
+                src_icon_bytes = validate_png_file(src_icon_path, f"{name} source icon")
+                if sync_icons:
+                    if dest_icon_path.parent.is_symlink():
+                        raise BuildIndexError(
+                            f"{name}: refusing symlinked destination icon directory: {dest_icon_path.parent}"
+                        )
+                    if dest_icon_path.is_symlink():
+                        raise BuildIndexError(f"{name}: refusing symlinked destination icon: {dest_icon_path}")
+                    _atomic_write_bytes(dest_icon_path, src_icon_bytes)
+                else:
+                    if dest_icon_path.parent.is_symlink():
+                        raise BuildIndexError(
+                            f"{name}: refusing symlinked repo icon directory: {dest_icon_path.parent}"
+                        )
+                    dest_icon_bytes = validate_png_file(dest_icon_path, f"{name} repo icon")
+                    if dest_icon_bytes != src_icon_bytes:
+                        raise BuildIndexError(
+                            f"{name}: {expected_icon} differs from {src_icon_path} (run with --sync-icons)"
+                        )
         else:
             if dest_icon_path.parent.is_symlink():
                 raise BuildIndexError(
@@ -495,14 +659,20 @@ def build_index(
             raise BuildIndexError(f"{name}: description must be non-empty")
 
         if verify_remote:
-            remote_body = fetcher(f"{download_url}.sha256")
-            remote_digest, remote_file = parse_sha256_sidecar(
-                remote_body, f"{download_url}.sha256"
-            )
-            if remote_digest != sha256 or remote_file != asset_name:
-                raise BuildIndexError(
-                    f"{name}: remote .sha256 mismatch ({remote_digest} {remote_file!r})"
+            checked_urls: set[str] = set()
+            for arch_key, pkg in packages.items():
+                pkg_url = pkg["download_url"]
+                if pkg_url in checked_urls:
+                    continue
+                checked_urls.add(pkg_url)
+                remote_body = fetcher(f"{pkg_url}.sha256")
+                remote_digest, remote_file = parse_sha256_sidecar(
+                    remote_body, f"{pkg_url}.sha256"
                 )
+                if remote_digest != pkg["sha256"] or remote_file != pkg["asset_name"]:
+                    raise BuildIndexError(
+                        f"{name} ({arch_key}): remote .sha256 mismatch ({remote_digest} {remote_file!r})"
+                    )
 
         plugins.append(
             {
@@ -519,6 +689,7 @@ def build_index(
                 "mirror_urls": mirror_urls,
                 "sha256": sha256,
                 "size": size,
+                "packages": packages,
                 "icon": expected_icon,
                 "manufacturer": manufacturer,
                 "releasenotes": releasenotes,

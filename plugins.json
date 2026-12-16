@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-15T17:14:44Z",
+  "generated_at": "2026-12-16T08:10:51Z",
   "hub_repo": "ikuaiapp/plugin-hub",
   "mirrors": {
     "raw": [
@@ -52,6 +52,22 @@
       ],
       "sha256": "d6a6a0216f9a6f8f923fdc918422bc225f205bc0bc6c4261e8cdf17ca91012d9",
       "size": 47239,
+      "packages": {
+        "x64": {
+          "asset_name": "config-backup-3.7-ikuai-3.7.x-x64.tar.gz",
+          "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/config-backup-3.7-ikuai-3.7.x-x64.tar.gz",
+          "mirror_urls": [
+            "https://gh-proxy.org/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/config-backup-3.7-ikuai-3.7.x-x64.tar.gz",
+            "https://ghfast.top/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/config-backup-3.7-ikuai-3.7.x-x64.tar.gz",
+            "https://gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/config-backup-3.7-ikuai-3.7.x-x64.tar.gz",
+            "https://cdn.gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/config-backup-3.7-ikuai-3.7.x-x64.tar.gz",
+            "https://edgeone.gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/config-backup-3.7-ikuai-3.7.x-x64.tar.gz",
+            "https://wget.la/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/config-backup-3.7-ikuai-3.7.x-x64.tar.gz"
+          ],
+          "sha256": "d6a6a0216f9a6f8f923fdc918422bc225f205bc0bc6c4261e8cdf17ca91012d9",
+          "size": 47239
+        }
+      },
       "icon": "icons/router_backup.png",
       "manufacturer": "ikuaiapp",
       "releasenotes": "",
@@ -82,6 +98,22 @@
       ],
       "sha256": "67c0fd3b0efff168ad0b0c3a95727200dc991db0b8427b9eaa5ffa9052808e3e",
       "size": 32682457,
+      "packages": {
+        "x64": {
+          "asset_name": "fn-knock-2.6.1-ikuai-3.7.x-x64.tar.gz",
+          "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/fn-knock-2.6.1-ikuai-3.7.x-x64.tar.gz",
+          "mirror_urls": [
+            "https://gh-proxy.org/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/fn-knock-2.6.1-ikuai-3.7.x-x64.tar.gz",
+            "https://ghfast.top/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/fn-knock-2.6.1-ikuai-3.7.x-x64.tar.gz",
+            "https://gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/fn-knock-2.6.1-ikuai-3.7.x-x64.tar.gz",
+            "https://cdn.gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/fn-knock-2.6.1-ikuai-3.7.x-x64.tar.gz",
+            "https://edgeone.gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/fn-knock-2.6.1-ikuai-3.7.x-x64.tar.gz",
+            "https://wget.la/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/fn-knock-2.6.1-ikuai-3.7.x-x64.tar.gz"
+          ],
+          "sha256": "67c0fd3b0efff168ad0b0c3a95727200dc991db0b8427b9eaa5ffa9052808e3e",
+          "size": 32682457
+        }
+      },
       "icon": "icons/fn-knock.png",
       "manufacturer": "本地插件",
       "releasenotes": "",
@@ -112,6 +144,22 @@
       ],
       "sha256": "56157c934f3816f4ae6c53b6d070f359453b092bd375668a211fbcddb1f4600c",
       "size": 100046010,
+      "packages": {
+        "x64": {
+          "asset_name": "docker-28.5.2-ikuai-3.7-x64.tar.gz",
+          "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/docker-28.5.2-ikuai-3.7-x64.tar.gz",
+          "mirror_urls": [
+            "https://gh-proxy.org/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/docker-28.5.2-ikuai-3.7-x64.tar.gz",
+            "https://ghfast.top/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/docker-28.5.2-ikuai-3.7-x64.tar.gz",
+            "https://gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/docker-28.5.2-ikuai-3.7-x64.tar.gz",
+            "https://cdn.gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/docker-28.5.2-ikuai-3.7-x64.tar.gz",
+            "https://edgeone.gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/docker-28.5.2-ikuai-3.7-x64.tar.gz",
+            "https://wget.la/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/docker-28.5.2-ikuai-3.7-x64.tar.gz"
+          ],
+          "sha256": "56157c934f3816f4ae6c53b6d070f359453b092bd375668a211fbcddb1f4600c",
+          "size": 100046010
+        }
+      },
       "icon": "icons/docker.png",
       "manufacturer": "iKuai",
       "releasenotes": "",
@@ -142,6 +190,22 @@
       ],
       "sha256": "4028918c915c463d74e0992b7d25b2f6ff55dfacf0c9c291dc3ddb139ce07247",
       "size": 86527389,
+      "packages": {
+        "x64": {
+          "asset_name": "MeshCentral-3.7.27.1-ikuai-3.7.x-x64.tar.gz",
+          "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/MeshCentral-3.7.27.1-ikuai-3.7.x-x64.tar.gz",
+          "mirror_urls": [
+            "https://gh-proxy.org/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/MeshCentral-3.7.27.1-ikuai-3.7.x-x64.tar.gz",
+            "https://ghfast.top/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/MeshCentral-3.7.27.1-ikuai-3.7.x-x64.tar.gz",
+            "https://gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/MeshCentral-3.7.27.1-ikuai-3.7.x-x64.tar.gz",
+            "https://cdn.gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/MeshCentral-3.7.27.1-ikuai-3.7.x-x64.tar.gz",
+            "https://edgeone.gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/MeshCentral-3.7.27.1-ikuai-3.7.x-x64.tar.gz",
+            "https://wget.la/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/MeshCentral-3.7.27.1-ikuai-3.7.x-x64.tar.gz"
+          ],
+          "sha256": "4028918c915c463d74e0992b7d25b2f6ff55dfacf0c9c291dc3ddb139ce07247",
+          "size": 86527389
+        }
+      },
       "icon": "icons/MeshCentral.png",
       "manufacturer": "MeshCentral / ikuaiapp",
       "releasenotes": "裁剪 runtime/app/views 中 27 种非中英文小语种模板（仅保留英文与简/繁体中文），安装包由 120 MiB 缩减至 83 MiB、解压占用由 460 MiB 降至 256 MiB。",
@@ -172,6 +236,22 @@
       ],
       "sha256": "26a7e2084aa3a6e62bad98e880180cb0117112695ea384bc4a7b539ee2fe7c2b",
       "size": 12241489,
+      "packages": {
+        "x64": {
+          "asset_name": "vnt2-ikuai-3.7.27.1_x86_64.tar.gz",
+          "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/vnt2-ikuai-3.7.27.1_x86_64.tar.gz",
+          "mirror_urls": [
+            "https://gh-proxy.org/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/vnt2-ikuai-3.7.27.1_x86_64.tar.gz",
+            "https://ghfast.top/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/vnt2-ikuai-3.7.27.1_x86_64.tar.gz",
+            "https://gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/vnt2-ikuai-3.7.27.1_x86_64.tar.gz",
+            "https://cdn.gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/vnt2-ikuai-3.7.27.1_x86_64.tar.gz",
+            "https://edgeone.gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/vnt2-ikuai-3.7.27.1_x86_64.tar.gz",
+            "https://wget.la/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/vnt2-ikuai-3.7.27.1_x86_64.tar.gz"
+          ],
+          "sha256": "26a7e2084aa3a6e62bad98e880180cb0117112695ea384bc4a7b539ee2fe7c2b",
+          "size": 12241489
+        }
+      },
       "icon": "icons/vnt2.png",
       "manufacturer": "ikuaiapp",
       "releasenotes": "升级内置上游组件至 VNT 2.0.13 客户端与补丁版 VNTS 2.0.10 服务端（含服务端端口映射管理界面），兼容 iKuai 3.7.x x86_64。",
@@ -202,6 +282,22 @@
       ],
       "sha256": "45ceebeafea81de5bf5be66948b750adbe1fff7f4e1a04fcfe2ba9b180c08600",
       "size": 1395719,
+      "packages": {
+        "x64": {
+          "asset_name": "vnstat-3.7.26-ikuai-3.7.26-x64.tar.gz",
+          "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/vnstat-3.7.26-ikuai-3.7.26-x64.tar.gz",
+          "mirror_urls": [
+            "https://gh-proxy.org/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/vnstat-3.7.26-ikuai-3.7.26-x64.tar.gz",
+            "https://ghfast.top/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/vnstat-3.7.26-ikuai-3.7.26-x64.tar.gz",
+            "https://gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/vnstat-3.7.26-ikuai-3.7.26-x64.tar.gz",
+            "https://cdn.gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/vnstat-3.7.26-ikuai-3.7.26-x64.tar.gz",
+            "https://edgeone.gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/vnstat-3.7.26-ikuai-3.7.26-x64.tar.gz",
+            "https://wget.la/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/vnstat-3.7.26-ikuai-3.7.26-x64.tar.gz"
+          ],
+          "sha256": "45ceebeafea81de5bf5be66948b750adbe1fff7f4e1a04fcfe2ba9b180c08600",
+          "size": 1395719
+        }
+      },
       "icon": "icons/vnstat.png",
       "manufacturer": "vnStat / ikuaiapp",
       "releasenotes": "",
@@ -232,6 +328,22 @@
       ],
       "sha256": "c50c5f79ff26b144db52f807e2e2fc5d77f3243547ff575351270e25401e40f6",
       "size": 284169,
+      "packages": {
+        "x64": {
+          "asset_name": "system-tools-1.1.9-ikuai-3.7.x-x64.tar.gz",
+          "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/system-tools-1.1.9-ikuai-3.7.x-x64.tar.gz",
+          "mirror_urls": [
+            "https://gh-proxy.org/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/system-tools-1.1.9-ikuai-3.7.x-x64.tar.gz",
+            "https://ghfast.top/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/system-tools-1.1.9-ikuai-3.7.x-x64.tar.gz",
+            "https://gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/system-tools-1.1.9-ikuai-3.7.x-x64.tar.gz",
+            "https://cdn.gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/system-tools-1.1.9-ikuai-3.7.x-x64.tar.gz",
+            "https://edgeone.gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/system-tools-1.1.9-ikuai-3.7.x-x64.tar.gz",
+            "https://wget.la/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/system-tools-1.1.9-ikuai-3.7.x-x64.tar.gz"
+          ],
+          "sha256": "c50c5f79ff26b144db52f807e2e2fc5d77f3243547ff575351270e25401e40f6",
+          "size": 284169
+        }
+      },
       "icon": "icons/system-tools.png",
       "manufacturer": "ikuaiapp",
       "releasenotes": "",
@@ -262,6 +374,22 @@
       ],
       "sha256": "dd60e3b0b5cf83a3d32f9f4e859019b6a0d252c85b79da4dc5ac0d5e246fcfa6",
       "size": 113141,
+      "packages": {
+        "x64": {
+          "asset_name": "ikev2-acme-3.1.7-ikuai-3.7.x-x64.tar.gz",
+          "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/ikev2-acme-3.1.7-ikuai-3.7.x-x64.tar.gz",
+          "mirror_urls": [
+            "https://gh-proxy.org/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/ikev2-acme-3.1.7-ikuai-3.7.x-x64.tar.gz",
+            "https://ghfast.top/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/ikev2-acme-3.1.7-ikuai-3.7.x-x64.tar.gz",
+            "https://gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/ikev2-acme-3.1.7-ikuai-3.7.x-x64.tar.gz",
+            "https://cdn.gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/ikev2-acme-3.1.7-ikuai-3.7.x-x64.tar.gz",
+            "https://edgeone.gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/ikev2-acme-3.1.7-ikuai-3.7.x-x64.tar.gz",
+            "https://wget.la/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/ikev2-acme-3.1.7-ikuai-3.7.x-x64.tar.gz"
+          ],
+          "sha256": "dd60e3b0b5cf83a3d32f9f4e859019b6a0d252c85b79da4dc5ac0d5e246fcfa6",
+          "size": 113141
+        }
+      },
       "icon": "icons/ikev2-cert.png",
       "manufacturer": "本地插件适配",
       "releasenotes": "",
@@ -292,6 +420,22 @@
       ],
       "sha256": "771c3b50413ed8690bbf8aac2450a3c34aac1089bb5e5cdd933a078d36dd4da3",
       "size": 933391,
+      "packages": {
+        "x64": {
+          "asset_name": "ttyd-1.7.7-ikuai-3.7.x-x64.tar.gz",
+          "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/ttyd-1.7.7-ikuai-3.7.x-x64.tar.gz",
+          "mirror_urls": [
+            "https://gh-proxy.org/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/ttyd-1.7.7-ikuai-3.7.x-x64.tar.gz",
+            "https://ghfast.top/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/ttyd-1.7.7-ikuai-3.7.x-x64.tar.gz",
+            "https://gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/ttyd-1.7.7-ikuai-3.7.x-x64.tar.gz",
+            "https://cdn.gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/ttyd-1.7.7-ikuai-3.7.x-x64.tar.gz",
+            "https://edgeone.gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/ttyd-1.7.7-ikuai-3.7.x-x64.tar.gz",
+            "https://wget.la/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/ttyd-1.7.7-ikuai-3.7.x-x64.tar.gz"
+          ],
+          "sha256": "771c3b50413ed8690bbf8aac2450a3c34aac1089bb5e5cdd933a078d36dd4da3",
+          "size": 933391
+        }
+      },
       "icon": "icons/Ttyd.png",
       "manufacturer": "iKuai",
       "releasenotes": "适配 plugin-store v2.2.0 分账号分插件 RBAC（终端与写操作强制要求可修改 x 权限，只读 r 账号仅展示状态并隐藏终端，取消 x 权限 1 秒内断开 WebSocket）。",
@@ -304,7 +448,7 @@
       "tag": "v0.16",
       "version": "0.16",
       "arch": [
-        "x86_64"
+        "x64"
       ],
       "compat": [
         "3.7.x"
@@ -322,6 +466,22 @@
       ],
       "sha256": "90ca4d4d38a39bf830bba3b6c888b3d3acadb98b7f1188dfe45790385369536c",
       "size": 25564669,
+      "packages": {
+        "x64": {
+          "asset_name": "socks5-0.16-ikuai-3.7.x-x64.tar.gz",
+          "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/socks5-0.16-ikuai-3.7.x-x64.tar.gz",
+          "mirror_urls": [
+            "https://gh-proxy.org/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/socks5-0.16-ikuai-3.7.x-x64.tar.gz",
+            "https://ghfast.top/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/socks5-0.16-ikuai-3.7.x-x64.tar.gz",
+            "https://gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/socks5-0.16-ikuai-3.7.x-x64.tar.gz",
+            "https://cdn.gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/socks5-0.16-ikuai-3.7.x-x64.tar.gz",
+            "https://edgeone.gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/socks5-0.16-ikuai-3.7.x-x64.tar.gz",
+            "https://wget.la/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/socks5-0.16-ikuai-3.7.x-x64.tar.gz"
+          ],
+          "sha256": "90ca4d4d38a39bf830bba3b6c888b3d3acadb98b7f1188dfe45790385369536c",
+          "size": 25564669
+        }
+      },
       "icon": "icons/socks5.png",
       "manufacturer": "iKuai",
       "releasenotes": "",
@@ -352,6 +512,22 @@
       ],
       "sha256": "cdd5996ccebb051cd27fec1320b831551cbb9d351515511084d8b2036a0d8b6b",
       "size": 22901,
+      "packages": {
+        "x64": {
+          "asset_name": "mystyle-0.05-ikuai-3.7.x.tar.gz",
+          "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/mystyle-0.05-ikuai-3.7.x.tar.gz",
+          "mirror_urls": [
+            "https://gh-proxy.org/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/mystyle-0.05-ikuai-3.7.x.tar.gz",
+            "https://ghfast.top/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/mystyle-0.05-ikuai-3.7.x.tar.gz",
+            "https://gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/mystyle-0.05-ikuai-3.7.x.tar.gz",
+            "https://cdn.gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/mystyle-0.05-ikuai-3.7.x.tar.gz",
+            "https://edgeone.gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/mystyle-0.05-ikuai-3.7.x.tar.gz",
+            "https://wget.la/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/mystyle-0.05-ikuai-3.7.x.tar.gz"
+          ],
+          "sha256": "cdd5996ccebb051cd27fec1320b831551cbb9d351515511084d8b2036a0d8b6b",
+          "size": 22901
+        }
+      },
       "icon": "icons/mystyle.png",
       "manufacturer": "ikuaiapp",
       "releasenotes": "v0.05：更新默认配置（auto 主题、默认顶栏文字「电商游戏工作室OEM」、默认隐藏 AC 状态/协议分布/5分钟速率）；新增 VPN 客户端帮助提示替换为 VNT2；为「账号设置」添加原生导入/导出按钮。",
@@ -382,6 +558,22 @@
       ],
       "sha256": "aa9a927a2e40177f471eca94bfc94e00a2fc96fc1170f7107dc8c7fb875c5907",
       "size": 5884611,
+      "packages": {
+        "x64": {
+          "asset_name": "airhand-0.4.4-ikuai-3.7.x-x64.tar.gz",
+          "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/airhand-0.4.4-ikuai-3.7.x-x64.tar.gz",
+          "mirror_urls": [
+            "https://gh-proxy.org/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/airhand-0.4.4-ikuai-3.7.x-x64.tar.gz",
+            "https://ghfast.top/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/airhand-0.4.4-ikuai-3.7.x-x64.tar.gz",
+            "https://gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/airhand-0.4.4-ikuai-3.7.x-x64.tar.gz",
+            "https://cdn.gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/airhand-0.4.4-ikuai-3.7.x-x64.tar.gz",
+            "https://edgeone.gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/airhand-0.4.4-ikuai-3.7.x-x64.tar.gz",
+            "https://wget.la/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/airhand-0.4.4-ikuai-3.7.x-x64.tar.gz"
+          ],
+          "sha256": "aa9a927a2e40177f471eca94bfc94e00a2fc96fc1170f7107dc8c7fb875c5907",
+          "size": 5884611
+        }
+      },
       "icon": "icons/airhand.png",
       "manufacturer": "sqlpxc / ikuaiapp",
       "releasenotes": "升级对齐官方 AirHand v0.4.4 稳定版：重编译静态 musl 中转与 Web 控制台，同步全平台 v0.4.4 客户端下载与 SHA-256 校验。",
@@ -394,7 +586,7 @@
       "tag": "v0.0.7",
       "version": "0.0.7",
       "arch": [
-        "x86_64"
+        "x64"
       ],
       "compat": [
         "3.7.x"
@@ -412,6 +604,22 @@
       ],
       "sha256": "ec7c3d4a84b4709e9bc2b8a922431c9fb3e865bc2f07e3e364a814f9461799f0",
       "size": 22687934,
+      "packages": {
+        "x64": {
+          "asset_name": "socks5-server-0.0.7-ikuai-3.7.x-x64.tar.gz",
+          "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/socks5-server-0.0.7-ikuai-3.7.x-x64.tar.gz",
+          "mirror_urls": [
+            "https://gh-proxy.org/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/socks5-server-0.0.7-ikuai-3.7.x-x64.tar.gz",
+            "https://ghfast.top/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/socks5-server-0.0.7-ikuai-3.7.x-x64.tar.gz",
+            "https://gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/socks5-server-0.0.7-ikuai-3.7.x-x64.tar.gz",
+            "https://cdn.gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/socks5-server-0.0.7-ikuai-3.7.x-x64.tar.gz",
+            "https://edgeone.gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/socks5-server-0.0.7-ikuai-3.7.x-x64.tar.gz",
+            "https://wget.la/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/socks5-server-0.0.7-ikuai-3.7.x-x64.tar.gz"
+          ],
+          "sha256": "ec7c3d4a84b4709e9bc2b8a922431c9fb3e865bc2f07e3e364a814f9461799f0",
+          "size": 22687934
+        }
+      },
       "icon": "icons/socks5-server.png",
       "manufacturer": "ikuaiapp",
       "releasenotes": "",

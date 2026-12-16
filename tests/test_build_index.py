@@ -564,6 +564,188 @@ class BuildIndexTests(unittest.TestCase):
                             repo_root=root,
                         )
 
+    def test_multi_arch_packages_all_arch_and_verify_remote_all_arches(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            sources_path, out_path = self._create_fixture_repo(root, visibility="public")
+            raw_sources = json.loads(sources_path.read_text(encoding="utf-8"))
+
+            x64_sha = "1" * 64
+            arm64_sha = "2" * 64
+            all_sha = "3" * 64
+
+            # Plugin 0: multi-arch x64 + arm64 (with alias normalization in source)
+            raw_sources["sources"][0].update(
+                {
+                    "arch": ["aarch64", "x86_64"],
+                    "release_repo": "ikuaiapp/plugin-hub",
+                    "release_tag": "v1.0.0",
+                    "asset_name": "demo-1.2.3-ikuai-3.7.x-x64.tar.gz",
+                    "sha256": x64_sha,
+                    "size": 2000,
+                    "packages": {
+                        "aarch64": {
+                            "asset_name": "demo-1.2.3-ikuai-3.7.x-arm64.tar.gz",
+                            "sha256": arm64_sha,
+                            "size": 1900,
+                        },
+                        "x86_64": {
+                            "asset_name": "demo-1.2.3-ikuai-3.7.x-x64.tar.gz",
+                            "sha256": x64_sha,
+                            "size": 2000,
+                        },
+                    },
+                }
+            )
+            # Plugin 1: arch-independent pure-script plugin marked ["all"] without explicit packages
+            raw_sources["sources"][1].update(
+                {
+                    "arch": ["all"],
+                    "release_repo": "ikuaiapp/plugin-hub",
+                    "release_tag": "v1.0.0",
+                    "asset_name": "pending-0.1.0-ikuai-3.7.x-all.tar.gz",
+                    "sha256": all_sha,
+                    "size": 900,
+                }
+            )
+            sources_path.write_text(json.dumps(raw_sources, indent=2), encoding="utf-8")
+
+            fetched_urls: list[str] = []
+
+            def _fake_fetch(url: str) -> str:
+                fetched_urls.append(url)
+                if url.endswith("demo-1.2.3-ikuai-3.7.x-x64.tar.gz.sha256"):
+                    return f"{x64_sha}  demo-1.2.3-ikuai-3.7.x-x64.tar.gz\n"
+                if url.endswith("demo-1.2.3-ikuai-3.7.x-arm64.tar.gz.sha256"):
+                    return f"{arm64_sha}  demo-1.2.3-ikuai-3.7.x-arm64.tar.gz\n"
+                if url.endswith("pending-0.1.0-ikuai-3.7.x-all.tar.gz.sha256"):
+                    return f"{all_sha}  pending-0.1.0-ikuai-3.7.x-all.tar.gz\n"
+                raise AssertionError(f"unexpected URL {url}")
+
+            doc = build_index.build_index(
+                sources_path=sources_path,
+                output_path=out_path,
+                generated_at="2026-12-16T00:00:00Z",
+                verify_remote=True,
+                remote_fetcher=_fake_fetch,
+                repo_root=root,
+            )
+            self.assertEqual(doc["schema_version"], 1)
+
+            multi = doc["plugins"][0]
+            self.assertEqual(multi["arch"], ["x64", "arm64"])
+            self.assertEqual(list(multi["packages"].keys()), ["x64", "arm64"])
+            self.assertEqual(multi["asset_name"], "demo-1.2.3-ikuai-3.7.x-x64.tar.gz")
+            self.assertEqual(multi["sha256"], x64_sha)
+            self.assertEqual(multi["size"], 2000)
+            self.assertEqual(multi["packages"]["x64"]["download_url"], multi["download_url"])
+            self.assertEqual(multi["packages"]["x64"]["mirror_urls"], multi["mirror_urls"])
+            self.assertEqual(
+                multi["packages"]["arm64"]["download_url"],
+                "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/demo-1.2.3-ikuai-3.7.x-arm64.tar.gz",
+            )
+            self.assertEqual(
+                multi["packages"]["arm64"]["mirror_urls"],
+                [
+                    "https://gh-proxy.org/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/"
+                    "demo-1.2.3-ikuai-3.7.x-arm64.tar.gz"
+                ],
+            )
+            self.assertEqual(multi["packages"]["arm64"]["sha256"], arm64_sha)
+            self.assertEqual(multi["packages"]["arm64"]["size"], 1900)
+
+            noarch = doc["plugins"][1]
+            self.assertEqual(noarch["arch"], ["all"])
+            self.assertEqual(list(noarch["packages"].keys()), ["all"])
+            self.assertEqual(noarch["packages"]["all"]["asset_name"], noarch["asset_name"])
+            self.assertEqual(noarch["packages"]["all"]["sha256"], all_sha)
+
+            self.assertEqual(
+                fetched_urls,
+                [
+                    "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/demo-1.2.3-ikuai-3.7.x-x64.tar.gz.sha256",
+                    "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/demo-1.2.3-ikuai-3.7.x-arm64.tar.gz.sha256",
+                    "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/pending-0.1.0-ikuai-3.7.x-all.tar.gz.sha256",
+                ],
+            )
+
+            # Remote sha256 mismatch on arm64 package must fail even when x64 succeeds
+            def _bad_arm64_fetch(url: str) -> str:
+                if "arm64" in url:
+                    return f"{'f' * 64}  demo-1.2.3-ikuai-3.7.x-arm64.tar.gz\n"
+                return _fake_fetch(url)
+
+            with self.assertRaises(build_index.BuildIndexError):
+                build_index.build_index(
+                    sources_path=sources_path,
+                    output_path=out_path,
+                    verify_remote=True,
+                    remote_fetcher=_bad_arm64_fetch,
+                    repo_root=root,
+                )
+
+    def test_rejects_invalid_multi_arch_package_contracts(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            sources_path, out_path = self._create_fixture_repo(root)
+            base = json.loads(sources_path.read_text(encoding="utf-8"))
+            base["sources"][0]["arch"] = ["x64", "arm64"]
+            base["sources"][0]["asset_name"] = "demo-1.2.3-x64.tar.gz"
+            base["sources"][0]["sha256"] = "1" * 64
+            base["sources"][0]["size"] = 1000
+            base["sources"][0]["packages"] = {
+                "x64": {"asset_name": "demo-1.2.3-x64.tar.gz", "sha256": "1" * 64, "size": 1000},
+                "arm64": {"asset_name": "demo-1.2.3-arm64.tar.gz", "sha256": "2" * 64, "size": 950},
+            }
+
+            invalid_cases: list[tuple[str, dict]] = []
+
+            # Mixing all with specific arch
+            mix_all = copy.deepcopy(base)
+            mix_all["sources"][0]["arch"] = ["x64", "all"]
+            invalid_cases.append(("mix all and x64", mix_all))
+
+            # Unknown arch
+            unknown_arch = copy.deepcopy(base)
+            unknown_arch["sources"][0]["arch"] = ["mips64"]
+            invalid_cases.append(("unknown arch", unknown_arch))
+
+            # Multi-arch without packages dict
+            missing_pkgs = copy.deepcopy(base)
+            del missing_pkgs["sources"][0]["packages"]
+            invalid_cases.append(("multi-arch missing packages", missing_pkgs))
+
+            # arch / packages key mismatch
+            key_mismatch = copy.deepcopy(base)
+            key_mismatch["sources"][0]["arch"] = ["x64"]
+            invalid_cases.append(("arch packages mismatch", key_mismatch))
+
+            # Duplicate normalized arch key in packages
+            dup_norm = copy.deepcopy(base)
+            dup_norm["sources"][0]["packages"]["x86_64"] = {
+                "asset_name": "demo-1.2.3-x86_64.tar.gz",
+                "sha256": "3" * 64,
+                "size": 1001,
+            }
+            invalid_cases.append(("duplicate normalized arch key", dup_norm))
+
+            # Top-level pointing to arm64 when x64 exists (violates x64-first primary rule)
+            wrong_primary = copy.deepcopy(base)
+            wrong_primary["sources"][0]["asset_name"] = "demo-1.2.3-arm64.tar.gz"
+            wrong_primary["sources"][0]["sha256"] = "2" * 64
+            wrong_primary["sources"][0]["size"] = 950
+            invalid_cases.append(("top-level not matching primary x64", wrong_primary))
+
+            for label, mut in invalid_cases:
+                with self.subTest(label=label):
+                    sources_path.write_text(json.dumps(mut), encoding="utf-8")
+                    with self.assertRaises(build_index.BuildIndexError):
+                        build_index.build_index(
+                            sources_path=sources_path,
+                            output_path=out_path,
+                            repo_root=root,
+                        )
+
 
 if __name__ == "__main__":
     unittest.main()

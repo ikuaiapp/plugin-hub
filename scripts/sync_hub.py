@@ -119,14 +119,43 @@ def _validate_png_bytes(data: bytes, label: str) -> None:
         raise SyncHubError(f"{label}: invalid PNG dimensions {width}x{height}")
 
 
-def _infer_arch_compat(asset_name: str, metadata: dict[str, Any], existing: dict[str, Any] | None) -> tuple[list[str], list[str]]:
+def _infer_arch_compat(
+    asset_name: str,
+    metadata: dict[str, Any],
+    existing: dict[str, Any] | None,
+    *,
+    single_tarball: bool = True,
+) -> tuple[list[str], list[str]]:
+    try:
+        filename_arch = build_index.detect_asset_arch(asset_name)
+    except build_index.BuildIndexError as exc:
+        raise SyncHubError(str(exc)) from exc
+
+    meta_arches: list[str] | None = None
     arch_val = metadata.get("arch")
-    if isinstance(arch_val, list) and arch_val:
-        arch = [str(x).strip() for x in arch_val if str(x).strip()]
-    elif isinstance(arch_val, str) and arch_val.strip():
-        arch = [arch_val.strip()]
-    elif existing and isinstance(existing.get("arch"), list) and existing["arch"]:
-        arch = list(existing["arch"])
+    try:
+        if isinstance(arch_val, list) and arch_val:
+            meta_arches = build_index.normalize_arch_list(arch_val, f"{asset_name}.metadata.arch")
+        elif isinstance(arch_val, str) and arch_val.strip():
+            meta_arches = [build_index.normalize_arch(arch_val, f"{asset_name}.metadata.arch")]
+    except build_index.BuildIndexError as exc:
+        raise SyncHubError(str(exc)) from exc
+
+    if single_tarball and meta_arches == ["all"]:
+        arch = ["all"]
+    elif filename_arch is not None:
+        arch = [filename_arch]
+    elif meta_arches is not None:
+        if len(meta_arches) != 1:
+            raise SyncHubError(
+                f"{asset_name}: filename must specify an architecture when metadata.json lists multiple arches ({meta_arches!r})"
+            )
+        arch = meta_arches
+    elif single_tarball and existing and isinstance(existing.get("arch"), list) and len(existing["arch"]) == 1:
+        try:
+            arch = build_index.normalize_arch_list(existing["arch"], f"{asset_name}.existing.arch")
+        except build_index.BuildIndexError as exc:
+            raise SyncHubError(str(exc)) from exc
     else:
         arch = ["x64"]
 
@@ -213,6 +242,7 @@ def inspect_plugin_tarball(
     *,
     asset_name: str,
     existing: dict[str, Any] | None = None,
+    single_tarball: bool = True,
 ) -> InspectedPlugin:
     if tar_path.is_symlink() or not tar_path.is_file():
         raise SyncHubError(f"tarball missing or symlinked: {tar_path}")
@@ -329,7 +359,7 @@ def inspect_plugin_tarball(
         joined = "; ".join(audit_findings[:10])
         raise SyncHubError(f"desensitization audit failed for {asset_name}: {joined}")
 
-    arch, compat = _infer_arch_compat(asset_name, metadata, existing)
+    arch, compat = _infer_arch_compat(asset_name, metadata, existing, single_tarball=single_tarball)
     return InspectedPlugin(
         name=name,
         alias=alias,
@@ -346,7 +376,7 @@ def inspect_plugin_tarball(
     )
 
 
-def _choose_release_asset(assets: list[dict[str, Any]]) -> tuple[dict[str, Any], dict[str, Any] | None] | None:
+def _collect_release_assets(assets: list[dict[str, Any]]) -> list[tuple[dict[str, Any], dict[str, Any] | None]]:
     tarballs = [
         a
         for a in assets
@@ -356,12 +386,39 @@ def _choose_release_asset(assets: list[dict[str, Any]]) -> tuple[dict[str, Any],
         and ".." not in a["name"]
     ]
     if not tarballs:
-        return None
+        return []
     tarballs.sort(key=lambda a: (0 if "-ikuai-" in a["name"] else 1, a["name"]))
-    chosen = tarballs[0]
-    sidecar_name = f"{chosen['name']}.sha256"
-    sidecar = next((a for a in assets if a.get("name") == sidecar_name), None)
-    return chosen, sidecar
+    assets_by_name = {
+        a["name"]: a for a in assets if isinstance(a.get("name"), str)
+    }
+    return [(tb, assets_by_name.get(f"{tb['name']}.sha256")) for tb in tarballs]
+
+
+def _choose_release_asset(assets: list[dict[str, Any]]) -> tuple[dict[str, Any], dict[str, Any] | None] | None:
+    collected = _collect_release_assets(assets)
+    return collected[0] if collected else None
+
+
+def _existing_asset_expectations(existing: dict[str, Any]) -> dict[str, tuple[int, str]] | None:
+    raw_packages = existing.get("packages")
+    if isinstance(raw_packages, dict) and raw_packages:
+        expected: dict[str, tuple[int, str]] = {}
+        for pkg in raw_packages.values():
+            if not isinstance(pkg, dict):
+                return None
+            pkg_name = pkg.get("asset_name")
+            pkg_size = pkg.get("size")
+            pkg_sha = pkg.get("sha256")
+            if not isinstance(pkg_name, str) or not isinstance(pkg_sha, str) or isinstance(pkg_size, bool) or not isinstance(pkg_size, int):
+                return None
+            expected[pkg_name] = (pkg_size, pkg_sha)
+        return expected if expected else None
+    asset_name = existing.get("asset_name")
+    size = existing.get("size")
+    sha256 = existing.get("sha256")
+    if isinstance(asset_name, str) and isinstance(sha256, str) and not isinstance(size, bool) and isinstance(size, int):
+        return {asset_name: (size, sha256)}
+    return None
 
 
 def _bump_patch_version(version: str) -> str:
@@ -505,20 +562,52 @@ def _update_sources_manifest(
             continue
         pname = entry["name"]
         prev = plugins_map.get(pname, {})
+        entry_release_repo = entry.get("release_repo", release_repo)
+        entry_release_tag = entry.get("release_tag", release_tag)
+        entry_arch = entry.get("arch", ["x64"])
+        raw_packages = entry.get("packages")
+        if isinstance(raw_packages, dict) and raw_packages:
+            manifest_packages = {
+                arch_key: {
+                    "asset_name": pkg["asset_name"],
+                    "download_url": (
+                        f"https://github.com/{pkg.get('release_repo', entry_release_repo)}"
+                        f"/releases/download/{pkg.get('release_tag', entry_release_tag)}/{pkg['asset_name']}"
+                    ),
+                    "sha256": pkg["sha256"],
+                    "size": pkg["size"],
+                }
+                for arch_key, pkg in raw_packages.items()
+            }
+        else:
+            primary_arch = entry_arch[0] if isinstance(entry_arch, list) and entry_arch else "x64"
+            manifest_packages = {
+                primary_arch: {
+                    "asset_name": entry["asset_name"],
+                    "download_url": (
+                        f"https://github.com/{entry_release_repo}"
+                        f"/releases/download/{entry_release_tag}/{entry['asset_name']}"
+                    ),
+                    "sha256": entry["sha256"],
+                    "size": entry["size"],
+                }
+            }
         record = {
             "repo": entry["repo"],
             "source_visibility": entry.get("source_visibility", "public"),
-            "release_repo": entry.get("release_repo", release_repo),
-            "release_tag": entry.get("release_tag", release_tag),
+            "release_repo": entry_release_repo,
+            "release_tag": entry_release_tag,
             "tag": entry["tag"],
             "version": entry["version"],
+            "arch": entry_arch,
             "asset_name": entry["asset_name"],
             "download_url": (
-                f"https://github.com/{entry.get('release_repo', release_repo)}"
-                f"/releases/download/{entry.get('release_tag', release_tag)}/{entry['asset_name']}"
+                f"https://github.com/{entry_release_repo}"
+                f"/releases/download/{entry_release_tag}/{entry['asset_name']}"
             ),
             "sha256": entry["sha256"],
             "size": entry["size"],
+            "packages": manifest_packages,
         }
         if isinstance(prev.get("icon_source_relpath"), str):
             record["icon_source_relpath"] = prev["icon_source_relpath"]
@@ -648,15 +737,15 @@ def sync_hub(
         key=lambda r: r["nameWithOwner"].lower(),
     )
 
-    added: list[dict[str, str]] = []
-    updated: list[dict[str, str]] = []
+    added: list[dict[str, Any]] = []
+    updated: list[dict[str, Any]] = []
     visibility_updated: list[dict[str, str]] = []
     skipped: list[dict[str, str]] = []
     metadata_changed = False
 
     with tempfile.TemporaryDirectory(prefix="plugin-hub-sync-") as td:
         tmp_dir = Path(td)
-        for repo_info in repos_sorted:
+        for repo_idx, repo_info in enumerate(repos_sorted):
             full_name = repo_info["nameWithOwner"]
             if full_name.lower() in {x.lower() for x in excluded}:
                 skipped.append({"repo": full_name, "reason": "excluded"})
@@ -687,28 +776,39 @@ def sync_hub(
                 skipped.append({"repo": full_name, "reason": "no_assets"})
                 continue
 
-            picked = _choose_release_asset(assets)
-            if picked is None:
+            collected_assets = _collect_release_assets(assets)
+            if not collected_assets:
                 skipped.append({"repo": full_name, "reason": "no_tar_gz_asset"})
                 continue
-            asset_info, sidecar_info = picked
-            asset_name = str(asset_info["name"])
-            asset_size = int(asset_info.get("size", 0))
+
+            repo_tmp_dir = tmp_dir / f"repo_{repo_idx}"
+            repo_tmp_dir.mkdir(parents=True, exist_ok=True)
 
             if existing is not None and not force:
+                expected_assets = _existing_asset_expectations(existing)
                 same_coords = (
                     existing.get("tag") == tag_name
-                    and existing.get("asset_name") == asset_name
-                    and existing.get("size") == asset_size
+                    and expected_assets is not None
+                    and len(expected_assets) == len(collected_assets)
+                    and all(
+                        str(a_info["name"]) in expected_assets
+                        and int(a_info.get("size", 0)) == expected_assets[str(a_info["name"])][0]
+                        for a_info, _ in collected_assets
+                    )
                 )
-                if same_coords:
+                if same_coords and expected_assets is not None:
                     sidecar_match = True
-                    if sidecar_info is not None:
-                        sidecar_file = provider.download_asset(full_name, tag_name, str(sidecar_info["name"]), tmp_dir)
-                        sidecar_digest, sidecar_target = build_index.parse_sha256_sidecar(
-                            sidecar_file.read_text(encoding="utf-8"), str(sidecar_file)
-                        )
-                        sidecar_match = (sidecar_digest == existing.get("sha256") and sidecar_target == asset_name)
+                    for a_info, s_info in collected_assets:
+                        a_name = str(a_info["name"])
+                        expected_sha = expected_assets[a_name][1]
+                        if s_info is not None:
+                            sidecar_file = provider.download_asset(full_name, tag_name, str(s_info["name"]), repo_tmp_dir)
+                            sidecar_digest, sidecar_target = build_index.parse_sha256_sidecar(
+                                sidecar_file.read_text(encoding="utf-8"), str(sidecar_file)
+                            )
+                            if sidecar_digest != expected_sha or sidecar_target != a_name:
+                                sidecar_match = False
+                                break
                     if sidecar_match:
                         if existing.get("source_visibility") != src_vis:
                             if not dry_run:
@@ -719,20 +819,77 @@ def sync_hub(
                             skipped.append({"repo": full_name, "reason": "up_to_date"})
                         continue
 
-            tar_path = provider.download_asset(full_name, tag_name, asset_name, tmp_dir)
-            if sidecar_info is not None:
-                sidecar_file = provider.download_asset(full_name, tag_name, str(sidecar_info["name"]), tmp_dir)
-                sidecar_digest, sidecar_target = build_index.parse_sha256_sidecar(
-                    sidecar_file.read_text(encoding="utf-8"), str(sidecar_file)
-                )
-                if sidecar_target != asset_name or sidecar_digest != build_index.sha256_file(tar_path):
-                    raise SyncHubError(f"{full_name}: upstream .sha256 verification failed for {asset_name}")
+            inspected_by_arch: dict[str, tuple[str, Path, InspectedPlugin]] = {}
+            non_plugin_errors: list[str] = []
+            single_tarball = len(collected_assets) == 1
 
-            try:
-                inspected = inspect_plugin_tarball(tar_path, asset_name=asset_name, existing=existing)
-            except NonPluginReleaseError as exc:
-                skipped.append({"repo": full_name, "reason": f"non_plugin:{exc}"})
+            for asset_info, sidecar_info in collected_assets:
+                asset_name = str(asset_info["name"])
+                tar_path = provider.download_asset(full_name, tag_name, asset_name, repo_tmp_dir)
+                if sidecar_info is not None:
+                    sidecar_file = provider.download_asset(full_name, tag_name, str(sidecar_info["name"]), repo_tmp_dir)
+                    sidecar_digest, sidecar_target = build_index.parse_sha256_sidecar(
+                        sidecar_file.read_text(encoding="utf-8"), str(sidecar_file)
+                    )
+                    if sidecar_target != asset_name or sidecar_digest != build_index.sha256_file(tar_path):
+                        raise SyncHubError(f"{full_name}: upstream .sha256 verification failed for {asset_name}")
+
+                try:
+                    inspected_pkg = inspect_plugin_tarball(
+                        tar_path,
+                        asset_name=asset_name,
+                        existing=existing,
+                        single_tarball=single_tarball,
+                    )
+                except NonPluginReleaseError as exc:
+                    non_plugin_errors.append(str(exc))
+                    continue
+
+                if len(inspected_pkg.arch) != 1:
+                    raise SyncHubError(
+                        f"{full_name}: tarball {asset_name} resolved to unexpected arch list {inspected_pkg.arch!r}"
+                    )
+                pkg_arch = inspected_pkg.arch[0]
+                if pkg_arch in inspected_by_arch:
+                    prev_asset = inspected_by_arch[pkg_arch][0]
+                    raise SyncHubError(
+                        f"{full_name}: duplicate architecture {pkg_arch!r} in release ({prev_asset} and {asset_name})"
+                    )
+                for prev_asset, _prev_path, prev_inspected in inspected_by_arch.values():
+                    if prev_inspected.name != inspected_pkg.name:
+                        raise SyncHubError(
+                            f"{full_name}: mismatched plugin name across release tarballs "
+                            f"({prev_asset}: {prev_inspected.name!r} != {asset_name}: {inspected_pkg.name!r})"
+                        )
+                    if prev_inspected.version != inspected_pkg.version:
+                        raise SyncHubError(
+                            f"{full_name}: mismatched plugin version across release tarballs "
+                            f"({prev_asset}: {prev_inspected.version!r} != {asset_name}: {inspected_pkg.version!r})"
+                        )
+                inspected_by_arch[pkg_arch] = (asset_name, tar_path, inspected_pkg)
+
+            if not inspected_by_arch:
+                reason = non_plugin_errors[0] if non_plugin_errors else "no valid plugin tarballs"
+                skipped.append({"repo": full_name, "reason": f"non_plugin:{reason}"})
                 continue
+
+            if "all" in inspected_by_arch and len(inspected_by_arch) > 1:
+                raise SyncHubError(
+                    f"{full_name}: release cannot mix 'all' tarball with architecture-specific tarballs "
+                    f"({sorted(inspected_by_arch)!r})"
+                )
+
+            ordered_arches = [
+                arch_key for arch_key in build_index.CANONICAL_ARCH_ORDER if arch_key in inspected_by_arch
+            ]
+            primary_arch = build_index.select_primary_arch(ordered_arches)
+            primary_asset_name, _primary_tar_path, inspected = inspected_by_arch[primary_arch]
+
+            merged_compat: list[str] = []
+            for arch_key in ordered_arches:
+                for item in inspected_by_arch[arch_key][2].compat:
+                    if item not in merged_compat:
+                        merged_compat.append(item)
 
             if existing is None and any(
                 isinstance(e, dict) and e.get("name") == inspected.name for e in sources
@@ -741,10 +898,14 @@ def sync_hub(
                     f"{full_name}: plugin name {inspected.name!r} collides with existing catalog entry"
                 )
 
-            if upload_release and not dry_run:
-                sha_sidecar_path = tmp_dir / f"{asset_name}.sha256"
-                sha_sidecar_path.write_text(f"{inspected.sha256}  {asset_name}\n", encoding="utf-8")
-                provider.upload_release_assets(release_repo, release_tag, [tar_path, sha_sidecar_path])
+            packages_entry: dict[str, dict[str, Any]] = {
+                arch_key: {
+                    "asset_name": inspected_by_arch[arch_key][0],
+                    "sha256": inspected_by_arch[arch_key][2].sha256,
+                    "size": inspected_by_arch[arch_key][2].size,
+                }
+                for arch_key in ordered_arches
+            }
 
             new_entry: dict[str, Any] = {
                 "name": inspected.name,
@@ -753,15 +914,16 @@ def sync_hub(
                 "visibility": "public",
                 "tag": tag_name,
                 "version": inspected.version,
-                "arch": inspected.arch,
-                "compat": inspected.compat,
+                "arch": ordered_arches,
+                "compat": merged_compat,
                 "description": inspected.description,
                 "manufacturer": inspected.manufacturer,
                 "releasenotes": inspected.releasenotes,
                 "only_offline_install": inspected.only_offline_install,
-                "asset_name": asset_name,
+                "asset_name": primary_asset_name,
                 "sha256": inspected.sha256,
                 "size": inspected.size,
+                "packages": packages_entry,
                 "icon": f"icons/{inspected.name}.png",
             }
             if existing is not None and isinstance(existing.get("local_source"), dict):
@@ -771,15 +933,38 @@ def sync_hub(
             new_entry["release_repo"] = release_repo
             new_entry["release_tag"] = release_tag
 
+            icon_dest = icons_dir / f"{inspected.name}.png"
+            if existing is not None and not force:
+                existing_without_vis = {k: v for k, v in existing.items() if k != "source_visibility"}
+                new_without_vis = {k: v for k, v in new_entry.items() if k != "source_visibility"}
+                icon_unchanged = icon_dest.is_file() and not icon_dest.is_symlink() and icon_dest.read_bytes() == inspected.icon_bytes
+                if existing_without_vis == new_without_vis and icon_unchanged:
+                    if existing.get("source_visibility") != src_vis:
+                        if not dry_run:
+                            existing["source_visibility"] = src_vis
+                            metadata_changed = True
+                        visibility_updated.append({"repo": full_name, "name": existing["name"], "source_visibility": src_vis})
+                    else:
+                        skipped.append({"repo": full_name, "reason": "up_to_date"})
+                    continue
+
+            if upload_release and not dry_run:
+                upload_files: list[Path] = []
+                for arch_key in ordered_arches:
+                    pkg_asset_name, pkg_tar_path, pkg_inspected = inspected_by_arch[arch_key]
+                    sha_sidecar_path = repo_tmp_dir / f"{pkg_asset_name}.sha256"
+                    sha_sidecar_path.write_text(f"{pkg_inspected.sha256}  {pkg_asset_name}\n", encoding="utf-8")
+                    upload_files.extend([pkg_tar_path, sha_sidecar_path])
+                provider.upload_release_assets(release_repo, release_tag, upload_files)
+
             if existing is None:
-                added.append({"repo": full_name, "name": inspected.name, "tag": tag_name, "version": inspected.version})
+                added.append({"repo": full_name, "name": inspected.name, "tag": tag_name, "version": inspected.version, "arch": ordered_arches})
             else:
-                updated.append({"repo": full_name, "name": inspected.name, "tag": tag_name, "version": inspected.version})
+                updated.append({"repo": full_name, "name": inspected.name, "tag": tag_name, "version": inspected.version, "arch": ordered_arches})
 
             if not dry_run:
                 if icons_dir.is_symlink():
                     raise SyncHubError(f"refusing symlinked icons directory: {icons_dir}")
-                icon_dest = icons_dir / f"{inspected.name}.png"
                 build_index._atomic_write_bytes(icon_dest, inspected.icon_bytes)
                 if existing_idx is not None:
                     sources[existing_idx] = new_entry
