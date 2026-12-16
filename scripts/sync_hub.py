@@ -32,6 +32,7 @@ DEFAULT_EXCLUDED_REPOS = frozenset(
     {
         "ikuaiapp/plugin-hub",
         "ikuaiapp/plugin-store",
+        "ikuaiapp/q3000",
         "ikuaiapp/reinstall",
         "ikuaiapp/ikuai-plus",
     }
@@ -304,6 +305,10 @@ def inspect_plugin_tarball(
             name = build_index.strip_invisible(str(metadata.get("name", "")))
             if not build_index.NAME_RE.match(name):
                 raise SyncHubError(f"invalid metadata.json name {name!r} in {asset_name}")
+            if name in build_index.FORBIDDEN_PLUGIN_NAMES:
+                raise NonPluginReleaseError(
+                    f"{asset_name}: internal store package {name!r} is excluded from online hub"
+                )
             version = build_index.strip_invisible(str(metadata.get("version", "")))
             if not version:
                 raise SyncHubError(f"empty metadata.json version in {asset_name}")

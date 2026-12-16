@@ -343,30 +343,6 @@
           }
         },
         "icon_sha256": "2071d4c72ff73c464a36f4176bd81e36a6691c067b0abe534eac941d353821d3"
-      },
-      "02.pgstore": {
-        "repo": "ikuaiapp/q3000",
-        "source_visibility": "private",
-        "release_repo": "ikuaiapp/plugin-hub",
-        "release_tag": "v1.0.0",
-        "tag": "v3.7.27",
-        "version": "2.4.2",
-        "arch": [
-          "arm64"
-        ],
-        "asset_name": "plugin-store-2.4.2-ikuai-3.7.x-arm64.tar.gz",
-        "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/plugin-store-2.4.2-ikuai-3.7.x-arm64.tar.gz",
-        "sha256": "c09d661dcf15756894e8b2eee36d411e6a2d05f2597161c32ac175d02b6019af",
-        "size": 65537,
-        "packages": {
-          "arm64": {
-            "asset_name": "plugin-store-2.4.2-ikuai-3.7.x-arm64.tar.gz",
-            "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/plugin-store-2.4.2-ikuai-3.7.x-arm64.tar.gz",
-            "sha256": "c09d661dcf15756894e8b2eee36d411e6a2d05f2597161c32ac175d02b6019af",
-            "size": 65537
-          }
-        },
-        "icon_sha256": "336411db604e2428b7ab5c3b75eae22e2a3d9785b5e17e18a15d26aa8e977c9e"
       }
     },
     "mirrors": {

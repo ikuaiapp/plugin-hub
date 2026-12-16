@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-16T09:32:31Z",
+  "generated_at": "2026-12-16T09:37:51Z",
   "hub_repo": "ikuaiapp/plugin-hub",
   "mirrors": {
     "raw": [
@@ -651,52 +651,6 @@
         }
       },
       "icon": "icons/socks5-server.png",
-      "manufacturer": "ikuaiapp",
-      "releasenotes": "",
-      "only_offline_install": false
-    },
-    {
-      "name": "02.pgstore",
-      "alias": "插件商店",
-      "repo": "ikuaiapp/q3000",
-      "tag": "v3.7.27",
-      "version": "2.4.2",
-      "arch": [
-        "arm64"
-      ],
-      "compat": [
-        "3.7.x"
-      ],
-      "description": "爱快 3.7.x 插件商店（支持机器码授权、在线市场与本地安装包管理）",
-      "asset_name": "plugin-store-2.4.2-ikuai-3.7.x-arm64.tar.gz",
-      "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/plugin-store-2.4.2-ikuai-3.7.x-arm64.tar.gz",
-      "mirror_urls": [
-        "https://gh-proxy.org/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/plugin-store-2.4.2-ikuai-3.7.x-arm64.tar.gz",
-        "https://ghfast.top/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/plugin-store-2.4.2-ikuai-3.7.x-arm64.tar.gz",
-        "https://gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/plugin-store-2.4.2-ikuai-3.7.x-arm64.tar.gz",
-        "https://cdn.gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/plugin-store-2.4.2-ikuai-3.7.x-arm64.tar.gz",
-        "https://edgeone.gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/plugin-store-2.4.2-ikuai-3.7.x-arm64.tar.gz",
-        "https://wget.la/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/plugin-store-2.4.2-ikuai-3.7.x-arm64.tar.gz"
-      ],
-      "sha256": "c09d661dcf15756894e8b2eee36d411e6a2d05f2597161c32ac175d02b6019af",
-      "size": 65537,
-      "packages": {
-        "arm64": {
-          "asset_name": "plugin-store-2.4.2-ikuai-3.7.x-arm64.tar.gz",
-          "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/plugin-store-2.4.2-ikuai-3.7.x-arm64.tar.gz",
-          "mirror_urls": [
-            "https://gh-proxy.org/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/plugin-store-2.4.2-ikuai-3.7.x-arm64.tar.gz",
-            "https://ghfast.top/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/plugin-store-2.4.2-ikuai-3.7.x-arm64.tar.gz",
-            "https://gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/plugin-store-2.4.2-ikuai-3.7.x-arm64.tar.gz",
-            "https://cdn.gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/plugin-store-2.4.2-ikuai-3.7.x-arm64.tar.gz",
-            "https://edgeone.gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/plugin-store-2.4.2-ikuai-3.7.x-arm64.tar.gz",
-            "https://wget.la/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/plugin-store-2.4.2-ikuai-3.7.x-arm64.tar.gz"
-          ],
-          "sha256": "c09d661dcf15756894e8b2eee36d411e6a2d05f2597161c32ac175d02b6019af",
-          "size": 65537
-        }
-      },
-      "icon": "icons/02.pgstore.png",
       "manufacturer": "ikuaiapp",
       "releasenotes": "",
       "only_offline_install": false

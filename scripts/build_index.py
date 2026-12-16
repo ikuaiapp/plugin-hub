@@ -25,6 +25,7 @@ DEFAULT_OUTPUT = REPO_ROOT / "plugins.json"
 MAX_ICON_BYTES = 1024 * 1024
 PNG_MAGIC = b"\x89PNG\r\n\x1a\n"
 NAME_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*\Z")
+FORBIDDEN_PLUGIN_NAMES = frozenset({"02.pgstore"})
 REPO_RE = re.compile(r"^ikuaiapp/[A-Za-z0-9._-]+\Z")
 TAG_RE = re.compile(r"^[A-Za-z0-9._+-]+\Z")
 ASSET_RE = re.compile(r"^[A-Za-z0-9._-]+\Z")
@@ -413,8 +414,8 @@ def build_index(
             raise BuildIndexError(f"sources[{idx}] invalid visibility {visibility!r}")
 
         name = entry.get("name")
-        if not isinstance(name, str) or not NAME_RE.match(name):
-            raise BuildIndexError(f"sources[{idx}] invalid plugin name {name!r}")
+        if not isinstance(name, str) or not NAME_RE.match(name) or name in FORBIDDEN_PLUGIN_NAMES:
+            raise BuildIndexError(f"sources[{idx}] invalid or forbidden plugin name {name!r}")
         if name in seen_names:
             raise BuildIndexError(f"duplicate plugin name: {name!r}")
         seen_names.add(name)
