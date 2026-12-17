@@ -405,26 +405,32 @@
       "alias": "SK5服务端",
       "repo": "ikuaiapp/socks5-server",
       "visibility": "public",
-      "tag": "v0.0.8",
-      "version": "0.0.8",
+      "tag": "v0.0.9",
+      "version": "0.0.9",
       "arch": [
-        "x64"
+        "x64",
+        "arm64"
       ],
       "compat": [
         "3.7.x"
       ],
-      "description": "爱快 3.7.x 多协议代理中转服务端与多 WAN/vwan/VPN 代理 IP 生成插件，支持 Hysteria2/VLESS-REALITY/TUIC/SS-2022/Trojan/VMess/SOCKS5、多上游 HA 故障切换、单端口月流量限额、免登录订阅 URL 与离线二维码。",
+      "description": "爱快 3.7.x (x64 / ARM64) 多协议代理中转服务端与多 WAN/vwan/VPN 代理 IP 生成插件，支持 Hysteria2/VLESS-REALITY/TUIC/SS-2022/Trojan/VMess/SOCKS5、多上游 HA 故障切换、单端口月流量限额、免登录订阅 URL 与离线二维码。",
       "manufacturer": "ikuaiapp",
       "releasenotes": "",
       "only_offline_install": false,
-      "asset_name": "socks5-server-0.0.8-ikuai-3.7.x-x64.tar.gz",
-      "sha256": "9efa556c72f128f6ba43f536e4c80a7bfa77637cd23ea65556c9ee473e99cc00",
-      "size": 22689961,
+      "asset_name": "socks5-server-0.0.9-ikuai-3.7.x-x64.tar.gz",
+      "sha256": "c712ef24ac9a4c379f82a7881e71166e4e20a5c326bbb1506ec3769d594f1e65",
+      "size": 22690613,
       "packages": {
         "x64": {
-          "asset_name": "socks5-server-0.0.8-ikuai-3.7.x-x64.tar.gz",
-          "sha256": "9efa556c72f128f6ba43f536e4c80a7bfa77637cd23ea65556c9ee473e99cc00",
-          "size": 22689961
+          "asset_name": "socks5-server-0.0.9-ikuai-3.7.x-x64.tar.gz",
+          "sha256": "c712ef24ac9a4c379f82a7881e71166e4e20a5c326bbb1506ec3769d594f1e65",
+          "size": 22690613
+        },
+        "arm64": {
+          "asset_name": "socks5-server-0.0.9-ikuai-3.7.x-arm64.tar.gz",
+          "sha256": "c026f367f2d8929e997284b4cc3c12016008df33f16510267bebd4522cc91664",
+          "size": 8217594
         }
       },
       "icon": "icons/socks5-server.png",
