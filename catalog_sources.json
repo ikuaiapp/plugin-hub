@@ -380,21 +380,34 @@
       "alias": "AirHand 远程桌面",
       "repo": "ikuaiapp/airhand",
       "visibility": "public",
-      "tag": "v0.4.4",
-      "version": "0.4.4",
+      "tag": "v0.4.7",
+      "version": "0.4.7",
       "arch": [
-        "x64"
+        "x64",
+        "arm64"
       ],
       "compat": [
         "3.7.x"
       ],
-      "description": "高性能低延迟远程桌面中转站与内置 Web 控制台（QUIC/硬件编解码，适配 iKuai 3.7.x x64）",
+      "description": "高性能低延迟远程桌面中转站与内置 Web 控制台（QUIC/硬件编解码，适配 iKuai 3.7.x x64 / ARM64）",
       "manufacturer": "sqlpxc / ikuaiapp",
-      "releasenotes": "升级对齐官方 AirHand v0.4.4 稳定版：重编译静态 musl 中转与 Web 控制台，同步全平台 v0.4.4 客户端下载与 SHA-256 校验。",
+      "releasenotes": "升级对齐官方 AirHand v0.4.7 稳定版：重编译 x64 / ARM64 静态 musl 中转与 Web 控制台，新增 ARM64（IK-Q3000 / MT7981B）≤ 8 MiB 瘦身包与 26 MiB 小闪存自适应日志/备份上限，同步全平台 v0.4.7 客户端下载与 SHA-256 校验。",
       "only_offline_install": false,
-      "asset_name": "airhand-0.4.4-ikuai-3.7.x-x64.tar.gz",
-      "sha256": "aa9a927a2e40177f471eca94bfc94e00a2fc96fc1170f7107dc8c7fb875c5907",
-      "size": 5884611,
+      "asset_name": "airhand-0.4.7-ikuai-3.7.x-x64.tar.gz",
+      "sha256": "0749f9293e89291ff61b046c4e627dd6b6cb513c608cbe9c14d7bd411e889e9d",
+      "size": 5950786,
+      "packages": {
+        "x64": {
+          "asset_name": "airhand-0.4.7-ikuai-3.7.x-x64.tar.gz",
+          "sha256": "0749f9293e89291ff61b046c4e627dd6b6cb513c608cbe9c14d7bd411e889e9d",
+          "size": 5950786
+        },
+        "arm64": {
+          "asset_name": "airhand-0.4.7-ikuai-3.7.x-arm64.tar.gz",
+          "sha256": "954cae7285078e0a576fa85c12ecdc4d4a8662d1be1d2d7fc63dc60d3507db79",
+          "size": 3315877
+        }
+      },
       "icon": "icons/airhand.png",
       "source_visibility": "private",
       "release_repo": "ikuaiapp/plugin-hub",

@@ -1,7 +1,7 @@
 {
   "target": {
     "catalog_schema_version": 1,
-    "catalog_version": "1.0.49",
+    "catalog_version": "1.0.50",
     "compat_ikuai": "3.7.x",
     "architecture": "x86_64",
     "hosting_branch": "main",
@@ -308,21 +308,28 @@
         "source_visibility": "private",
         "release_repo": "ikuaiapp/plugin-hub",
         "release_tag": "v1.0.0",
-        "tag": "v0.4.4",
-        "version": "0.4.4",
+        "tag": "v0.4.7",
+        "version": "0.4.7",
         "arch": [
-          "x64"
+          "x64",
+          "arm64"
         ],
-        "asset_name": "airhand-0.4.4-ikuai-3.7.x-x64.tar.gz",
-        "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/airhand-0.4.4-ikuai-3.7.x-x64.tar.gz",
-        "sha256": "aa9a927a2e40177f471eca94bfc94e00a2fc96fc1170f7107dc8c7fb875c5907",
-        "size": 5884611,
+        "asset_name": "airhand-0.4.7-ikuai-3.7.x-x64.tar.gz",
+        "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/airhand-0.4.7-ikuai-3.7.x-x64.tar.gz",
+        "sha256": "0749f9293e89291ff61b046c4e627dd6b6cb513c608cbe9c14d7bd411e889e9d",
+        "size": 5950786,
         "packages": {
           "x64": {
-            "asset_name": "airhand-0.4.4-ikuai-3.7.x-x64.tar.gz",
-            "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/airhand-0.4.4-ikuai-3.7.x-x64.tar.gz",
-            "sha256": "aa9a927a2e40177f471eca94bfc94e00a2fc96fc1170f7107dc8c7fb875c5907",
-            "size": 5884611
+            "asset_name": "airhand-0.4.7-ikuai-3.7.x-x64.tar.gz",
+            "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/airhand-0.4.7-ikuai-3.7.x-x64.tar.gz",
+            "sha256": "0749f9293e89291ff61b046c4e627dd6b6cb513c608cbe9c14d7bd411e889e9d",
+            "size": 5950786
+          },
+          "arm64": {
+            "asset_name": "airhand-0.4.7-ikuai-3.7.x-arm64.tar.gz",
+            "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/airhand-0.4.7-ikuai-3.7.x-arm64.tar.gz",
+            "sha256": "954cae7285078e0a576fa85c12ecdc4d4a8662d1be1d2d7fc63dc60d3507db79",
+            "size": 3315877
           }
         },
         "icon_sha256": "926b00d981b50dd32e7296e30b678f8c2fe1ead105f05691f147cbc4e8cf1300"
