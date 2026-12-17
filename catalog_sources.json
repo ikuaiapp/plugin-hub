@@ -145,21 +145,34 @@
       "alias": "VNT 套件",
       "repo": "ikuaiapp/vnt",
       "visibility": "public",
-      "tag": "v3.7.27.1",
-      "version": "3.7.27.1",
+      "tag": "v3.7.27.2",
+      "version": "3.7.27.2",
       "arch": [
-        "x64"
+        "x64",
+        "arm64"
       ],
       "compat": [
         "3.7.x"
       ],
-      "description": "VNT 2.x 客户端与 VNTS 服务端爱快一体化管理套件。",
+      "description": "VNT 2.x 客户端与 VNTS 服务端爱快一体化管理套件（支持 iKuai 3.7.x x64 / ARM64）。",
       "manufacturer": "ikuaiapp",
-      "releasenotes": "升级内置上游组件至 VNT 2.0.13 客户端与补丁版 VNTS 2.0.10 服务端（含服务端端口映射管理界面），兼容 iKuai 3.7.x x86_64。",
+      "releasenotes": "新增适配 IK-Q3000（ARM64 aarch64，3.7.27 小闪存）的精简双角色包（解压 <= 6.1 MiB，保留完整客户端与服务端）；优化小闪存日志轮转（256 KiB x 2）、本地备份上限（2 份）、安装架构校验与 /dev/net/tun 自检，同时保留完整 x64 包对接 plugin-hub 双架构目录。",
       "only_offline_install": false,
-      "asset_name": "vnt2-ikuai-3.7.27.1_x86_64.tar.gz",
-      "sha256": "26a7e2084aa3a6e62bad98e880180cb0117112695ea384bc4a7b539ee2fe7c2b",
-      "size": 12241489,
+      "asset_name": "vnt2-3.7.27.2-ikuai-3.7.x-x64.tar.gz",
+      "sha256": "e544c625d8f15c81f1911e856f77384e1611fd06cf9317db25bb09c593ab1721",
+      "size": 12242480,
+      "packages": {
+        "x64": {
+          "asset_name": "vnt2-3.7.27.2-ikuai-3.7.x-x64.tar.gz",
+          "sha256": "e544c625d8f15c81f1911e856f77384e1611fd06cf9317db25bb09c593ab1721",
+          "size": 12242480
+        },
+        "arm64": {
+          "asset_name": "vnt2-3.7.27.2-ikuai-3.7.x-arm64.tar.gz",
+          "sha256": "a79eecd4773830fb7aa390406e55bc05751e3e97a9428a225cab4fcd730d3e96",
+          "size": 5584333
+        }
+      },
       "icon": "icons/vnt2.png",
       "source_visibility": "private",
       "release_repo": "ikuaiapp/plugin-hub",

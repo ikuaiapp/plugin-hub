@@ -1,7 +1,7 @@
 {
   "target": {
     "catalog_schema_version": 1,
-    "catalog_version": "1.0.50",
+    "catalog_version": "1.0.51",
     "compat_ikuai": "3.7.x",
     "architecture": "x86_64",
     "hosting_branch": "main",
@@ -114,21 +114,28 @@
         "source_visibility": "private",
         "release_repo": "ikuaiapp/plugin-hub",
         "release_tag": "v1.0.0",
-        "tag": "v3.7.27.1",
-        "version": "3.7.27.1",
+        "tag": "v3.7.27.2",
+        "version": "3.7.27.2",
         "arch": [
-          "x64"
+          "x64",
+          "arm64"
         ],
-        "asset_name": "vnt2-ikuai-3.7.27.1_x86_64.tar.gz",
-        "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/vnt2-ikuai-3.7.27.1_x86_64.tar.gz",
-        "sha256": "26a7e2084aa3a6e62bad98e880180cb0117112695ea384bc4a7b539ee2fe7c2b",
-        "size": 12241489,
+        "asset_name": "vnt2-3.7.27.2-ikuai-3.7.x-x64.tar.gz",
+        "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/vnt2-3.7.27.2-ikuai-3.7.x-x64.tar.gz",
+        "sha256": "e544c625d8f15c81f1911e856f77384e1611fd06cf9317db25bb09c593ab1721",
+        "size": 12242480,
         "packages": {
           "x64": {
-            "asset_name": "vnt2-ikuai-3.7.27.1_x86_64.tar.gz",
-            "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/vnt2-ikuai-3.7.27.1_x86_64.tar.gz",
-            "sha256": "26a7e2084aa3a6e62bad98e880180cb0117112695ea384bc4a7b539ee2fe7c2b",
-            "size": 12241489
+            "asset_name": "vnt2-3.7.27.2-ikuai-3.7.x-x64.tar.gz",
+            "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/vnt2-3.7.27.2-ikuai-3.7.x-x64.tar.gz",
+            "sha256": "e544c625d8f15c81f1911e856f77384e1611fd06cf9317db25bb09c593ab1721",
+            "size": 12242480
+          },
+          "arm64": {
+            "asset_name": "vnt2-3.7.27.2-ikuai-3.7.x-arm64.tar.gz",
+            "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/vnt2-3.7.27.2-ikuai-3.7.x-arm64.tar.gz",
+            "sha256": "a79eecd4773830fb7aa390406e55bc05751e3e97a9428a225cab4fcd730d3e96",
+            "size": 5584333
           }
         },
         "icon_source_relpath": "vnt2/html/vnt2.png",
