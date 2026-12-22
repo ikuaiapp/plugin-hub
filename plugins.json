@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-17T05:53:56Z",
+  "generated_at": "2026-12-22T15:43:16Z",
   "hub_repo": "ikuaiapp/plugin-hub",
   "mirrors": {
     "raw": [
@@ -711,6 +711,67 @@
         }
       },
       "icon": "icons/socks5-server.png",
+      "manufacturer": "ikuaiapp",
+      "releasenotes": "",
+      "only_offline_install": false
+    },
+    {
+      "name": "ik-gateway",
+      "alias": "内网认证网关",
+      "repo": "ikuaiapp/ik-gateway",
+      "tag": "v3.7.27",
+      "version": "3.7.27",
+      "arch": [
+        "x64",
+        "arm64"
+      ],
+      "compat": [
+        "3.7.x"
+      ],
+      "description": "爱快 3.7.x (x64 / ARM64) 轻量安全内网反代认证网关，采用现代 Go 原生 TLS 1.2/1.3 与 HTTP/2 引擎（零 OpenResty 依赖），支持按域名反代局域网 HTTP/HTTPS/WebSocket 设备、多账号多服务精细隔离授权、限时免密分享链接及内置 ACME v2 (腾讯云 DNSPod / Cloudflare DNS-01) 自动申请泛域名 HTTPS 证书。",
+      "asset_name": "ik-gateway-3.7.27-ikuai-3.7.x-x64.tar.gz",
+      "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/ik-gateway-3.7.27-ikuai-3.7.x-x64.tar.gz",
+      "mirror_urls": [
+        "https://gh-proxy.org/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/ik-gateway-3.7.27-ikuai-3.7.x-x64.tar.gz",
+        "https://ghfast.top/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/ik-gateway-3.7.27-ikuai-3.7.x-x64.tar.gz",
+        "https://gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/ik-gateway-3.7.27-ikuai-3.7.x-x64.tar.gz",
+        "https://cdn.gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/ik-gateway-3.7.27-ikuai-3.7.x-x64.tar.gz",
+        "https://edgeone.gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/ik-gateway-3.7.27-ikuai-3.7.x-x64.tar.gz",
+        "https://wget.la/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/ik-gateway-3.7.27-ikuai-3.7.x-x64.tar.gz"
+      ],
+      "sha256": "3cd2f01a1d83c3ab8769f973df3ab08c7642e38f867452125dc37f7dac13a77c",
+      "size": 2882882,
+      "packages": {
+        "x64": {
+          "asset_name": "ik-gateway-3.7.27-ikuai-3.7.x-x64.tar.gz",
+          "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/ik-gateway-3.7.27-ikuai-3.7.x-x64.tar.gz",
+          "mirror_urls": [
+            "https://gh-proxy.org/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/ik-gateway-3.7.27-ikuai-3.7.x-x64.tar.gz",
+            "https://ghfast.top/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/ik-gateway-3.7.27-ikuai-3.7.x-x64.tar.gz",
+            "https://gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/ik-gateway-3.7.27-ikuai-3.7.x-x64.tar.gz",
+            "https://cdn.gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/ik-gateway-3.7.27-ikuai-3.7.x-x64.tar.gz",
+            "https://edgeone.gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/ik-gateway-3.7.27-ikuai-3.7.x-x64.tar.gz",
+            "https://wget.la/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/ik-gateway-3.7.27-ikuai-3.7.x-x64.tar.gz"
+          ],
+          "sha256": "3cd2f01a1d83c3ab8769f973df3ab08c7642e38f867452125dc37f7dac13a77c",
+          "size": 2882882
+        },
+        "arm64": {
+          "asset_name": "ik-gateway-3.7.27-ikuai-3.7.x-arm64.tar.gz",
+          "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/ik-gateway-3.7.27-ikuai-3.7.x-arm64.tar.gz",
+          "mirror_urls": [
+            "https://gh-proxy.org/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/ik-gateway-3.7.27-ikuai-3.7.x-arm64.tar.gz",
+            "https://ghfast.top/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/ik-gateway-3.7.27-ikuai-3.7.x-arm64.tar.gz",
+            "https://gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/ik-gateway-3.7.27-ikuai-3.7.x-arm64.tar.gz",
+            "https://cdn.gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/ik-gateway-3.7.27-ikuai-3.7.x-arm64.tar.gz",
+            "https://edgeone.gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/ik-gateway-3.7.27-ikuai-3.7.x-arm64.tar.gz",
+            "https://wget.la/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/ik-gateway-3.7.27-ikuai-3.7.x-arm64.tar.gz"
+          ],
+          "sha256": "da85524a09f2acf83fbd1e932856de6f0285c9520dc8240ec588675b7a8e8188",
+          "size": 2486299
+        }
+      },
+      "icon": "icons/ik-gateway.png",
       "manufacturer": "ikuaiapp",
       "releasenotes": "",
       "only_offline_install": false
