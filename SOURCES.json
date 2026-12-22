@@ -1,7 +1,7 @@
 {
   "target": {
     "catalog_schema_version": 1,
-    "catalog_version": "1.0.53",
+    "catalog_version": "1.0.54",
     "compat_ikuai": "3.7.x",
     "architecture": "x86_64",
     "hosting_branch": "main",
@@ -260,28 +260,28 @@
         "source_visibility": "private",
         "release_repo": "ikuaiapp/plugin-hub",
         "release_tag": "v1.0.0",
-        "tag": "v0.18",
-        "version": "0.18",
+        "tag": "v0.19",
+        "version": "0.19",
         "arch": [
           "x64",
           "arm64"
         ],
-        "asset_name": "socks5-0.18-ikuai-3.7.x-x64.tar.gz",
-        "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/socks5-0.18-ikuai-3.7.x-x64.tar.gz",
-        "sha256": "0d448feb41429e1fd96ecf5d5615cc75e421246fcebaa221c3fe7591063cadcf",
-        "size": 25565404,
+        "asset_name": "socks5-0.19-ikuai-3.7.x-x64.tar.gz",
+        "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/socks5-0.19-ikuai-3.7.x-x64.tar.gz",
+        "sha256": "1eabffaa154584aa199cdad040336c31952421ed7805c00b89ccc6f4ec5fae20",
+        "size": 25565586,
         "packages": {
           "x64": {
-            "asset_name": "socks5-0.18-ikuai-3.7.x-x64.tar.gz",
-            "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/socks5-0.18-ikuai-3.7.x-x64.tar.gz",
-            "sha256": "0d448feb41429e1fd96ecf5d5615cc75e421246fcebaa221c3fe7591063cadcf",
-            "size": 25565404
+            "asset_name": "socks5-0.19-ikuai-3.7.x-x64.tar.gz",
+            "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/socks5-0.19-ikuai-3.7.x-x64.tar.gz",
+            "sha256": "1eabffaa154584aa199cdad040336c31952421ed7805c00b89ccc6f4ec5fae20",
+            "size": 25565586
           },
           "arm64": {
-            "asset_name": "socks5-0.18-ikuai-3.7.x-arm64.tar.gz",
-            "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/socks5-0.18-ikuai-3.7.x-arm64.tar.gz",
-            "sha256": "5080ac9affffce580e0eaa9c5ca38cb876793c17142fc5f1b7deb96b292eef35",
-            "size": 8544534
+            "asset_name": "socks5-0.19-ikuai-3.7.x-arm64.tar.gz",
+            "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/socks5-0.19-ikuai-3.7.x-arm64.tar.gz",
+            "sha256": "627589918afd498ff357bfc8bac37080f35e4a077836ba17488c2f781260f858",
+            "size": 8544712
           }
         },
         "icon_sha256": "eeb387b49d2caa03e0e8578a371a02e1697b851f45d535ba0ce78b0466c8168e"
