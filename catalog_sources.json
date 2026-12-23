@@ -541,13 +541,13 @@
       "releasenotes": "",
       "only_offline_install": false,
       "asset_name": "wifi-pro-3.7.27-ikuai-3.7.x-arm64.tar.gz",
-      "sha256": "f087e3ebd8cbd0279d94c20cceb42ff50186c621cb2ff53ca14ed2e093b016b3",
-      "size": 94744,
+      "sha256": "b1cb62d3f8f2639b610a8ef8ac0931fdf40f31b8fa8c1906e825bfa1fd33c4bc",
+      "size": 95188,
       "packages": {
         "arm64": {
           "asset_name": "wifi-pro-3.7.27-ikuai-3.7.x-arm64.tar.gz",
-          "sha256": "f087e3ebd8cbd0279d94c20cceb42ff50186c621cb2ff53ca14ed2e093b016b3",
-          "size": 94744
+          "sha256": "b1cb62d3f8f2639b610a8ef8ac0931fdf40f31b8fa8c1906e825bfa1fd33c4bc",
+          "size": 95188
         }
       },
       "icon": "icons/wifi-pro.png",
