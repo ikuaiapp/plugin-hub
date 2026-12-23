@@ -8,7 +8,7 @@
 
 本仓库**仅收录 `ikuaiapp` 名下已公开发布且可直接通过在线市场安装运行的插件**，严格避免与其它构建目录或非插件仓库重复收录：
 
-- **已收录的插件（全部 14 款 `ikuaiapp` 插件，统一托管于 `ikuaiapp/plugin-hub` Release `v1.0.0`）**：
+- **已收录的插件（全部 15 款 `ikuaiapp` 插件，统一托管于 `ikuaiapp/plugin-hub` Release `v1.0.0`）**：
 
 | 插件内部名 (`name`) | 显示名称 (`alias`) | 上游源码仓库 (`repo`) | 源码可见性 | 当前版本 / Tag | 兼容固件 | 安装包大小 | 说明 |
 |---|---|---|---|---|---|---|---|
@@ -26,11 +26,12 @@
 | `airhand` | AirHand 远程桌面 | `ikuaiapp/airhand` | `PRIVATE`（Release 同步收录） | `0.4.7` / `v0.4.7` | `3.7.x` | `5,950,786 B` (~5.7 MiB) | 高性能低延迟远程桌面中转站与内置 Web 控制台（QUIC/硬件编解码，适配 iKuai 3.7.x x64 / ARM64） |
 | `socks5-server` | SK5服务端 | `ikuaiapp/socks5-server` | `PRIVATE`（Release 同步收录） | `0.0.9` / `v0.0.9` | `3.7.x` | `22,690,613 B` (~21.6 MiB) | 爱快 3.7.x (x64 / ARM64) 多协议代理中转服务端与多 WAN/vwan/VPN 代理 IP 生成插件，支持 Hysteria2/VLESS-REALITY/TUIC/SS-2022/Trojan/VMess/SOCKS5、多上游 HA 故障切换、单端口月流量限额、免登录订阅 URL 与离线二维码。 |
 | `ik-gateway` | 内网认证网关 | `ikuaiapp/ik-gateway` | `PUBLIC` | `3.7.27` / `v3.7.27` | `3.7.x` | `2,882,882 B` (~2.7 MiB) | 爱快 3.7.x (x64 / ARM64) 轻量安全内网反代认证网关，采用现代 Go 原生 TLS 1.2/1.3 与 HTTP/2 引擎（零 OpenResty 依赖），支持按域名反代局域网 HTTP/HTTPS/WebSocket 设备、多账号多服务精细隔离授权、限时免密分享链接及内置 ACME v2 (腾讯云 DNSPod / Cloudflare DNS-01) 自动申请泛域名 HTTPS 证书。 |
+| `wifi-pro` | 无线增强 | `ikuaiapp/wifi-pro` | `PRIVATE`（Release 同步收录） | `3.7.27` / `v3.7.27` | `3.7.x` | `93,015 B` (~91 KiB) | 面向爱快 MT7981/MT7986 ARM64 无线硬路由（IK-Q3000/Q3S/Q6000）的免刷固件无线增强插件，支持 2.4G/5G 多 SSID 扩展（独立 LAN/VLAN 网桥隔离）与单 SSID 多密码分流（PPSK），与官方无线设置、Mesh 快连及 AC+AP 模式无缝共存。 |
 
 > **大体积插件提示**：`docker`（~95.4 MiB）与 `MeshCentral`（~120.0 MiB）超过原厂 iKuai `3.7.26` 的 50 MiB 默认上传限制，需配合 `plugin-store` 提供的 `128 MiB` 上传放行守护、在线安装链路或 `safe_import.sh` 使用，并确保 `/etc/log` 与 `/tmp` 拥有充足可用空间。
 
 - **统一公开分发与明确排除项**：
-  - 全部 14 款插件的 `.tar.gz` 与 `.tar.gz.sha256` 均经脱敏及 `safe_import.sh --check` 审计后统一托管于公开仓库 **`ikuaiapp/plugin-hub` Release `v1.0.0`**（不提交大体积压缩包到 Git 历史）；`plugins.json` 中全部 14 条 `download_url` 与 `mirror_urls` 均指向 `https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/...`，即使上游源码仓库全部保持或后续切换为 `PRIVATE`，路由器及中国大陆加速镜像仍可正常下载安装。
+  - 全部 15 款插件的 `.tar.gz` 与 `.tar.gz.sha256` 均经脱敏及 `safe_import.sh --check` 审计后统一托管于公开仓库 **`ikuaiapp/plugin-hub` Release `v1.0.0`**（不提交大体积压缩包到 Git 历史）；`plugins.json` 中全部 15 条 `download_url` 与 `mirror_urls` 均指向 `https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/...`，即使上游源码仓库全部保持或后续切换为 `PRIVATE`，路由器及中国大陆加速镜像仍可正常下载安装。
   - 明确排除非插件仓库：`ikuaiapp/reinstall`、`ikuaiapp/ikuai-plus`（VPS 刷机/重装镜像工具），以及早期无 Release 的历史归档与本地未发布构建中间产物。详细信息见 [`pending_private_plugins.md`](pending_private_plugins.md)。
 
 ---
@@ -41,7 +42,7 @@
 - **多通道镜像回退顺序**（由 `plugins.json` 中的 `mirrors` 字段下发）：
   1. **索引 JSON (`plugins.json`)**：优先遍历 `mirrors.raw` 前缀代理（`gh-proxy.org`、`ghfast.top`、`gh-proxy.com`、`wget.la`，保证实时更新无 CDN 延迟）→ `mirrors.jsdelivr`（`cdn.jsdelivr.net` / `fastly.jsdelivr.net` / `gcore.jsdelivr.net`）→ `mirrors.raw_direct`（`raw.bgithub.xyz`）→ 官方 `raw.githubusercontent.com`。
   2. **图标资源 (`icons/<name>.png`)**：优先 `mirrors.jsdelivr` → `mirrors.raw` → `mirrors.raw_direct` → 官方 `raw.githubusercontent.com`。
-  3. **Release 压缩包 (`.tar.gz`)**：全部 14 款插件统一托管于 `ikuaiapp/plugin-hub` Release `v1.0.0`，依次遍历 `mirrors.release` 前缀代理（`gh-proxy.org`、`ghfast.top`、`gh-proxy.com`、`cdn.gh-proxy.com`、`edgeone.gh-proxy.com`、`wget.la`，对应每个插件的 `mirror_urls`）→ 官方 `github.com` 直连。
+  3. **Release 压缩包 (`.tar.gz`)**：全部 15 款插件统一托管于 `ikuaiapp/plugin-hub` Release `v1.0.0`，依次遍历 `mirrors.release` 前缀代理（`gh-proxy.org`、`ghfast.top`、`gh-proxy.com`、`cdn.gh-proxy.com`、`edgeone.gh-proxy.com`、`wget.la`，对应每个插件的 `mirror_urls`）→ 官方 `github.com` 直连。
 - **强制完整性校验**：下载的索引 JSON 必须通过结构化解析并拒绝代理返回的 HTTP `200` HTML 门户页；下载的 `.tar.gz` 压缩包必须严格匹配 `plugins.json` 中的 `sha256` 摘要并经 `safe_import.sh` 安全检查后方可安装。
 
 ---

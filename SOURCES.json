@@ -1,7 +1,7 @@
 {
   "target": {
     "catalog_schema_version": 1,
-    "catalog_version": "1.0.54",
+    "catalog_version": "1.0.55",
     "compat_ikuai": "3.7.x",
     "architecture": "x86_64",
     "hosting_branch": "main",
@@ -402,6 +402,30 @@
           }
         },
         "icon_sha256": "b589c4e6bf3d18246b9d7f90d3ce453e908aac473668f36e49e7308377d74888"
+      },
+      "wifi-pro": {
+        "repo": "ikuaiapp/wifi-pro",
+        "source_visibility": "private",
+        "release_repo": "ikuaiapp/plugin-hub",
+        "release_tag": "v1.0.0",
+        "tag": "v3.7.27",
+        "version": "3.7.27",
+        "arch": [
+          "arm64"
+        ],
+        "asset_name": "wifi-pro-3.7.27-ikuai-3.7.x-arm64.tar.gz",
+        "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/wifi-pro-3.7.27-ikuai-3.7.x-arm64.tar.gz",
+        "sha256": "e6b7d137bb6286e4c80124633985c29b1e7695de6ddf35c6603b1a552df95bff",
+        "size": 93015,
+        "packages": {
+          "arm64": {
+            "asset_name": "wifi-pro-3.7.27-ikuai-3.7.x-arm64.tar.gz",
+            "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/wifi-pro-3.7.27-ikuai-3.7.x-arm64.tar.gz",
+            "sha256": "e6b7d137bb6286e4c80124633985c29b1e7695de6ddf35c6603b1a552df95bff",
+            "size": 93015
+          }
+        },
+        "icon_sha256": "6f4a31338a8ec24f705c720e579bda683deb7e3989e0c26110f18551ba6d9a86"
       }
     },
     "mirrors": {

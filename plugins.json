@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-22T17:37:15Z",
+  "generated_at": "2026-12-23T03:08:56Z",
   "hub_repo": "ikuaiapp/plugin-hub",
   "mirrors": {
     "raw": [
@@ -773,6 +773,52 @@
       },
       "icon": "icons/ik-gateway.png",
       "manufacturer": "ikuaiapp",
+      "releasenotes": "",
+      "only_offline_install": false
+    },
+    {
+      "name": "wifi-pro",
+      "alias": "无线增强",
+      "repo": "ikuaiapp/wifi-pro",
+      "tag": "v3.7.27",
+      "version": "3.7.27",
+      "arch": [
+        "arm64"
+      ],
+      "compat": [
+        "3.7.x"
+      ],
+      "description": "面向爱快 MT7981/MT7986 ARM64 无线硬路由（IK-Q3000/Q3S/Q6000）的免刷固件无线增强插件，支持 2.4G/5G 多 SSID 扩展（独立 LAN/VLAN 网桥隔离）与单 SSID 多密码分流（PPSK），与官方无线设置、Mesh 快连及 AC+AP 模式无缝共存。",
+      "asset_name": "wifi-pro-3.7.27-ikuai-3.7.x-arm64.tar.gz",
+      "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/wifi-pro-3.7.27-ikuai-3.7.x-arm64.tar.gz",
+      "mirror_urls": [
+        "https://gh-proxy.org/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/wifi-pro-3.7.27-ikuai-3.7.x-arm64.tar.gz",
+        "https://ghfast.top/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/wifi-pro-3.7.27-ikuai-3.7.x-arm64.tar.gz",
+        "https://gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/wifi-pro-3.7.27-ikuai-3.7.x-arm64.tar.gz",
+        "https://cdn.gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/wifi-pro-3.7.27-ikuai-3.7.x-arm64.tar.gz",
+        "https://edgeone.gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/wifi-pro-3.7.27-ikuai-3.7.x-arm64.tar.gz",
+        "https://wget.la/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/wifi-pro-3.7.27-ikuai-3.7.x-arm64.tar.gz"
+      ],
+      "sha256": "e6b7d137bb6286e4c80124633985c29b1e7695de6ddf35c6603b1a552df95bff",
+      "size": 93015,
+      "packages": {
+        "arm64": {
+          "asset_name": "wifi-pro-3.7.27-ikuai-3.7.x-arm64.tar.gz",
+          "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/wifi-pro-3.7.27-ikuai-3.7.x-arm64.tar.gz",
+          "mirror_urls": [
+            "https://gh-proxy.org/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/wifi-pro-3.7.27-ikuai-3.7.x-arm64.tar.gz",
+            "https://ghfast.top/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/wifi-pro-3.7.27-ikuai-3.7.x-arm64.tar.gz",
+            "https://gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/wifi-pro-3.7.27-ikuai-3.7.x-arm64.tar.gz",
+            "https://cdn.gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/wifi-pro-3.7.27-ikuai-3.7.x-arm64.tar.gz",
+            "https://edgeone.gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/wifi-pro-3.7.27-ikuai-3.7.x-arm64.tar.gz",
+            "https://wget.la/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/wifi-pro-3.7.27-ikuai-3.7.x-arm64.tar.gz"
+          ],
+          "sha256": "e6b7d137bb6286e4c80124633985c29b1e7695de6ddf35c6603b1a552df95bff",
+          "size": 93015
+        }
+      },
+      "icon": "icons/wifi-pro.png",
+      "manufacturer": "iKuai",
       "releasenotes": "",
       "only_offline_install": false
     }
