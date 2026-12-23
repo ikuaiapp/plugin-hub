@@ -26,7 +26,7 @@
 | `airhand` | AirHand 远程桌面 | `ikuaiapp/airhand` | `PRIVATE`（Release 同步收录） | `0.4.7` / `v0.4.7` | `3.7.x` | `5,950,786 B` (~5.7 MiB) | 高性能低延迟远程桌面中转站与内置 Web 控制台（QUIC/硬件编解码，适配 iKuai 3.7.x x64 / ARM64） |
 | `socks5-server` | SK5服务端 | `ikuaiapp/socks5-server` | `PRIVATE`（Release 同步收录） | `0.0.9` / `v0.0.9` | `3.7.x` | `22,690,613 B` (~21.6 MiB) | 爱快 3.7.x (x64 / ARM64) 多协议代理中转服务端与多 WAN/vwan/VPN 代理 IP 生成插件，支持 Hysteria2/VLESS-REALITY/TUIC/SS-2022/Trojan/VMess/SOCKS5、多上游 HA 故障切换、单端口月流量限额、免登录订阅 URL 与离线二维码。 |
 | `ik-gateway` | 内网认证网关 | `ikuaiapp/ik-gateway` | `PUBLIC` | `3.7.27` / `v3.7.27` | `3.7.x` | `2,882,882 B` (~2.7 MiB) | 爱快 3.7.x (x64 / ARM64) 轻量安全内网反代认证网关，采用现代 Go 原生 TLS 1.2/1.3 与 HTTP/2 引擎（零 OpenResty 依赖），支持按域名反代局域网 HTTP/HTTPS/WebSocket 设备、多账号多服务精细隔离授权、限时免密分享链接及内置 ACME v2 (腾讯云 DNSPod / Cloudflare DNS-01) 自动申请泛域名 HTTPS 证书。 |
-| `wifi-pro` | 无线增强 | `ikuaiapp/wifi-pro` | `PRIVATE`（Release 同步收录） | `3.7.27` / `v3.7.27` | `3.7.x` | `94,034 B` (~92 KiB) | 面向爱快 MT7981/MT7986 ARM64 无线硬路由（IK-Q3000/Q3S/Q6000）的免刷固件无线增强插件，支持 2.4G/5G 多 SSID 扩展（独立 LAN/VLAN 网桥隔离）与单 SSID 多密码分流（PPSK），与官方无线设置、Mesh 快连及 AC+AP 模式无缝共存。 |
+| `wifi-pro` | 无线增强 | `ikuaiapp/wifi-pro` | `PRIVATE`（Release 同步收录） | `3.7.27` / `v3.7.27` | `3.7.x` | `94,744 B` (~93 KiB) | 面向爱快 MT7981/MT7986 ARM64 无线硬路由（IK-Q3000/Q3S/Q6000）的免刷固件无线增强插件，支持 2.4G/5G 多 SSID 扩展（独立 LAN/VLAN 网桥隔离）与单 SSID 多密码分流（PPSK），与官方无线设置、Mesh 快连及 AC+AP 模式无缝共存。 |
 
 > **大体积插件提示**：`docker`（~95.4 MiB）与 `MeshCentral`（~120.0 MiB）超过原厂 iKuai `3.7.26` 的 50 MiB 默认上传限制，需配合 `plugin-store` 提供的 `128 MiB` 上传放行守护、在线安装链路或 `safe_import.sh` 使用，并确保 `/etc/log` 与 `/tmp` 拥有充足可用空间。
 
