@@ -78,6 +78,13 @@
       "asset_name": "fn-knock-2.6.1-ikuai-3.7.x-x64.tar.gz",
       "sha256": "67c0fd3b0efff168ad0b0c3a95727200dc991db0b8427b9eaa5ffa9052808e3e",
       "size": 32682457,
+      "packages": {
+        "x64": {
+          "asset_name": "fn-knock-2.6.1-ikuai-3.7.x-x64.tar.gz",
+          "sha256": "67c0fd3b0efff168ad0b0c3a95727200dc991db0b8427b9eaa5ffa9052808e3e",
+          "size": 32682457
+        }
+      },
       "icon": "icons/fn-knock.png",
       "source_visibility": "private",
       "release_repo": "ikuaiapp/plugin-hub",
@@ -103,6 +110,13 @@
       "asset_name": "docker-28.5.2-ikuai-3.7-x64.tar.gz",
       "sha256": "56157c934f3816f4ae6c53b6d070f359453b092bd375668a211fbcddb1f4600c",
       "size": 100046010,
+      "packages": {
+        "x64": {
+          "asset_name": "docker-28.5.2-ikuai-3.7-x64.tar.gz",
+          "sha256": "56157c934f3816f4ae6c53b6d070f359453b092bd375668a211fbcddb1f4600c",
+          "size": 100046010
+        }
+      },
       "icon": "icons/docker.png",
       "local_source": {
         "dir": "docker",
@@ -135,6 +149,13 @@
       "asset_name": "MeshCentral-3.7.27.1-ikuai-3.7.x-x64.tar.gz",
       "sha256": "4028918c915c463d74e0992b7d25b2f6ff55dfacf0c9c291dc3ddb139ce07247",
       "size": 86527389,
+      "packages": {
+        "x64": {
+          "asset_name": "MeshCentral-3.7.27.1-ikuai-3.7.x-x64.tar.gz",
+          "sha256": "4028918c915c463d74e0992b7d25b2f6ff55dfacf0c9c291dc3ddb139ce07247",
+          "size": 86527389
+        }
+      },
       "icon": "icons/MeshCentral.png",
       "source_visibility": "private",
       "release_repo": "ikuaiapp/plugin-hub",
@@ -520,13 +541,13 @@
       "releasenotes": "",
       "only_offline_install": false,
       "asset_name": "wifi-pro-3.7.27-ikuai-3.7.x-arm64.tar.gz",
-      "sha256": "e6b7d137bb6286e4c80124633985c29b1e7695de6ddf35c6603b1a552df95bff",
-      "size": 93015,
+      "sha256": "0255a43c56671691f0780ca1df4fb471d577d0331e5ab9d9f1f720dbf431f350",
+      "size": 94034,
       "packages": {
         "arm64": {
           "asset_name": "wifi-pro-3.7.27-ikuai-3.7.x-arm64.tar.gz",
-          "sha256": "e6b7d137bb6286e4c80124633985c29b1e7695de6ddf35c6603b1a552df95bff",
-          "size": 93015
+          "sha256": "0255a43c56671691f0780ca1df4fb471d577d0331e5ab9d9f1f720dbf431f350",
+          "size": 94034
         }
       },
       "icon": "icons/wifi-pro.png",
