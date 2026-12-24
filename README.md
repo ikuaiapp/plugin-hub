@@ -21,7 +21,7 @@
 | `system-tools` | 系统工具 | `ikuaiapp/system-tools` | `PRIVATE`（Release 同步收录） | `1.2.0` / `v1.2.0` | `3.7.x` | `287,711 B` (~281 KiB) | 爱快 3.7.x 全架构（x86_64/ARM64）系统安全加固、官方外联屏蔽、体验企业版切换（仅 x86）与路由ID管理插件 |
 | `ikev2-cert` | IKEv2证书申请 | `ikuaiapp/ikev2-acme` | `PRIVATE`（Release 同步收录） | `3.1.8` / `v3.1.8` | `3.7.x` | `116,329 B` (~114 KiB) | 腾讯云 DNSPod / Cloudflare DNS 验证，IKEv2 证书申请、续期及应用（acme.sh 3.1.8，支持 x86_64 与 ARM64） |
 | `Ttyd` | Ttyd终端 | `ikuaiapp/ttyd` | `PRIVATE`（Release 同步收录） | `1.7.7` / `v1.7.7` | `3.7.x` | `933,589 B` (~912 KiB) | Ttyd 是一个用于将命令行终端（TTY）共享到 Web 浏览器中的开源工具。通过路由器会话内嵌鉴权、分账号分插件 RBAC 权限控制与 Unix Socket 隔离，支持快速安全进入路由器终端。 |
-| `socks5` | SK5分流 | `ikuaiapp/socks5` | `PRIVATE`（Release 同步收录） | `0.21` / `v0.21` | `3.7.x` | `25,568,963 B` (~24.4 MiB) | 批量支持 Socks5 及多协议代理分流插件，支持按局域网 IP/CIDR 批量分配代理节点、扩展 API 自动化与移动端适配。 |
+| `socks5` | SK5分流 | `ikuaiapp/socks5` | `PRIVATE`（Release 同步收录） | `0.22` / `v0.22` | `3.7.x` | `25,570,215 B` (~24.4 MiB) | 批量支持 Socks5 及多协议代理分流插件，支持按局域网 IP/CIDR 批量分配代理节点、扩展 API 自动化与移动端适配。 |
 | `mystyle` | 爱快样式 | `ikuaiapp/mystyle` | `PRIVATE`（Release 同步收录） | `0.07` / `v0.07` | `3.7.x` | `25,189 B` (~25 KiB) | 爱快 3.7.x 界面精简与主题美化插件：支持 system/light/dark/auto 四种主题与插件页面暗黑跟随，隐藏登录页与顶栏 Logo/版本/外链、云绑定/升级/消息图标、帮助反馈及底部版权，支持逐项开关与一键还原。 |
 | `airhand` | AirHand 远程桌面 | `ikuaiapp/airhand` | `PRIVATE`（Release 同步收录） | `0.4.7` / `v0.4.7` | `3.7.x` | `5,950,786 B` (~5.7 MiB) | 高性能低延迟远程桌面中转站与内置 Web 控制台（QUIC/硬件编解码，适配 iKuai 3.7.x x64 / ARM64） |
 | `socks5-server` | SK5服务端 | `ikuaiapp/socks5-server` | `PRIVATE`（Release 同步收录） | `0.0.9` / `v0.0.9` | `3.7.x` | `22,690,613 B` (~21.6 MiB) | 爱快 3.7.x (x64 / ARM64) 多协议代理中转服务端与多 WAN/vwan/VPN 代理 IP 生成插件，支持 Hysteria2/VLESS-REALITY/TUIC/SS-2022/Trojan/VMess/SOCKS5、多上游 HA 故障切换、单端口月流量限额、免登录订阅 URL 与离线二维码。 |

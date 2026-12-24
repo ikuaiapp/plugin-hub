@@ -344,8 +344,8 @@
       "alias": "SK5分流",
       "repo": "ikuaiapp/socks5",
       "visibility": "public",
-      "tag": "v0.21",
-      "version": "0.21",
+      "tag": "v0.22",
+      "version": "0.22",
       "arch": [
         "x64",
         "arm64"
@@ -357,19 +357,19 @@
       "manufacturer": "iKuai",
       "releasenotes": "",
       "only_offline_install": false,
-      "asset_name": "socks5-0.21-ikuai-3.7.x-x64.tar.gz",
-      "sha256": "79159b1d918fbebd1899981bb7320cb7c8fdf72f4501c2e17add8299467b6f1e",
-      "size": 25568963,
+      "asset_name": "socks5-0.22-ikuai-3.7.x-x64.tar.gz",
+      "sha256": "e7911408d467684deda7a6399f748b174109ff5e7895aa5d2b6e2d44fba50d5b",
+      "size": 25570215,
       "packages": {
         "x64": {
-          "asset_name": "socks5-0.21-ikuai-3.7.x-x64.tar.gz",
-          "sha256": "79159b1d918fbebd1899981bb7320cb7c8fdf72f4501c2e17add8299467b6f1e",
-          "size": 25568963
+          "asset_name": "socks5-0.22-ikuai-3.7.x-x64.tar.gz",
+          "sha256": "e7911408d467684deda7a6399f748b174109ff5e7895aa5d2b6e2d44fba50d5b",
+          "size": 25570215
         },
         "arm64": {
-          "asset_name": "socks5-0.21-ikuai-3.7.x-arm64.tar.gz",
-          "sha256": "bed1d65c0ab464479348ffe88aa288f9ec43eb176d903a72c40f1c3582b499ea",
-          "size": 8548372
+          "asset_name": "socks5-0.22-ikuai-3.7.x-arm64.tar.gz",
+          "sha256": "1feeda9f76ad1c1d9e728badd27fc197a84b1c501438d4d86c459d1bfe33d920",
+          "size": 8549644
         }
       },
       "icon": "icons/socks5.png",
