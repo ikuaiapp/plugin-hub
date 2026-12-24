@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-23T15:58:01Z",
+  "generated_at": "2026-12-24T04:38:01Z",
   "hub_repo": "ikuaiapp/plugin-hub",
   "mirrors": {
     "raw": [
@@ -799,8 +799,8 @@
         "https://edgeone.gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/wifi-pro-3.7.27-ikuai-3.7.x-arm64.tar.gz",
         "https://wget.la/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/wifi-pro-3.7.27-ikuai-3.7.x-arm64.tar.gz"
       ],
-      "sha256": "b1cb62d3f8f2639b610a8ef8ac0931fdf40f31b8fa8c1906e825bfa1fd33c4bc",
-      "size": 95188,
+      "sha256": "fe22de8608a9a16001a75ae2a3844da8ca2c5b0f485a5f2ef4faa0de8ec6ae36",
+      "size": 96807,
       "packages": {
         "arm64": {
           "asset_name": "wifi-pro-3.7.27-ikuai-3.7.x-arm64.tar.gz",
@@ -813,8 +813,8 @@
             "https://edgeone.gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/wifi-pro-3.7.27-ikuai-3.7.x-arm64.tar.gz",
             "https://wget.la/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/wifi-pro-3.7.27-ikuai-3.7.x-arm64.tar.gz"
           ],
-          "sha256": "b1cb62d3f8f2639b610a8ef8ac0931fdf40f31b8fa8c1906e825bfa1fd33c4bc",
-          "size": 95188
+          "sha256": "fe22de8608a9a16001a75ae2a3844da8ca2c5b0f485a5f2ef4faa0de8ec6ae36",
+          "size": 96807
         }
       },
       "icon": "icons/wifi-pro.png",
