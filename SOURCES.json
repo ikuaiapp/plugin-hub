@@ -1,7 +1,7 @@
 {
   "target": {
     "catalog_schema_version": 1,
-    "catalog_version": "1.0.61",
+    "catalog_version": "1.0.62",
     "compat_ikuai": "3.7.x",
     "architecture": "x86_64",
     "hosting_branch": "main",
@@ -291,21 +291,21 @@
         "source_visibility": "private",
         "release_repo": "ikuaiapp/plugin-hub",
         "release_tag": "v1.0.0",
-        "tag": "v0.06",
-        "version": "0.06",
+        "tag": "v0.07",
+        "version": "0.07",
         "arch": [
           "all"
         ],
-        "asset_name": "mystyle-0.06-ikuai-3.7.x-all.tar.gz",
-        "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/mystyle-0.06-ikuai-3.7.x-all.tar.gz",
-        "sha256": "1a77ef287b81ef847998069ad3399fea0f50dd92b57c6b036a769184a2bd4bdd",
-        "size": 22967,
+        "asset_name": "mystyle-0.07-ikuai-3.7.x-all.tar.gz",
+        "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/mystyle-0.07-ikuai-3.7.x-all.tar.gz",
+        "sha256": "82d918eb422a2f0883eae02ebfd691d196f2e31f0cc3ca87c21e13df701b965e",
+        "size": 25189,
         "packages": {
           "all": {
-            "asset_name": "mystyle-0.06-ikuai-3.7.x-all.tar.gz",
-            "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/mystyle-0.06-ikuai-3.7.x-all.tar.gz",
-            "sha256": "1a77ef287b81ef847998069ad3399fea0f50dd92b57c6b036a769184a2bd4bdd",
-            "size": 22967
+            "asset_name": "mystyle-0.07-ikuai-3.7.x-all.tar.gz",
+            "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/mystyle-0.07-ikuai-3.7.x-all.tar.gz",
+            "sha256": "82d918eb422a2f0883eae02ebfd691d196f2e31f0cc3ca87c21e13df701b965e",
+            "size": 25189
           }
         },
         "icon_sha256": "4e000761576547d1cf01afffa8465b2831b91bed1ece2b51e8282ad4e66b5957"

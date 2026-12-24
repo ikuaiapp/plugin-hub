@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-24T15:51:01Z",
+  "generated_at": "2026-12-24T16:13:40Z",
   "hub_repo": "ikuaiapp/plugin-hub",
   "mirrors": {
     "raw": [
@@ -551,8 +551,8 @@
       "name": "mystyle",
       "alias": "爱快样式",
       "repo": "ikuaiapp/mystyle",
-      "tag": "v0.06",
-      "version": "0.06",
+      "tag": "v0.07",
+      "version": "0.07",
       "arch": [
         "all"
       ],
@@ -560,37 +560,37 @@
         "3.7.x"
       ],
       "description": "爱快 3.7.x 界面精简与主题美化插件：支持 system/light/dark/auto 四种主题与插件页面暗黑跟随，隐藏登录页与顶栏 Logo/版本/外链、云绑定/升级/消息图标、帮助反馈及底部版权，支持逐项开关与一键还原。",
-      "asset_name": "mystyle-0.06-ikuai-3.7.x-all.tar.gz",
-      "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/mystyle-0.06-ikuai-3.7.x-all.tar.gz",
+      "asset_name": "mystyle-0.07-ikuai-3.7.x-all.tar.gz",
+      "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/mystyle-0.07-ikuai-3.7.x-all.tar.gz",
       "mirror_urls": [
-        "https://gh-proxy.org/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/mystyle-0.06-ikuai-3.7.x-all.tar.gz",
-        "https://ghfast.top/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/mystyle-0.06-ikuai-3.7.x-all.tar.gz",
-        "https://gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/mystyle-0.06-ikuai-3.7.x-all.tar.gz",
-        "https://cdn.gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/mystyle-0.06-ikuai-3.7.x-all.tar.gz",
-        "https://edgeone.gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/mystyle-0.06-ikuai-3.7.x-all.tar.gz",
-        "https://wget.la/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/mystyle-0.06-ikuai-3.7.x-all.tar.gz"
+        "https://gh-proxy.org/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/mystyle-0.07-ikuai-3.7.x-all.tar.gz",
+        "https://ghfast.top/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/mystyle-0.07-ikuai-3.7.x-all.tar.gz",
+        "https://gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/mystyle-0.07-ikuai-3.7.x-all.tar.gz",
+        "https://cdn.gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/mystyle-0.07-ikuai-3.7.x-all.tar.gz",
+        "https://edgeone.gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/mystyle-0.07-ikuai-3.7.x-all.tar.gz",
+        "https://wget.la/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/mystyle-0.07-ikuai-3.7.x-all.tar.gz"
       ],
-      "sha256": "1a77ef287b81ef847998069ad3399fea0f50dd92b57c6b036a769184a2bd4bdd",
-      "size": 22967,
+      "sha256": "82d918eb422a2f0883eae02ebfd691d196f2e31f0cc3ca87c21e13df701b965e",
+      "size": 25189,
       "packages": {
         "all": {
-          "asset_name": "mystyle-0.06-ikuai-3.7.x-all.tar.gz",
-          "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/mystyle-0.06-ikuai-3.7.x-all.tar.gz",
+          "asset_name": "mystyle-0.07-ikuai-3.7.x-all.tar.gz",
+          "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/mystyle-0.07-ikuai-3.7.x-all.tar.gz",
           "mirror_urls": [
-            "https://gh-proxy.org/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/mystyle-0.06-ikuai-3.7.x-all.tar.gz",
-            "https://ghfast.top/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/mystyle-0.06-ikuai-3.7.x-all.tar.gz",
-            "https://gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/mystyle-0.06-ikuai-3.7.x-all.tar.gz",
-            "https://cdn.gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/mystyle-0.06-ikuai-3.7.x-all.tar.gz",
-            "https://edgeone.gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/mystyle-0.06-ikuai-3.7.x-all.tar.gz",
-            "https://wget.la/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/mystyle-0.06-ikuai-3.7.x-all.tar.gz"
+            "https://gh-proxy.org/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/mystyle-0.07-ikuai-3.7.x-all.tar.gz",
+            "https://ghfast.top/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/mystyle-0.07-ikuai-3.7.x-all.tar.gz",
+            "https://gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/mystyle-0.07-ikuai-3.7.x-all.tar.gz",
+            "https://cdn.gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/mystyle-0.07-ikuai-3.7.x-all.tar.gz",
+            "https://edgeone.gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/mystyle-0.07-ikuai-3.7.x-all.tar.gz",
+            "https://wget.la/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/mystyle-0.07-ikuai-3.7.x-all.tar.gz"
           ],
-          "sha256": "1a77ef287b81ef847998069ad3399fea0f50dd92b57c6b036a769184a2bd4bdd",
-          "size": 22967
+          "sha256": "82d918eb422a2f0883eae02ebfd691d196f2e31f0cc3ca87c21e13df701b965e",
+          "size": 25189
         }
       },
       "icon": "icons/mystyle.png",
       "manufacturer": "ikuaiapp",
-      "releasenotes": "v0.06：补齐多架构元数据 arch=[\"all\"] 并切换为全架构通用单包（支持 x86_64 与 Q3000 ARM64 3.7.27+），收紧日志轮转上限至 128 KiB×3 适配小闪存。",
+      "releasenotes": "v0.07：新增「左侧菜单展开插件列表」开关（默认开启），在「高级应用 > 插件管理」左侧直接展开已安装插件并隐藏九宫格总览与右上角 × 按钮，自动遵循分账号 RBAC 权限。",
       "only_offline_install": false
     },
     {
