@@ -1,7 +1,7 @@
 {
   "target": {
     "catalog_schema_version": 1,
-    "catalog_version": "1.0.64",
+    "catalog_version": "1.0.65",
     "compat_ikuai": "3.7.x",
     "architecture": "x86_64",
     "hosting_branch": "main",
@@ -315,28 +315,28 @@
         "source_visibility": "private",
         "release_repo": "ikuaiapp/plugin-hub",
         "release_tag": "v1.0.0",
-        "tag": "v0.4.7",
-        "version": "0.4.7",
+        "tag": "v0.5.8",
+        "version": "0.5.8",
         "arch": [
           "x64",
           "arm64"
         ],
-        "asset_name": "airhand-0.4.7-ikuai-3.7.x-x64.tar.gz",
-        "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/airhand-0.4.7-ikuai-3.7.x-x64.tar.gz",
-        "sha256": "0749f9293e89291ff61b046c4e627dd6b6cb513c608cbe9c14d7bd411e889e9d",
-        "size": 5950786,
+        "asset_name": "airhand-0.5.8-ikuai-3.7.x-x64.tar.gz",
+        "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/airhand-0.5.8-ikuai-3.7.x-x64.tar.gz",
+        "sha256": "1acc1b886198e2c446bf6b6878e5e0750b9614055b635e9bc533fcedd7cc6764",
+        "size": 6232186,
         "packages": {
           "x64": {
-            "asset_name": "airhand-0.4.7-ikuai-3.7.x-x64.tar.gz",
-            "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/airhand-0.4.7-ikuai-3.7.x-x64.tar.gz",
-            "sha256": "0749f9293e89291ff61b046c4e627dd6b6cb513c608cbe9c14d7bd411e889e9d",
-            "size": 5950786
+            "asset_name": "airhand-0.5.8-ikuai-3.7.x-x64.tar.gz",
+            "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/airhand-0.5.8-ikuai-3.7.x-x64.tar.gz",
+            "sha256": "1acc1b886198e2c446bf6b6878e5e0750b9614055b635e9bc533fcedd7cc6764",
+            "size": 6232186
           },
           "arm64": {
-            "asset_name": "airhand-0.4.7-ikuai-3.7.x-arm64.tar.gz",
-            "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/airhand-0.4.7-ikuai-3.7.x-arm64.tar.gz",
-            "sha256": "954cae7285078e0a576fa85c12ecdc4d4a8662d1be1d2d7fc63dc60d3507db79",
-            "size": 3315877
+            "asset_name": "airhand-0.5.8-ikuai-3.7.x-arm64.tar.gz",
+            "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/airhand-0.5.8-ikuai-3.7.x-arm64.tar.gz",
+            "sha256": "be94094c55cb5ee4ad6ba1ff01878c8964e870454e0e49c13eb4e31aa191c9c8",
+            "size": 3551970
           }
         },
         "icon_sha256": "926b00d981b50dd32e7296e30b678f8c2fe1ead105f05691f147cbc4e8cf1300"

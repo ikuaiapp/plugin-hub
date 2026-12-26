@@ -414,8 +414,8 @@
       "alias": "AirHand 远程桌面",
       "repo": "ikuaiapp/airhand",
       "visibility": "public",
-      "tag": "v0.4.7",
-      "version": "0.4.7",
+      "tag": "v0.5.8",
+      "version": "0.5.8",
       "arch": [
         "x64",
         "arm64"
@@ -425,21 +425,21 @@
       ],
       "description": "高性能低延迟远程桌面中转站与内置 Web 控制台（QUIC/硬件编解码，适配 iKuai 3.7.x x64 / ARM64）",
       "manufacturer": "sqlpxc / ikuaiapp",
-      "releasenotes": "升级对齐官方 AirHand v0.4.7 稳定版：重编译 x64 / ARM64 静态 musl 中转与 Web 控制台，新增 ARM64（IK-Q3000 / MT7981B）≤ 8 MiB 瘦身包与 26 MiB 小闪存自适应日志/备份上限，同步全平台 v0.4.7 客户端下载与 SHA-256 校验。",
+      "releasenotes": "升级对齐官方 AirHand v0.5.8 稳定版（信令 v10 / 每帧独立 QUIC 流 / Windows 多虚拟显示器与 Android 麦克风透传等特性）：重编译 x64 与 ARM64（IK-Q3000 ≤ 8 MiB）静态 musl 中转与 Web 控制台，同步全平台 v0.5.8 客户端下载与 SHA-256 校验（客户端需与中转同步升级至 v0.5.8）。",
       "only_offline_install": false,
-      "asset_name": "airhand-0.4.7-ikuai-3.7.x-x64.tar.gz",
-      "sha256": "0749f9293e89291ff61b046c4e627dd6b6cb513c608cbe9c14d7bd411e889e9d",
-      "size": 5950786,
+      "asset_name": "airhand-0.5.8-ikuai-3.7.x-x64.tar.gz",
+      "sha256": "1acc1b886198e2c446bf6b6878e5e0750b9614055b635e9bc533fcedd7cc6764",
+      "size": 6232186,
       "packages": {
         "x64": {
-          "asset_name": "airhand-0.4.7-ikuai-3.7.x-x64.tar.gz",
-          "sha256": "0749f9293e89291ff61b046c4e627dd6b6cb513c608cbe9c14d7bd411e889e9d",
-          "size": 5950786
+          "asset_name": "airhand-0.5.8-ikuai-3.7.x-x64.tar.gz",
+          "sha256": "1acc1b886198e2c446bf6b6878e5e0750b9614055b635e9bc533fcedd7cc6764",
+          "size": 6232186
         },
         "arm64": {
-          "asset_name": "airhand-0.4.7-ikuai-3.7.x-arm64.tar.gz",
-          "sha256": "954cae7285078e0a576fa85c12ecdc4d4a8662d1be1d2d7fc63dc60d3507db79",
-          "size": 3315877
+          "asset_name": "airhand-0.5.8-ikuai-3.7.x-arm64.tar.gz",
+          "sha256": "be94094c55cb5ee4ad6ba1ff01878c8964e870454e0e49c13eb4e31aa191c9c8",
+          "size": 3551970
         }
       },
       "icon": "icons/airhand.png",
