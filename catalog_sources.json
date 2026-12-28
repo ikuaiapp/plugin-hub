@@ -554,6 +554,44 @@
       "source_visibility": "private",
       "release_repo": "ikuaiapp/plugin-hub",
       "release_tag": "v1.0.0"
+    },
+    {
+      "name": "ik-remote",
+      "alias": "原生远程控制",
+      "repo": "ikuaiapp/ik-remote",
+      "visibility": "public",
+      "tag": "v3.7.27",
+      "version": "3.7.27",
+      "arch": [
+        "x64",
+        "arm64"
+      ],
+      "compat": [
+        "3.7.x"
+      ],
+      "description": "爱快 3.7.27 原生纯 Go 反向穿透远程控制插件（兼容 x64 与 IK-Q3000/Q6000 ARM64），基于 ik-tunnel/1 协议（TLS 1.3 + Yamux + HMAC-SHA256 + 30s 一次性免密接管）与 ikuai-docker 100% 互通，支持泛域名客户隔离、WebSocket/大文件流式透传、内置 Let's Encrypt DNS-01/HTTP-01 证书管理与一键免密接管，彻底替代 OpenVPN 远程管理。",
+      "manufacturer": "ikuaiapp",
+      "releasenotes": "",
+      "only_offline_install": false,
+      "asset_name": "ik-remote-3.7.27-ikuai-3.7.27-x64.tar.gz",
+      "sha256": "e79dcce8d91177e010f723014972ef24195e77a8808e92304d68df0623a75480",
+      "size": 2553735,
+      "packages": {
+        "x64": {
+          "asset_name": "ik-remote-3.7.27-ikuai-3.7.27-x64.tar.gz",
+          "sha256": "e79dcce8d91177e010f723014972ef24195e77a8808e92304d68df0623a75480",
+          "size": 2553735
+        },
+        "arm64": {
+          "asset_name": "ik-remote-3.7.27-ikuai-3.7.27-arm64.tar.gz",
+          "sha256": "d3914ec5e1ea9802f356e6f94936814ad5a30cfebaa24ac0a103250f778b2805",
+          "size": 1993368
+        }
+      },
+      "icon": "icons/ik-remote.png",
+      "source_visibility": "public",
+      "release_repo": "ikuaiapp/plugin-hub",
+      "release_tag": "v1.0.0"
     }
   ]
 }
