@@ -429,7 +429,7 @@
       },
       "ik-remote": {
         "repo": "ikuaiapp/ik-remote",
-        "source_visibility": "public",
+        "source_visibility": "private",
         "release_repo": "ikuaiapp/plugin-hub",
         "release_tag": "v1.0.0",
         "tag": "v3.7.27",

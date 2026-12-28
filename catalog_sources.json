@@ -589,7 +589,7 @@
         }
       },
       "icon": "icons/ik-remote.png",
-      "source_visibility": "public",
+      "source_visibility": "private",
       "release_repo": "ikuaiapp/plugin-hub",
       "release_tag": "v1.0.0"
     }
