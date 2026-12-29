@@ -574,18 +574,18 @@
       "releasenotes": "",
       "only_offline_install": false,
       "asset_name": "ik-remote-3.7.27-ikuai-3.7.27-x64.tar.gz",
-      "sha256": "66b71fe785d58ebaec8c460a13f8a215e9361f3ce5ee965c7dd2b895165e0be5",
-      "size": 2554857,
+      "sha256": "42bda56fc9f5f274aef9bbc662fa6ea599197e20b7dec87e8166198b35cef024",
+      "size": 2557311,
       "packages": {
         "x64": {
           "asset_name": "ik-remote-3.7.27-ikuai-3.7.27-x64.tar.gz",
-          "sha256": "66b71fe785d58ebaec8c460a13f8a215e9361f3ce5ee965c7dd2b895165e0be5",
-          "size": 2554857
+          "sha256": "42bda56fc9f5f274aef9bbc662fa6ea599197e20b7dec87e8166198b35cef024",
+          "size": 2557311
         },
         "arm64": {
           "asset_name": "ik-remote-3.7.27-ikuai-3.7.27-arm64.tar.gz",
-          "sha256": "68244163ba20b72f1125674bb0a6b2ac7dee4a7294b8fd90d9d6b8dea3851759",
-          "size": 1993542
+          "sha256": "f92f8898f338e90ae2b13fad446fa1094bdf5c3e9b174bd152c129f92ba56fd2",
+          "size": 1995425
         }
       },
       "icon": "icons/ik-remote.png",
