@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-28T16:48:11Z",
+  "generated_at": "2026-12-29T03:26:55Z",
   "hub_repo": "ikuaiapp/plugin-hub",
   "mirrors": {
     "raw": [
@@ -846,8 +846,8 @@
         "https://edgeone.gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/ik-remote-3.7.27-ikuai-3.7.27-x64.tar.gz",
         "https://wget.la/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/ik-remote-3.7.27-ikuai-3.7.27-x64.tar.gz"
       ],
-      "sha256": "e79dcce8d91177e010f723014972ef24195e77a8808e92304d68df0623a75480",
-      "size": 2553735,
+      "sha256": "a056ab5b4d8b7eab8d2ccc321b783161985b2ec03a9356a35a810b2be2d1e3f9",
+      "size": 2553796,
       "packages": {
         "x64": {
           "asset_name": "ik-remote-3.7.27-ikuai-3.7.27-x64.tar.gz",
@@ -860,8 +860,8 @@
             "https://edgeone.gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/ik-remote-3.7.27-ikuai-3.7.27-x64.tar.gz",
             "https://wget.la/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/ik-remote-3.7.27-ikuai-3.7.27-x64.tar.gz"
           ],
-          "sha256": "e79dcce8d91177e010f723014972ef24195e77a8808e92304d68df0623a75480",
-          "size": 2553735
+          "sha256": "a056ab5b4d8b7eab8d2ccc321b783161985b2ec03a9356a35a810b2be2d1e3f9",
+          "size": 2553796
         },
         "arm64": {
           "asset_name": "ik-remote-3.7.27-ikuai-3.7.27-arm64.tar.gz",
@@ -874,8 +874,8 @@
             "https://edgeone.gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/ik-remote-3.7.27-ikuai-3.7.27-arm64.tar.gz",
             "https://wget.la/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/ik-remote-3.7.27-ikuai-3.7.27-arm64.tar.gz"
           ],
-          "sha256": "d3914ec5e1ea9802f356e6f94936814ad5a30cfebaa24ac0a103250f778b2805",
-          "size": 1993368
+          "sha256": "1185159153f6626385785a3a1ecb08b5d7ed389e4b45ba1b7591b8052162d5a2",
+          "size": 1993178
         }
       },
       "icon": "icons/ik-remote.png",
