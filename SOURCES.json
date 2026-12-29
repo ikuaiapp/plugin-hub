@@ -1,7 +1,7 @@
 {
   "target": {
     "catalog_schema_version": 1,
-    "catalog_version": "1.0.67",
+    "catalog_version": "1.0.68",
     "compat_ikuai": "3.7.x",
     "architecture": "x86_64",
     "hosting_branch": "main",
@@ -440,20 +440,20 @@
         ],
         "asset_name": "ik-remote-3.7.27-ikuai-3.7.27-x64.tar.gz",
         "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/ik-remote-3.7.27-ikuai-3.7.27-x64.tar.gz",
-        "sha256": "a056ab5b4d8b7eab8d2ccc321b783161985b2ec03a9356a35a810b2be2d1e3f9",
-        "size": 2553796,
+        "sha256": "66b71fe785d58ebaec8c460a13f8a215e9361f3ce5ee965c7dd2b895165e0be5",
+        "size": 2554857,
         "packages": {
           "x64": {
             "asset_name": "ik-remote-3.7.27-ikuai-3.7.27-x64.tar.gz",
             "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/ik-remote-3.7.27-ikuai-3.7.27-x64.tar.gz",
-            "sha256": "a056ab5b4d8b7eab8d2ccc321b783161985b2ec03a9356a35a810b2be2d1e3f9",
-            "size": 2553796
+            "sha256": "66b71fe785d58ebaec8c460a13f8a215e9361f3ce5ee965c7dd2b895165e0be5",
+            "size": 2554857
           },
           "arm64": {
             "asset_name": "ik-remote-3.7.27-ikuai-3.7.27-arm64.tar.gz",
             "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/ik-remote-3.7.27-ikuai-3.7.27-arm64.tar.gz",
-            "sha256": "1185159153f6626385785a3a1ecb08b5d7ed389e4b45ba1b7591b8052162d5a2",
-            "size": 1993178
+            "sha256": "68244163ba20b72f1125674bb0a6b2ac7dee4a7294b8fd90d9d6b8dea3851759",
+            "size": 1993542
           }
         },
         "icon_sha256": "a35ee67b08304c4c7efd8523418181dc7f7706905f661589154bb2adb5507354"
