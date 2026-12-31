@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-29T06:27:22Z",
+  "generated_at": "2026-12-31T14:24:58Z",
   "hub_repo": "ikuaiapp/plugin-hub",
   "mirrors": {
     "raw": [
@@ -597,8 +597,8 @@
       "name": "airhand",
       "alias": "AirHand 远程桌面",
       "repo": "ikuaiapp/airhand",
-      "tag": "v0.5.8",
-      "version": "0.5.8",
+      "tag": "v0.6.0",
+      "version": "0.6.0",
       "arch": [
         "x64",
         "arm64"
@@ -607,51 +607,51 @@
         "3.7.x"
       ],
       "description": "高性能低延迟远程桌面中转站与内置 Web 控制台（QUIC/硬件编解码，适配 iKuai 3.7.x x64 / ARM64）",
-      "asset_name": "airhand-0.5.8-ikuai-3.7.x-x64.tar.gz",
-      "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/airhand-0.5.8-ikuai-3.7.x-x64.tar.gz",
+      "asset_name": "airhand-0.6.0-ikuai-3.7.x-x64.tar.gz",
+      "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/airhand-0.6.0-ikuai-3.7.x-x64.tar.gz",
       "mirror_urls": [
-        "https://gh-proxy.org/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/airhand-0.5.8-ikuai-3.7.x-x64.tar.gz",
-        "https://ghfast.top/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/airhand-0.5.8-ikuai-3.7.x-x64.tar.gz",
-        "https://gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/airhand-0.5.8-ikuai-3.7.x-x64.tar.gz",
-        "https://cdn.gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/airhand-0.5.8-ikuai-3.7.x-x64.tar.gz",
-        "https://edgeone.gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/airhand-0.5.8-ikuai-3.7.x-x64.tar.gz",
-        "https://wget.la/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/airhand-0.5.8-ikuai-3.7.x-x64.tar.gz"
+        "https://gh-proxy.org/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/airhand-0.6.0-ikuai-3.7.x-x64.tar.gz",
+        "https://ghfast.top/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/airhand-0.6.0-ikuai-3.7.x-x64.tar.gz",
+        "https://gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/airhand-0.6.0-ikuai-3.7.x-x64.tar.gz",
+        "https://cdn.gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/airhand-0.6.0-ikuai-3.7.x-x64.tar.gz",
+        "https://edgeone.gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/airhand-0.6.0-ikuai-3.7.x-x64.tar.gz",
+        "https://wget.la/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/airhand-0.6.0-ikuai-3.7.x-x64.tar.gz"
       ],
-      "sha256": "1acc1b886198e2c446bf6b6878e5e0750b9614055b635e9bc533fcedd7cc6764",
-      "size": 6232186,
+      "sha256": "449497a3cb2f0086b5674f3e94d43b3147446b7c0d7d6ec81a76e90583de75e9",
+      "size": 6187819,
       "packages": {
         "x64": {
-          "asset_name": "airhand-0.5.8-ikuai-3.7.x-x64.tar.gz",
-          "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/airhand-0.5.8-ikuai-3.7.x-x64.tar.gz",
+          "asset_name": "airhand-0.6.0-ikuai-3.7.x-x64.tar.gz",
+          "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/airhand-0.6.0-ikuai-3.7.x-x64.tar.gz",
           "mirror_urls": [
-            "https://gh-proxy.org/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/airhand-0.5.8-ikuai-3.7.x-x64.tar.gz",
-            "https://ghfast.top/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/airhand-0.5.8-ikuai-3.7.x-x64.tar.gz",
-            "https://gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/airhand-0.5.8-ikuai-3.7.x-x64.tar.gz",
-            "https://cdn.gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/airhand-0.5.8-ikuai-3.7.x-x64.tar.gz",
-            "https://edgeone.gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/airhand-0.5.8-ikuai-3.7.x-x64.tar.gz",
-            "https://wget.la/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/airhand-0.5.8-ikuai-3.7.x-x64.tar.gz"
+            "https://gh-proxy.org/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/airhand-0.6.0-ikuai-3.7.x-x64.tar.gz",
+            "https://ghfast.top/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/airhand-0.6.0-ikuai-3.7.x-x64.tar.gz",
+            "https://gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/airhand-0.6.0-ikuai-3.7.x-x64.tar.gz",
+            "https://cdn.gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/airhand-0.6.0-ikuai-3.7.x-x64.tar.gz",
+            "https://edgeone.gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/airhand-0.6.0-ikuai-3.7.x-x64.tar.gz",
+            "https://wget.la/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/airhand-0.6.0-ikuai-3.7.x-x64.tar.gz"
           ],
-          "sha256": "1acc1b886198e2c446bf6b6878e5e0750b9614055b635e9bc533fcedd7cc6764",
-          "size": 6232186
+          "sha256": "449497a3cb2f0086b5674f3e94d43b3147446b7c0d7d6ec81a76e90583de75e9",
+          "size": 6187819
         },
         "arm64": {
-          "asset_name": "airhand-0.5.8-ikuai-3.7.x-arm64.tar.gz",
-          "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/airhand-0.5.8-ikuai-3.7.x-arm64.tar.gz",
+          "asset_name": "airhand-0.6.0-ikuai-3.7.x-arm64.tar.gz",
+          "download_url": "https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/airhand-0.6.0-ikuai-3.7.x-arm64.tar.gz",
           "mirror_urls": [
-            "https://gh-proxy.org/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/airhand-0.5.8-ikuai-3.7.x-arm64.tar.gz",
-            "https://ghfast.top/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/airhand-0.5.8-ikuai-3.7.x-arm64.tar.gz",
-            "https://gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/airhand-0.5.8-ikuai-3.7.x-arm64.tar.gz",
-            "https://cdn.gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/airhand-0.5.8-ikuai-3.7.x-arm64.tar.gz",
-            "https://edgeone.gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/airhand-0.5.8-ikuai-3.7.x-arm64.tar.gz",
-            "https://wget.la/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/airhand-0.5.8-ikuai-3.7.x-arm64.tar.gz"
+            "https://gh-proxy.org/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/airhand-0.6.0-ikuai-3.7.x-arm64.tar.gz",
+            "https://ghfast.top/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/airhand-0.6.0-ikuai-3.7.x-arm64.tar.gz",
+            "https://gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/airhand-0.6.0-ikuai-3.7.x-arm64.tar.gz",
+            "https://cdn.gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/airhand-0.6.0-ikuai-3.7.x-arm64.tar.gz",
+            "https://edgeone.gh-proxy.com/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/airhand-0.6.0-ikuai-3.7.x-arm64.tar.gz",
+            "https://wget.la/https://github.com/ikuaiapp/plugin-hub/releases/download/v1.0.0/airhand-0.6.0-ikuai-3.7.x-arm64.tar.gz"
           ],
-          "sha256": "be94094c55cb5ee4ad6ba1ff01878c8964e870454e0e49c13eb4e31aa191c9c8",
-          "size": 3551970
+          "sha256": "9f06890edcb95a4ddb8822bf6e420b80dbc6ee11b37bbfe687de27fe79ad54a7",
+          "size": 3475141
         }
       },
       "icon": "icons/airhand.png",
       "manufacturer": "sqlpxc / ikuaiapp",
-      "releasenotes": "升级对齐官方 AirHand v0.5.8 稳定版（信令 v10 / 每帧独立 QUIC 流 / Windows 多虚拟显示器与 Android 麦克风透传等特性）：重编译 x64 与 ARM64（IK-Q3000 ≤ 8 MiB）静态 musl 中转与 Web 控制台，同步全平台 v0.5.8 客户端下载与 SHA-256 校验（客户端需与中转同步升级至 v0.5.8）。",
+      "releasenotes": "升级对齐官方 AirHand v0.6.0 稳定版（原生桌面端 / RIV 混合编解码 / 局域网直连 / 多中转托管 / 跨远端文件互传）：重编译 x64 与 ARM64（IK-Q3000 ≤ 8 MiB）静态 musl 中转与 Web 控制台（含 riv_web.wasm），适配 v0.6.0 被控端 [[relays]] config.toml 与控制端设备 JSON 导出，同步全平台 v0.6.0 客户端下载与 SHA-256 校验。",
       "only_offline_install": false
     },
     {
